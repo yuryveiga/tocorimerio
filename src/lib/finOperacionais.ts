@@ -3,6 +3,10 @@ import { totais, type FinVenda } from "./financeiro";
 export type DespesaOperacional = { id: string; descricao: string; valor: number; vencimento: string; data_pagamento: string | null };
 export const hojeRio = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 export const despesaVencida = (d: DespesaOperacional, hoje: string) => !d.data_pagamento && d.vencimento <= hoje;
+export function rotuloVencimento(d: DespesaOperacional, hoje: string) {
+  if (!despesaVencida(d, hoje)) return null;
+  return d.vencimento === hoje ? "Vence hoje" : "Vencida";
+}
 export function limiteAlertaDespesas(hoje: string) {
   const data = new Date(hoje + "T00:00:00Z");
   data.setUTCDate(data.getUTCDate() + 7);

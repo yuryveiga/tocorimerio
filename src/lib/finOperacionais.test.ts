@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { csvCelula, despesaVencida, limiteAlertaDespesas, vencimentoMes, totaisRelatorio, type DespesaOperacional } from "./finOperacionais";
+import { csvCelula, despesaVencida, limiteAlertaDespesas, rotuloVencimento, vencimentoMes, totaisRelatorio, type DespesaOperacional } from "./finOperacionais";
 
 const d = (p: Partial<DespesaOperacional> = {}): DespesaOperacional => ({ id: "1", descricao: "Transporte", valor: 100, vencimento: "2026-11-26", data_pagamento: null, ...p });
 describe("despesas operacionais", () => {
@@ -24,6 +24,12 @@ describe("despesas operacionais", () => {
     expect(despesaVencida(d(), "2026-11-25")).toBe(false);
   });
   it("não alerta despesas pagas", () => expect(despesaVencida(d({ data_pagamento: "2026-11-26" }), "2026-11-26")).toBe(false));
+  it("rotula só despesas não pagas, distinguindo o dia do vencimento", () => {
+    expect(rotuloVencimento(d(), "2026-11-26")).toBe("Vence hoje");
+    expect(rotuloVencimento(d(), "2026-11-27")).toBe("Vencida");
+    expect(rotuloVencimento(d({ vencimento: "2026-12-10" }), "2026-11-26")).toBe(null);
+    expect(rotuloVencimento(d({ data_pagamento: "2026-11-25" }), "2026-11-26")).toBe(null);
+  });
   it("preserva o acerto de comissão do guia sem despesas da empresa", () => expect(totaisRelatorio([], 200, [d()], true).liquido).toBe(0));
   it("exporta nomes sem permitir fórmulas ou quebrar colunas", () => {
     expect(csvCelula("=1+1")).toBe('"\'=1+1"'); expect(csvCelula('Táxi; "Rio"')).toBe('"Táxi; ""Rio"""');

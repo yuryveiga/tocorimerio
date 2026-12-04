@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Pencil, Trash2, Save, X } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Pencil, Trash2, Save, X } from "lucide-react";
 import { toast } from "sonner";
 import { fmtBRL, fmtData, mesRange } from "@/lib/financeiro";
-import { despesaVencida, hojeRio, type DespesaOperacional } from "@/lib/finOperacionais";
+import { hojeRio, rotuloVencimento, type DespesaOperacional } from "@/lib/finOperacionais";
 
 const vazio = () => ({ descricao: "", valor: "", vencimento: hojeRio(), data_pagamento: "" });
 export default function FinOperacionais() {
@@ -17,6 +17,7 @@ export default function FinOperacionais() {
   const [id, setId] = useState<string | null>(null);
   const [pago, setPago] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [paying, setPaying] = useState<string | null>(null);
   const qc = useQueryClient();
   const [ano, numeroMes] = mes.split("-").map(Number); const range = mesRange(ano, numeroMes);
   const { data = [], isLoading, error } = useQuery({ queryKey: ["fin_operacionais", mes], queryFn: async () => {
@@ -39,6 +40,15 @@ export default function FinOperacionais() {
     if (error) return toast.error(error.message);
     if (id === formId) reset(); await qc.invalidateQueries({ queryKey: ["fin_operacionais"] });
   }
+  async function pagar(d: DespesaOperacional) {
+    setPaying(d.id);
+    const { error } = await supabase.from("fin_despesas_operacionais").update({ data_pagamento: hojeRio() }).eq("id", d.id);
+    setPaying(null);
+    if (error) return toast.error(error.message);
+    if (id === d.id) reset();
+    await qc.invalidateQueries({ queryKey: ["fin_operacionais"] });
+    toast.success(`"${d.descricao}" marcada como paga`);
+  }
   const formId = id;
   return <div className="space-y-6">
     <h1 className="text-2xl font-bold">Despesas Operacionais</h1>
@@ -58,10 +68,10 @@ export default function FinOperacionais() {
     </form>
     <div><Label htmlFor="op-mes">Mês de vencimento</Label><Input id="op-mes" className="w-48" type="month" value={mes} onChange={e => e.target.value && setMes(e.target.value)} /></div>
     {error ? <p role="alert" className="text-destructive">Não foi possível carregar as despesas.</p> : isLoading ? <p>Carregando...</p> : !data.length ? <p className="text-muted-foreground">Nenhuma despesa neste mês.</p> : <ul className="divide-y divide-border">
-      {data.map(d => <li key={d.id} className="py-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-1"><p className="font-semibold break-words">{d.descricao} · {fmtBRL(d.valor)}</p><p className="text-sm text-muted-foreground">Vencimento: {fmtData(d.vencimento)}{d.data_pagamento ? ` · Pago em ${fmtData(d.data_pagamento)}` : " · Não pago"}</p>{despesaVencida(d, hojeRio()) && <p className="text-destructive text-sm font-semibold">{d.vencimento === hojeRio() ? "Vence hoje" : "Vencida"}</p>}</div>
-        <div className="flex gap-1"><Button size="icon" variant="ghost" aria-label={`Editar ${d.descricao}`} title="Editar" onClick={() => { setId(d.id); setPago(Boolean(d.data_pagamento)); setForm({ descricao: d.descricao, valor: String(d.valor), vencimento: d.vencimento, data_pagamento: d.data_pagamento || "" }); }}><Pencil className="w-4 h-4" /></Button><Button size="icon" variant="ghost" aria-label={`Remover ${d.descricao}`} title="Remover" onClick={() => remover(d.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button></div>
-      </li>)}
+      {data.map(d => { const venc = rotuloVencimento(d, hojeRio()); return <li key={d.id} className={`py-4 flex flex-wrap items-center justify-between gap-3 ${venc ? "border-l-4 border-destructive bg-destructive/5 pl-3" : ""}`}>
+        <div className="min-w-0 flex-1"><p className="font-semibold break-words">{d.descricao} · {fmtBRL(d.valor)}</p><p className="text-sm text-muted-foreground">Vencimento: {fmtData(d.vencimento)}{d.data_pagamento ? ` · Pago em ${fmtData(d.data_pagamento)}` : " · Não pago"}</p>{venc && <p className="inline-flex items-center gap-1.5 mt-1 rounded-full bg-destructive px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-destructive-foreground animate-pulse"><AlertTriangle className="w-3.5 h-3.5" />{venc}</p>}</div>
+        <div className="flex gap-1 items-center">{!d.data_pagamento && <Button size="sm" variant="outline" disabled={paying === d.id} aria-label={`Marcar ${d.descricao} como paga`} title="Marcar como paga" onClick={() => pagar(d)}>{paying === d.id ? "Salvando..." : <><CheckCircle2 className="w-4 h-4 mr-1" />Pago</>}</Button>}<Button size="icon" variant="ghost" aria-label={`Editar ${d.descricao}`} title="Editar" onClick={() => { setId(d.id); setPago(Boolean(d.data_pagamento)); setForm({ descricao: d.descricao, valor: String(d.valor), vencimento: d.vencimento, data_pagamento: d.data_pagamento || "" }); }}><Pencil className="w-4 h-4" /></Button><Button size="icon" variant="ghost" aria-label={`Remover ${d.descricao}`} title="Remover" onClick={() => remover(d.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button></div>
+      </li>; })}
     </ul>}
     <p className="font-semibold text-right">Total do mês: {fmtBRL(data.reduce((s, d) => s + Number(d.valor), 0))}</p>
   </div>;
