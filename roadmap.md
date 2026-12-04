@@ -40,3 +40,4 @@
 - [x] Remover chinês do site
 - [x] Adicionar alemão, francês e italiano (menu, textos, passeios, blog, cookies, privacidade)
 - [x] Add operational expenses menu, due-day on-screen alerts, payment dates, and due-month non-recurring deductions in screen/PDF/CSV. Admin create/edit/payment/delete flow, mobile layout, 14 tests and PDF/CSV verified; test expense removed.
+- [x] Add a Financeiro sidebar menu "Despesas Fixas" above "Despesas Operacionais" that owns fixed-expense management (month, import, add, edit, pay, remove); reports now list fixed expenses read-only. Browser verified menu order, page, add/remove with total change, report section and 390px nav.
