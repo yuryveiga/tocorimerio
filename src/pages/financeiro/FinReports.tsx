@@ -4,16 +4,36 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Download, FileText } from "lucide-react";
+import { CalendarRange, Download, FileText, LoaderCircle, SlidersHorizontal, UsersRound, WalletCards } from "lucide-react";
+import { toast } from "sonner";
 import { agrupar, fmtBRL, fmtData, liquidoVenda, mesRange, toCSV, totais, type FinVenda } from "@/lib/financeiro";
 import { useVendas } from "./useFin";
 import { FinCards } from "./FinCards";
 import { FinDespesasFixas } from "./FinDespesasFixas";
 import { csvCelula, totaisRelatorio, type DespesaOperacional } from "@/lib/finOperacionais";
 
+type PdfTable = { lastAutoTable: { finalY: number } };
+
+async function carregarLogo() {
+  try {
+    const resposta = await fetch("/logo.png");
+    if (!resposta.ok) return null;
+    const blob = await resposta.blob();
+    return await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    return null;
+  }
+}
+
 export default function FinReports() {
   const d = new Date(); const r = mesRange(d.getFullYear(), d.getMonth() + 1);
   const [ini, setIni] = useState(r.ini); const [fim, setFim] = useState(r.fim); const [guia, setGuia] = useState("");
+  const [gerandoPdf, setGerandoPdf] = useState(false);
   const { data = [], isLoading } = useVendas(ini, fim);
   const guias = [...new Set(data.map(v => v.guia_responsavel).filter(Boolean) as string[])].sort();
   const vendas = guia ? data.filter(v => v.guia_responsavel === guia) : data;
@@ -30,6 +50,17 @@ export default function FinReports() {
   const base = totais(vendas);
   const t = totaisRelatorio(vendas, fixas, operacionais, Boolean(guia)); const nome = `financeiro-${ini}_${fim}${guia ? "-" + guia : ""}`;
   const periodo = `${fmtData(ini)} a ${fmtData(fim)}`;
+  const totalPax = vendas.reduce((soma, v) => soma + Number(v.quantidade || 0), 0);
+  const ticketMedio = t.n ? t.bruto / t.n : 0;
+  const semDados = !vendas.length && !fixasLinhas.length && !operacionais.length;
+  const resumoPagamento = agrupar(vendas, v => v.modo_pagamento);
+  const resumoGuias = agrupar(vendas, v => v.guia_responsavel || "Não informado");
+  const composicao = [
+    ["Receita bruta", t.bruto, "receita"],
+    ["Comissões", -t.comissoes, "deducao"],
+    ["Despesas das vendas", -t.despesas, "deducao"],
+    ...(!guia ? [["Despesas fixas", -fixas, "deducao"], ["Despesas não recorrentes", -t.naoRecorrentes, "deducao"]] : []),
+  ] as [string, number, string][];
 
   function csv() {
     const money = (n: number) => n.toFixed(2).replace(".", ",");
@@ -38,52 +69,145 @@ export default function FinReports() {
     const blob = new Blob(["\ufeff" + toCSV(vendas) + despesas], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome + ".csv"; a.click();
   }
+
   async function pdf() {
-    const [{ jsPDF }, { default: autoTable }] = await Promise.all([import("jspdf"), import("jspdf-autotable")]);
-    const doc = new jsPDF({ orientation: "landscape" });
-    doc.setFontSize(16); doc.text("Tocorime Rio — Relatório financeiro", 14, 15);
-    doc.setFontSize(10); doc.text(`Período: ${periodo}${guia ? ` · Guia: ${guia}` : ""}`, 14, 22);
-    autoTable(doc, { startY: 27, styles: { fontSize: 8 },
-      head: [["Data", "Pax", "Hotel", "Tour", "Guia", "Cobrado", "Comissão", "Despesas", "Líquido"]],
-      body: vendas.slice().reverse().map((v: FinVenda) => [fmtData(v.data), v.nome_pax, v.hotel || "", v.tour, v.guia_responsavel || "", fmtBRL(v.valor_cobrado), fmtBRL(v.comissao), fmtBRL(v.despesas), fmtBRL(liquidoVenda(v))]),
-      foot: [["Totais", `${t.n} vendas`, "", "", "", fmtBRL(t.bruto), fmtBRL(t.comissoes), fmtBRL(t.despesas), fmtBRL(base.liquido)]] });
-    if (!guia) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      autoTable(doc, { startY: (doc as any).lastAutoTable.finalY + 8, styles: { fontSize: 8 }, head: [["Despesas fixas", "Mês", "Valor"]],
-        body: fixasLinhas.map(l => [l.descricao, l.mes.split("-").reverse().join("/"), fmtBRL(Number(l.valor))]),
-        foot: [["Total despesas fixas", "", fmtBRL(fixas)]] });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      autoTable(doc, { startY: (doc as any).lastAutoTable.finalY + 8, styles: { fontSize: 8 }, head: [["Despesas não recorrentes", "Vencimento", "Data de pagamento", "Valor"]],
-        body: operacionais.map(l => [l.descricao, fmtData(l.vencimento), l.data_pagamento ? fmtData(l.data_pagamento) : "Não pago", fmtBRL(l.valor)]),
-        foot: [["Total despesas não recorrentes", "", "", fmtBRL(t.naoRecorrentes)], ["Fixas + não recorrentes", "", "", fmtBRL(fixas + t.naoRecorrentes)], ["Líquido final", "", "", fmtBRL(t.liquido)]] });
-    }
-    const resumo = (titulo: string, k: (v: FinVenda) => string) => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const y = (doc as any).lastAutoTable.finalY + 8;
-      autoTable(doc, { startY: y, styles: { fontSize: 8 }, head: [[titulo, "Vendas", "Bruto", "Comissões", "Despesas", "Líquido"]],
-        body: agrupar(vendas, k).map(g => [g.chave, g.n, fmtBRL(g.bruto), fmtBRL(g.comissoes), fmtBRL(g.despesas), fmtBRL(g.liquido)]) });
-    };
-    resumo("Por guia", v => v.guia_responsavel || "");
-    resumo("Por modo de pagamento", v => v.modo_pagamento);
-    doc.save(nome + ".pdf");
+    setGerandoPdf(true);
+    try {
+      const [{ jsPDF }, { default: autoTable }, logo] = await Promise.all([import("jspdf"), import("jspdf-autotable"), carregarLogo()]);
+      const doc = new jsPDF({ orientation: "landscape" });
+      const largura = doc.internal.pageSize.getWidth();
+      const verde: [number, number, number] = [25, 68, 48];
+      const cinza: [number, number, number] = [91, 105, 96];
+      const margem = 14;
+      const ultimaLinha = () => (doc as unknown as PdfTable).lastAutoTable.finalY;
+      const estiloTabela = {
+        theme: "grid" as const,
+        margin: { left: margem, right: margem, bottom: 18 },
+        styles: { fontSize: 7, cellPadding: 2, lineColor: [221, 228, 223] as [number, number, number], lineWidth: 0.1 },
+        headStyles: { fillColor: verde, textColor: [255, 255, 255] as [number, number, number], fontStyle: "bold" as const },
+        alternateRowStyles: { fillColor: [247, 249, 247] as [number, number, number] },
+        footStyles: { fillColor: [232, 240, 234] as [number, number, number], textColor: verde, fontStyle: "bold" as const },
+      };
+      const tituloSecao = (titulo: string, y: number) => {
+        let inicio = y;
+        if (inicio > doc.internal.pageSize.getHeight() - 48) { doc.addPage(); inicio = 20; }
+        doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(...verde); doc.text(titulo, margem, inicio);
+        return inicio + 4;
+      };
+
+      doc.setFillColor(...verde); doc.rect(0, 0, largura, 34, "F");
+      if (logo) doc.addImage(logo, "PNG", 14, 7, 20, 20);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.setTextColor(255, 255, 255);
+      doc.text("Relatório financeiro", logo ? 40 : 14, 15);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+      doc.text("Tocorime Rio · Gestão e desempenho", logo ? 40 : 14, 22);
+      doc.setFontSize(8); doc.text(`Período: ${periodo}${guia ? ` · Guia: ${guia}` : ""}`, largura - 14, 14, { align: "right" });
+      doc.text(`Emitido em ${new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(new Date())}`, largura - 14, 21, { align: "right" });
+
+      const indicadores = [["RECEITA BRUTA", fmtBRL(t.bruto)], ["COMISSÕES", fmtBRL(t.comissoes)], ["DESPESAS", fmtBRL(t.despesas + fixas + t.naoRecorrentes)], ["LÍQUIDO FINAL", fmtBRL(t.liquido)], ["VENDAS / PAX", `${t.n} / ${totalPax}`]];
+      const espaco = 4; const cardW = (largura - margem * 2 - espaco * 4) / 5;
+      indicadores.forEach(([rotulo, valor], i) => {
+        const x = margem + i * (cardW + espaco);
+        doc.setFillColor(247, 249, 247); doc.roundedRect(x, 40, cardW, 22, 2, 2, "F");
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.5); doc.setTextColor(...cinza); doc.text(rotulo, x + 3, 47);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...verde); doc.text(valor, x + 3, 56);
+      });
+
+      autoTable(doc, { ...estiloTabela, startY: tituloSecao("Vendas do período", 72),
+        head: [["Data", "Cliente", "Qtd.", "Hotel", "Tour", "Guia", "Pagamento", "Cobrado", "Comissão", "Despesas", "Líquido"]],
+        body: vendas.slice().reverse().map((v: FinVenda) => [fmtData(v.data), v.nome_pax, v.quantidade, v.hotel || "—", v.tour, v.guia_responsavel || "—", v.modo_pagamento, fmtBRL(v.valor_cobrado), fmtBRL(v.comissao), fmtBRL(v.despesas), fmtBRL(liquidoVenda(v))]),
+        foot: [["Totais", `${t.n} vendas`, totalPax, "", "", "", "", fmtBRL(t.bruto), fmtBRL(t.comissoes), fmtBRL(t.despesas), fmtBRL(base.liquido)]],
+        columnStyles: { 0: { cellWidth: 18 }, 2: { halign: "center", cellWidth: 10 }, 7: { halign: "right" }, 8: { halign: "right" }, 9: { halign: "right" }, 10: { halign: "right" } },
+      });
+
+      if (!guia) {
+        autoTable(doc, { ...estiloTabela, startY: tituloSecao("Despesas fixas", ultimaLinha() + 10), head: [["Despesa", "Competência", "Valor"]],
+          body: fixasLinhas.map(l => [l.descricao, l.mes.split("-").reverse().join("/"), fmtBRL(Number(l.valor))]), foot: [["Total despesas fixas", "", fmtBRL(fixas)]], columnStyles: { 2: { halign: "right" } } });
+        autoTable(doc, { ...estiloTabela, startY: tituloSecao("Despesas não recorrentes", ultimaLinha() + 10), head: [["Despesa", "Vencimento", "Pagamento", "Valor"]],
+          body: operacionais.map(l => [l.descricao, fmtData(l.vencimento), l.data_pagamento ? fmtData(l.data_pagamento) : "Não pago", fmtBRL(l.valor)]),
+          foot: [["Total despesas não recorrentes", "", "", fmtBRL(t.naoRecorrentes)], ["Fixas + não recorrentes", "", "", fmtBRL(fixas + t.naoRecorrentes)], ["Líquido final", "", "", fmtBRL(t.liquido)]], columnStyles: { 3: { halign: "right" } } });
+      }
+      const resumo = (titulo: string, primeiraColuna: string, k: (v: FinVenda) => string) => {
+        autoTable(doc, { ...estiloTabela, startY: tituloSecao(titulo, ultimaLinha() + 10), head: [[primeiraColuna, "Vendas", "Bruto", "Comissões", "Despesas", "Líquido"]],
+          body: agrupar(vendas, k).map(g => [g.chave, g.n, fmtBRL(g.bruto), fmtBRL(g.comissoes), fmtBRL(g.despesas), fmtBRL(g.liquido)]), columnStyles: { 1: { halign: "center" }, 2: { halign: "right" }, 3: { halign: "right" },        4: { halign: "right" }, 5: { halign: "right" } } });
+      };
+      resumo("Resumo por guia", "Guia", v => v.guia_responsavel || "Não informado");
+      resumo("Resumo por pagamento", "Forma de pagamento", v => v.modo_pagamento);
+
+      const paginas = doc.getNumberOfPages();
+      for (let pagina = 1; pagina <= paginas; pagina++) {
+        doc.setPage(pagina); doc.setDrawColor(...verde); doc.line(margem, doc.internal.pageSize.getHeight() - 12, largura - margem, doc.internal.pageSize.getHeight() - 12);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(...cinza);
+        doc.text("Tocorime Rio · Documento gerado automaticamente", margem, doc.internal.pageSize.getHeight() - 7);
+        doc.text(`Página ${pagina} de ${paginas}`, largura - margem, doc.internal.pageSize.getHeight() - 7, { align: "right" });
+      }
+      doc.save(nome + ".pdf");
+      toast.success("Relatório PDF gerado com sucesso.");
+    } catch (erro) {
+      console.error(erro); toast.error("Não foi possível gerar o PDF. Tente novamente.");
+    } finally { setGerandoPdf(false); }
   }
+
   return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-bold">Relatórios</h1>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div><Label>De</Label><Input type="date" value={ini} onChange={e => setIni(e.target.value)} className="h-12" /></div>
-        <div><Label>Até</Label><Input type="date" value={fim} onChange={e => setFim(e.target.value)} className="h-12" /></div>
-        <div><Label>Guia (acerto de comissões)</Label>
-          <select value={guia} onChange={e => setGuia(e.target.value)} className="h-12 w-full rounded-md border border-input bg-background px-3"><option value="">Todos</option>{guias.map(g => <option key={g}>{g}</option>)}</select></div>
-      </div>
-      {erroOp ? <p role="alert" className="text-destructive">Não foi possível carregar as despesas operacionais.</p> : isLoading || loadingOp ? <p className="text-muted-foreground">Carregando...</p> : <FinCards t={t} />}
-      <div className="flex flex-col sm:flex-row gap-3">
-        <Button className="h-12" onClick={pdf} disabled={Boolean(erroOp) || loadingOp || (!vendas.length && !fixasLinhas.length && !operacionais.length)}><FileText className="w-4 h-4 mr-2" />Baixar PDF</Button>
-        <Button className="h-12" variant="outline" onClick={csv} disabled={Boolean(erroOp) || loadingOp || (!vendas.length && !fixasLinhas.length && !operacionais.length)}><Download className="w-4 h-4 mr-2" />Exportar CSV</Button>
-      </div>
+    <div className="space-y-6">
+      <header className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="h-1 bg-primary" />
+        <div className="flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:p-6">
+          <div className="flex items-center gap-4">
+            <img src="/logo.png" alt="Tocorime Rio" className="h-14 w-14 shrink-0 rounded-xl object-contain" />
+            <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Gestão financeira</p><h1 className="text-2xl font-bold md:text-3xl">Relatório financeiro</h1><p className="mt-1 text-sm text-muted-foreground">Resultados, despesas e desempenho em um só documento.</p></div>
+          </div>
+          <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground"><CalendarRange className="h-4 w-4 text-primary" /><span>{periodo}</span></div>
+        </div>
+      </header>
+
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="mb-4 flex items-center gap-2"><SlidersHorizontal className="h-4 w-4 text-primary" /><div><h2 className="font-sans text-base font-semibold">Período e filtros</h2><p className="text-xs text-muted-foreground">Os totais e arquivos exportados seguem esta seleção.</p></div></div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="space-y-2"><Label>Data inicial</Label><Input type="date" value={ini} onChange={e => setIni(e.target.value)} className="h-11" /></div>
+          <div className="space-y-2"><Label>Data final</Label><Input type="date" value={fim} onChange={e => setFim(e.target.value)} className="h-11" /></div>
+          <div className="space-y-2"><Label>Guia · acerto de comissões</Label><select value={guia} onChange={e => setGuia(e.target.value)} className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"><option value="">Todos os guias</option>{guias.map(g => <option key={g}>{g}</option>)}</select></div>
+        </div>
+      </section>
+
+      {erroOp ? <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-destructive">Não foi possível carregar as despesas operacionais.</p> : isLoading || loadingOp ? <p className="rounded-xl border border-border bg-card p-6 text-muted-foreground">Carregando relatório...</p> : <>
+        <section className="space-y-3">
+          <div><h2 className="text-xl font-bold">Resumo executivo</h2><p className="text-sm text-muted-foreground">Visão consolidada do período selecionado.</p></div>
+          <FinCards t={t} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4"><span className="rounded-lg bg-muted p-2"><WalletCards className="h-5 w-5 text-primary" /></span><div><p className="text-xs text-muted-foreground">Ticket médio por venda</p><p className="text-lg font-semibold">{fmtBRL(ticketMedio)}</p></div></div>
+            <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4"><span className="rounded-lg bg-muted p-2"><UsersRound className="h-5 w-5 text-primary" /></span><div><p className="text-xs text-muted-foreground">Total de passageiros</p><p className="text-lg font-semibold">{totalPax} pax</p></div></div>
+          </div>
+        </section>
+
+        <div className="flex flex-col gap-3 rounded-xl border border-border bg-muted/50 p-3 sm:flex-row">
+          <Button className="h-11 flex-1" onClick={pdf} disabled={gerandoPdf || Boolean(erroOp) || loadingOp || semDados}>{gerandoPdf ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <FileText className="mr-2 h-4 w-4" />}{gerandoPdf ? "Gerando PDF..." : "Baixar relatório em PDF"}</Button>
+          <Button className="h-11 flex-1" variant="outline" onClick={csv} disabled={Boolean(erroOp) || loadingOp || semDados}><Download className="mr-2 h-4 w-4" />Exportar dados em CSV</Button>
+        </div>
+
+        <section className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+            <h2 className="font-sans text-base font-semibold">Composição do resultado</h2><p className="mb-4 text-xs text-muted-foreground">Da receita bruta ao líquido final.</p>
+            <dl className="space-y-3">{composicao.map(([rotulo, valor, tipo]) => <div key={rotulo} className="flex items-center justify-between gap-4 text-sm"><dt className="text-muted-foreground">{rotulo}</dt><dd className={tipo === "deducao" && valor !== 0 ? "font-medium text-destructive" : "font-medium"}>{tipo === "deducao" && valor !== 0 ? "− " : ""}{fmtBRL(Math.abs(valor))}</dd></div>)}</dl>
+            <div className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-4"><span className="font-semibold">Líquido final</span><strong className="text-lg text-primary">{fmtBRL(t.liquido)}</strong></div>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+            <h2 className="font-sans text-base font-semibold">Receita por forma de pagamento</h2><p className="mb-4 text-xs text-muted-foreground">Participação de cada modalidade no período.</p>
+            {resumoPagamento.length ? <div className="space-y-3">{resumoPagamento.map(g => <div key={g.chave}><div className="mb-1 flex justify-between gap-3 text-sm"><span>{g.chave}</span><strong>{fmtBRL(g.bruto)}</strong></div><div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${t.bruto ? Math.max(2, g.bruto / t.bruto * 100) : 0}%` }} /></div></div>)}</div> : <p className="text-sm text-muted-foreground">Nenhuma venda no período.</p>}
+          </div>
+        </section>
+
+        <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <div className="border-b border-border p-5"><h2 className="font-sans text-base font-semibold">Vendas do período</h2><p className="text-xs text-muted-foreground">{t.n} vendas · {totalPax} passageiros</p></div>
+          {vendas.length ? <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/60 text-left text-xs uppercase tracking-wide text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Data</th><th className="px-4 py-3 font-medium">Cliente</th><th className="px-4 py-3 font-medium">Tour</th><th className="px-4 py-3 font-medium">Guia</th><th className="px-4 py-3 text-right font-medium">Cobrado</th><th className="px-4 py-3 text-right font-medium">Líquido</th></tr></thead><tbody className="divide-y divide-border">{vendas.slice().reverse().map(v => <tr key={v.id} className="hover:bg-muted/30"><td className="whitespace-nowrap px-4 py-3">{fmtData(v.data)}</td><td className="px-4 py-3"><p className="font-medium">{v.nome_pax}</p><p className="text-xs text-muted-foreground">{v.quantidade} pax · {v.modo_pagamento}</p></td><td className="max-w-64 px-4 py-3">{v.tour}</td><td className="px-4 py-3">{v.guia_responsavel || "—"}</td><td className="whitespace-nowrap px-4 py-3 text-right">{fmtBRL(v.valor_cobrado)}</td><td className="whitespace-nowrap px-4 py-3 text-right font-semibold">{fmtBRL(liquidoVenda(v))}</td></tr>)}</tbody><tfoot className="border-t border-border bg-muted/40 font-semibold"><tr><td colSpan={4} className="px-4 py-4">Total consolidado</td><td className="whitespace-nowrap px-4 py-4 text-right">{fmtBRL(t.bruto)}</td><td className="whitespace-nowrap px-4 py-4 text-right text-primary">{fmtBRL(base.liquido)}</td></tr></tfoot></table></div> : <p className="p-6 text-sm text-muted-foreground">Nenhuma venda encontrada para os filtros selecionados.</p>}
+        </section>
+
+        {resumoGuias.length > 0 && <section className="rounded-2xl border border-border bg-card p-5 shadow-sm"><h2 className="font-sans text-base font-semibold">Desempenho por guia</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{resumoGuias.map(g => <div key={g.chave} className="rounded-xl bg-muted/50 p-4"><p className="font-semibold">{g.chave}</p><p className="mt-1 text-xs text-muted-foreground">{g.n} vendas · {fmtBRL(g.comissoes)} em comissões</p><p className="mt-2 text-sm font-semibold">{fmtBRL(g.bruto)}</p></div>)}</div></section>}
+      </>}
+
       <FinDespesasFixas mesInicial={ini.slice(0, 7)} />
-      {!guia && <section className="space-y-2"><h2 className="text-lg font-bold">Despesas não recorrentes</h2>{operacionais.length ? <ul className="divide-y divide-border">{operacionais.map(d => <li key={d.id} className="py-2 flex flex-wrap justify-between gap-2"><div className="min-w-0"><p className="break-words">{d.descricao}</p><p className="text-sm text-muted-foreground">Vencimento: {fmtData(d.vencimento)} · {d.data_pagamento ? `Pago em ${fmtData(d.data_pagamento)}` : "Não pago"}</p></div><strong>{fmtBRL(d.valor)}</strong></li>)}</ul> : <p className="text-muted-foreground text-sm">Nenhuma despesa não recorrente no período.</p>}<p className="font-semibold">Fixas + não recorrentes: {fmtBRL(fixas + t.naoRecorrentes)}</p></section>}
-      {guia && <div className="rounded-xl border border-border p-4 text-sm">Comissões a pagar para <strong>{guia}</strong>: <strong>{fmtBRL(t.comissoes)}</strong></div>}
+      {!guia && <section className="rounded-2xl border border-border bg-card p-5 shadow-sm"><div className="mb-4"><h2 className="font-sans text-base font-semibold">Despesas não recorrentes</h2><p className="text-xs text-muted-foreground">Despesas operacionais com vencimento no período.</p></div>{operacionais.length ? <ul className="divide-y divide-border">{operacionais.map(d => <li key={d.id} className="flex flex-wrap justify-between gap-2 py-3"><div className="min-w-0"><p className="break-words font-medium">{d.descricao}</p><p className="text-sm text-muted-foreground">Vencimento: {fmtData(d.vencimento)} · {d.data_pagamento ? `Pago em ${fmtData(d.data_pagamento)}` : "Não pago"}</p></div><strong>{fmtBRL(d.valor)}</strong></li>)}</ul> : <p className="text-sm text-muted-foreground">Nenhuma despesa não recorrente no período.</p>}<p className="mt-4 border-t border-border pt-4 text-right font-semibold">Fixas + não recorrentes: {fmtBRL(fixas + t.naoRecorrentes)}</p></section>}
+      {guia && <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5"><p className="text-sm text-muted-foreground">Acerto de comissões</p><p className="mt-1 text-lg">Comissões a pagar para <strong>{guia}</strong></p><p className="mt-2 text-2xl font-bold text-primary">{fmtBRL(t.comissoes)}</p><p className="mt-2 text-xs text-muted-foreground">Despesas da empresa não são descontadas neste filtro.</p></div>}
     </div>
   );
 }
