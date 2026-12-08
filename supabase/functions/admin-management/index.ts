@@ -5,6 +5,26 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const ROLES = ["user", "admin", "fin_admin"];
+// The signup trigger grants admin to every new auth user; align user_roles with the chosen profile role.
+async function syncRoles(db: any, userId: string, role: string) {
+  const { error: dErr } = await db.from("user_roles").delete().eq("user_id", userId);
+  if (dErr) throw dErr;
+  if (role === "admin" || role === "fin_admin") {
+    const { error } = await db.from("user_roles").insert({ user_id: userId, role });
+    if (error) throw error;
+  }
+}
+async function findUserId(db: any, email: string): Promise<string | null> {
+  for (let page = 1; ; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage: 100 });
+    if (error) throw error;
+    const u = data.users?.find((x: any) => x.email?.toLowerCase() === email.toLowerCase());
+    if (u) return u.id;
+    if (!data.users || data.users.length < 100) return null;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -65,7 +85,8 @@ Deno.serve(async (req) => {
 
       const { error: pError } = await adminClient
         .from("profiles")
-        .insert({ email, role: role || "user" });
+        .insert({ email, role: ROLES.includes(role) ? role : "user" });
+      await syncRoles(adminClient, userData.user.id, ROLES.includes(role) ? role : "user");
 
       if (pError) throw pError;
 
@@ -99,6 +120,8 @@ Deno.serve(async (req) => {
           email_confirm: true,
         });
         if (createError) throw createError;
+        const { data: prof } = await adminClient.from("profiles").select("role").eq("email", email).maybeSingle();
+        await syncRoles(adminClient, newUser.user.id, prof?.role || "user");
         console.log("Auto-created user in Auth and set password");
         return new Response(JSON.stringify({ success: true, auto_created: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
@@ -114,7 +137,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === "update_role") {
-      if (!email || !role) {
+      if (!email || !ROLES.includes(role)) {
         return new Response(JSON.stringify({ error: "Email and role are required" }), { status: 400, headers: corsHeaders });
       }
 
@@ -124,6 +147,8 @@ Deno.serve(async (req) => {
         .eq("email", email);
 
       if (updateError) throw updateError;
+      const uid = await findUserId(adminClient, email);
+      if (uid) await syncRoles(adminClient, uid, role);
 
       return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }

@@ -64,6 +64,7 @@ const FinList = lazy(() => import("./pages/financeiro/FinList"));
 const FinReports = lazy(() => import("./pages/financeiro/FinReports"));
 const FinOperacionais = lazy(() => import("./pages/financeiro/FinOperacionais"));
 const FinFixas = lazy(() => import("./pages/financeiro/FinFixas"));
+const FinClientes = lazy(() => import("./pages/financeiro/FinClientes"));
 const AdminLogin             = lazy(() => import("./pages/AdminLogin"));
 const OAuthConsent           = lazy(() => import("./pages/OAuthConsent"));
 const AdminResetPassword     = lazy(() => import("./pages/AdminResetPassword"));
@@ -314,6 +315,7 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
                         <Route path="consultar" element={<FinList />} />
                         <Route path="relatorios" element={<FinReports />} />
                         <Route path="despesas-fixas" element={<FinFixas />} />
+                        <Route path="clientes" element={<FinClientes />} />
                         <Route path="despesas-operacionais" element={<FinOperacionais />} />
                       </Route>
                       <Route path="/sitemap" element={<Sitemap />} />

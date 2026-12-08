@@ -8,6 +8,7 @@ interface AuthContextType {
   session: Session | null;
   user: User | null;
   isAdmin: boolean;
+  isFinAdmin: boolean;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
   signUp: (email: string, password: string) => Promise<{ error: string | null }>;
@@ -22,6 +23,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isFinAdmin, setIsFinAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const checkAdminRole = async (userId: string, email: string) => {
@@ -33,8 +35,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .eq("email", email)
         .maybeSingle();
       setIsAdmin(data?.role === "admin");
+      const { data: roles } = await supabase.rpc("my_roles");
+      setIsFinAdmin(data?.role === "admin" || (roles || []).some((r: string) => r === "admin" || r === "fin_admin"));
     } catch {
       setIsAdmin(false);
+      setIsFinAdmin(false);
     }
   };
 
@@ -55,6 +60,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setSession(null);
           setUser(null);
           setIsAdmin(false);
+          setIsFinAdmin(false);
           setLoading(false);
         } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
           setSession(session);
@@ -151,7 +157,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ session, user, isAdmin, loading, signIn, signUp, signOut, resetPassword, updatePassword }}>
+    <AuthContext.Provider value={{ session, user, isAdmin, isFinAdmin, loading, signIn, signUp, signOut, resetPassword, updatePassword }}>
       {children}
     </AuthContext.Provider>
   );

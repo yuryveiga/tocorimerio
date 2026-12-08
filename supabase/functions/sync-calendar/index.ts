@@ -76,7 +76,7 @@ async function isCalendarCaller(req: Request, db: any): Promise<boolean> {
   if (!bearer) return false;
   const { data } = await db.auth.getUser(bearer);
   if (!data?.user) return false;
-  const { data: role } = await db.from("user_roles").select("id").eq("user_id", data.user.id).eq("role", "admin").maybeSingle();
+  const { data: role } = await db.from("user_roles").select("id").eq("user_id", data.user.id).in("role", ["admin", "fin_admin"]).limit(1).maybeSingle();
   return !!role;
 }
 

@@ -117,7 +117,8 @@ const AdminUsers = () => {
                     value={profile.role}
                     onChange={async (e) => {
                       const newRole = e.target.value;
-                      const success = await updateLovable("profiles", profile.id, { role: newRole });
+                      const { data: r, error: rErr } = await supabase.functions.invoke("admin-management", { body: { action: "update_role", email: profile.email, role: newRole } });
+                      const success = !rErr && !(r as { error?: string } | null)?.error;
                       if (success) {
                         toast({ title: `Role alterada para ${newRole}` });
                         loadProfiles();
@@ -128,6 +129,7 @@ const AdminUsers = () => {
                   >
                     <option value="user">Usuário</option>
                     <option value="admin">Administrador</option>
+                    <option value="fin_admin">Administrador Financeiro</option>
                   </select>
                 </div>
                 <div className="flex gap-2">
@@ -168,6 +170,7 @@ const AdminUsers = () => {
               >
                 <option value="user">Usuário (Padrão)</option>
                 <option value="admin">Administrador (Total)</option>
+                <option value="fin_admin">Administrador Financeiro (só /financeiro)</option>
               </select>
             </div>
             <p className="text-[10px] text-muted-foreground">

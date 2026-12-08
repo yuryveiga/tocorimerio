@@ -11,7 +11,7 @@ Deno.serve(async (req) => {
     const bearer = req.headers.get("Authorization")?.replace(/^Bearer /, "");
     const { data: u } = bearer ? await db.auth.getUser(bearer) : { data: null };
     if (!u?.user) return json({ error: "Não autenticado" }, 401);
-    const { data: roles } = await db.from("user_roles").select("role").eq("user_id", u.user.id).eq("role", "admin").limit(1);
+    const { data: roles } = await db.from("user_roles").select("role").eq("user_id", u.user.id).in("role", ["admin", "fin_admin"]).limit(1);
     if (!roles?.length) return json({ error: "Apenas administradores" }, 403);
 
     const body = await req.json().catch(() => ({}));

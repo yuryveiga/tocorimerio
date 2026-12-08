@@ -16,7 +16,7 @@ import { useSugestoes } from "./useFin";
 import { FinStripeButton } from "./FinStripeButton";
 
 const hoje = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
-const vazio = () => ({ data: hoje(), data_tour: hoje(), hotel: "", nome_pax: "", quantidade: "1", contato: "", tour: "", valor: "", valor_cobrado: "", guia_responsavel: "", vendedor: "", comissao: "", modo_pagamento: "Pix", observacoes: "" });
+const vazio = () => ({ data: hoje(), data_tour: hoje(), hotel: "", nome_pax: "", quantidade: "1", contato: "", tax_id: "", email: "", endereco: "", tour: "", valor: "", valor_cobrado: "", guia_responsavel: "", vendedor: "", comissao: "", modo_pagamento: "Pix", observacoes: "" });
 type Desp = { descricao: string; valor: string };
 const num = (s: string) => { const n = Number(String(s).replace(/\./g, "").replace(",", ".")); return Number.isFinite(n) ? n : NaN; };
 const numOpt = (s: string) => (String(s).trim() === "" ? null : num(s));
@@ -45,9 +45,10 @@ export default function FinForm() {
       ]);
       if (!v) { toast.error("Venda não encontrada"); return; }
       setOrig(v);
+      const { data: cli } = v.cliente_id ? await supabase.from("fin_clientes").select("*").eq("id", v.cliente_id).maybeSingle() : { data: null };
       setAgendar(!!v.data_tour && v.data_tour !== v.data);
       const s = (x: unknown) => (x === null || x === undefined ? "" : String(x).replace(".", ","));
-      setF({ data: v.data, data_tour: v.data_tour || v.data, hotel: v.hotel || "", nome_pax: v.nome_pax, quantidade: String(v.quantidade || 1), contato: v.contato || "", tour: v.tour, valor: s(v.valor), valor_cobrado: s(v.valor_cobrado), guia_responsavel: v.guia_responsavel || "", vendedor: v.vendedor || "", comissao: s(v.comissao), modo_pagamento: v.modo_pagamento, observacoes: v.observacoes || "" });
+      setF({ data: v.data, data_tour: v.data_tour || v.data, hotel: v.hotel || "", nome_pax: v.nome_pax, quantidade: String(v.quantidade || 1), contato: v.contato || "", tax_id: cli?.tax_id || "", email: cli?.email || "", endereco: cli?.endereco || "", tour: v.tour, valor: s(v.valor), valor_cobrado: s(v.valor_cobrado), guia_responsavel: v.guia_responsavel || "", vendedor: v.vendedor || "", comissao: s(v.comissao), modo_pagamento: v.modo_pagamento, observacoes: v.observacoes || "" });
       setDesp((d || []).map(x => ({ descricao: x.descricao, valor: s(x.valor) })));
     })();
   }, [id]);
@@ -62,6 +63,17 @@ export default function FinForm() {
     return Math.round((valorCobradoFinal() || 0) * c) / 100;
   };
 
+  // Upserts the customer record from the sale's pax data: reuse linked client, else match by Tax ID or email.
+  async function salvarCliente(atual: string | null): Promise<string> {
+    const c = { nome: f.nome_pax.trim(), contato: f.contato.trim() || null, tax_id: f.tax_id.trim() || null, email: f.email.trim().toLowerCase() || null, endereco: f.endereco.trim() || null };
+    let cid = atual;
+    if (!cid && c.tax_id) cid = (await supabase.from("fin_clientes").select("id").eq("tax_id", c.tax_id).limit(1).maybeSingle()).data?.id || null;
+    if (!cid && c.email) cid = (await supabase.from("fin_clientes").select("id").eq("email", c.email).limit(1).maybeSingle()).data?.id || null;
+    if (cid) { const { error } = await supabase.from("fin_clientes").update(c).eq("id", cid); if (error) throw error; return cid; }
+    const { data, error } = await supabase.from("fin_clientes").insert(c).select("id").single();
+    if (error) throw error; return data.id;
+  }
+
   async function salvar(outra: boolean) {
     const valor = num(f.valor || "0"), cobrado = valorCobradoFinal(), comissao = comissaoRS();
     const quantidade = Number(f.quantidade);
@@ -74,9 +86,10 @@ export default function FinForm() {
       return toast.error("Confira os valores numéricos.");
     const row = { data: f.data, data_tour: dataPasseio, hotel: f.hotel.trim() || null, nome_pax: f.nome_pax.trim(), quantidade, contato: f.contato.trim() || null, tour: f.tour.trim(), valor, valor_cobrado: cobrado,
       guia_responsavel: f.guia_responsavel.trim() || null, vendedor: f.vendedor.trim() || null, comissao, despesas: Math.round(totalDesp * 100) / 100,
-      modo_pagamento: f.modo_pagamento, observacoes: f.observacoes.trim() || null };
+      modo_pagamento: f.modo_pagamento, observacoes: f.observacoes.trim() || null, cliente_id: null as string | null };
     setSaving(true);
     try {
+      row.cliente_id = await salvarCliente((orig?.cliente_id as string) || null);
       let vid = id;
       if (id && orig) {
         const edited = new Set<string>((orig.campos_editados as string[]) || []);
@@ -144,6 +157,9 @@ export default function FinForm() {
         <div><Label htmlFor="f-3758">Nome do pax *</Label><Input id="f-3758" value={f.nome_pax} onChange={set("nome_pax")} className="h-12" /></div>
         <div><Label htmlFor="f-quantidade">Número de pax (quantidade)</Label><Input id="f-quantidade" type="number" min="1" step="1" inputMode="numeric" value={f.quantidade} onChange={set("quantidade")} className="h-12" /></div>
         <div><Label htmlFor="f-contato">Contato/WhatsApp</Label><Input id="f-contato" type="tel" autoComplete="tel" placeholder="Ex.: +55 21 99999-9999" value={f.contato} onChange={set("contato")} className="h-12" /></div>
+        <div><Label htmlFor="f-taxid">Tax ID (CPF/Passaporte)</Label><Input id="f-taxid" value={f.tax_id} onChange={set("tax_id")} className="h-12" /></div>
+        <div><Label htmlFor="f-email">Email do cliente</Label><Input id="f-email" type="email" autoComplete="email" value={f.email} onChange={set("email")} className="h-12" /></div>
+        <div className="sm:col-span-2"><Label htmlFor="f-endereco">Endereço completo</Label><Input id="f-endereco" autoComplete="street-address" placeholder="Rua, número, cidade, país, CEP" value={f.endereco} onChange={set("endereco")} className="h-12" /></div>
         <div><Label htmlFor="f-899">Hotel</Label><Input id="f-899" value={f.hotel} onChange={set("hotel")} className="h-12" /></div>
         <div><Label htmlFor="f-6396">Tour *</Label><Input id="f-6396" list="fin-tours" value={f.tour} onChange={set("tour")} className="h-12" /></div>
         <div><Label htmlFor="f-4282">Valor (tabela)</Label><Input id="f-4282" {...money} value={f.valor} onChange={set("valor")} className="h-12" /></div>

@@ -33,7 +33,9 @@ const AdminLogin = () => {
       if (next) {
         window.location.href = next;
       } else {
-        navigate("/admin");
+        const { supabase } = await import("@/integrations/supabase/client");
+        const { data: roles } = await supabase.rpc("my_roles");
+        navigate((roles || []).includes("admin") ? "/admin" : "/financeiro");
       }
     }
     setIsLoading(false);
