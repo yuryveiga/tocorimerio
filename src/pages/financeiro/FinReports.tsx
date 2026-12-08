@@ -63,14 +63,21 @@ export default function FinReports() {
     ...(!guia ? [["Despesas fixas", -fixas, "deducao"], ["Despesas não recorrentes", -t.naoRecorrentes, "deducao"]] : []),
   ] as [string, number, string][];
 
+  const resultado = t.liquido < 0 ? "Prejuízo" : t.liquido > 0 ? "Lucro" : "Equilíbrio";
+  const fechamento = [
+    ["Líquido das vendas", base.liquido],
+    ["Despesas fixas", -t.fixas],
+    ["Despesas não recorrentes", -t.naoRecorrentes],
+  ] as const;
+
   function csv() {
     const money = (n: number) => n.toFixed(2).replace(".", ",");
     const rows = (r: unknown[][]) => r.map(l => l.map(csvCelula).join(";")).join("\n");
-    const despesas = guia ? "" : `\n\nDespesas fixas\n${rows([["Mês", "Descrição", "Valor"], ...fixasLinhas.map(l => [l.mes, l.descricao, money(Number(l.valor))]), ["Total despesas fixas", "", money(fixas)]])}\n\nDespesas não recorrentes\n${rows([["Descrição", "Vencimento", "Data de pagamento", "Valor"], ...operacionais.map(l => [l.descricao, fmtData(l.vencimento), l.data_pagamento ? fmtData(l.data_pagamento) : "Não pago", money(Number(l.valor))]), ["Total despesas não recorrentes", "", "", money(t.naoRecorrentes)], ["Fixas + não recorrentes", "", "", money(fixas + t.naoRecorrentes)], ["Líquido final", "", "", money(t.liquido)]])}\n`;
+    const despesas = guia ? "" : `\n\nDespesas fixas\n${rows([["Mês", "Descrição", "Valor"], ...fixasLinhas.map(l => [l.mes, l.descricao, money(Number(l.valor))]), ["Total despesas fixas", "", money(fixas)]])}\n\nDespesas não recorrentes\n${rows([["Descrição", "Vencimento", "Data de pagamento", "Valor"], ...operacionais.map(l => [l.descricao, fmtData(l.vencimento), l.data_pagamento ? fmtData(l.data_pagamento) : "Não pago", money(Number(l.valor))]), ["Total despesas não recorrentes", "", "", money(t.naoRecorrentes)]])}\n`;
     const blob = new Blob(["\ufeff" + toCSV(vendas) + `
 
 Nota Fiscal (6%)
-${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.chave, g.n, money(g.notaFiscal)]), ["Total Nota Fiscal", "", money(t.notaFiscal)], ["Líquido final", "", money(t.liquido)]])}` + despesas], { type: "text/csv;charset=utf-8" });
+${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.chave, g.n, money(g.notaFiscal)]), ["Total Nota Fiscal", "", money(t.notaFiscal)]])}` + despesas + (guia ? "" : `\n\nResultado final\n${rows([["Descrição", "Valor"], ...fechamento.map(([rotulo, valor]) => [rotulo, money(valor)]), ["Líquido final", money(t.liquido)], [resultado, money(Math.abs(t.liquido))]])}`)], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome + ".csv"; a.click();
   }
 
@@ -133,7 +140,7 @@ ${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.c
           body: fixasLinhas.map(l => [l.descricao, l.mes.split("-").reverse().join("/"), fmtBRL(Number(l.valor))]), foot: [["Total despesas fixas", "", fmtBRL(fixas)]], columnStyles: { 2: { halign: "right" } } });
         autoTable(doc, { ...estiloTabela, startY: tituloSecao("Despesas não recorrentes", ultimaLinha() + 10), head: [["Despesa", "Vencimento", "Pagamento", "Valor"]],
           body: operacionais.map(l => [l.descricao, fmtData(l.vencimento), l.data_pagamento ? fmtData(l.data_pagamento) : "Não pago", fmtBRL(l.valor)]),
-          foot: [["Total despesas não recorrentes", "", "", fmtBRL(t.naoRecorrentes)], ["Fixas + não recorrentes", "", "", fmtBRL(fixas + t.naoRecorrentes)], ["Líquido final", "", "", fmtBRL(t.liquido)]], columnStyles: { 3: { halign: "right" } } });
+          foot: [["Total despesas não recorrentes", "", "", fmtBRL(t.naoRecorrentes)]], columnStyles: { 3: { halign: "right" } } });
       }
       const resumo = (titulo: string, primeiraColuna: string, k: (v: FinVenda) => string) => {
         autoTable(doc, { ...estiloTabela, startY: tituloSecao(titulo, ultimaLinha() + 10), head: [[primeiraColuna, "Vendas", "Bruto", "Comissões", "Despesas", "NF 6%", "Líquido"]],
@@ -141,6 +148,15 @@ ${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.c
       };
       resumo("Resumo por guia", "Guia", v => v.guia_responsavel || "Não informado");
       resumo("Resumo por pagamento", "Forma de pagamento", v => v.modo_pagamento);
+
+      if (!guia) {
+        autoTable(doc, { ...estiloTabela, startY: tituloSecao("Resultado final · " + resultado, ultimaLinha() + 10),
+          head: [["Descrição", "Valor"]], body: fechamento.map(([rotulo, valor]) => [rotulo, fmtBRL(valor)]),
+          foot: [["Líquido final · " + resultado, fmtBRL(t.liquido)]], columnStyles: { 1: { halign: "right" } } });
+        const y = ultimaLinha() + 5;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(...cinza);
+        doc.text("O líquido das vendas já desconta comissões, despesas das vendas e Nota Fiscal (6%).", margem, y);
+      }
 
       const paginas = doc.getNumberOfPages();
       for (let pagina = 1; pagina <= paginas; pagina++) {
@@ -218,7 +234,13 @@ ${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.c
       </>}
 
       {!guia && <section className="rounded-2xl border border-border bg-card p-5 shadow-sm"><div className="mb-4"><h2 className="font-sans text-base font-semibold">Despesas fixas</h2><p className="text-xs text-muted-foreground">Despesas recorrentes dos meses do período. Para cadastrar ou dar baixa, use o menu Despesas Fixas.</p></div>{fixasLinhas.length ? <ul className="divide-y divide-border">{fixasLinhas.map((l, i) => <li key={`${l.mes}-${i}`} className="flex flex-wrap justify-between gap-2 py-3"><div className="min-w-0"><p className="break-words font-medium">{l.descricao}</p><p className="text-sm text-muted-foreground">Mês: {l.mes}</p></div><strong>{fmtBRL(l.valor)}</strong></li>)}</ul> : <p className="text-sm text-muted-foreground">Nenhuma despesa fixa no período.</p>}<p className="mt-4 border-t border-border pt-4 text-right font-semibold">Total de despesas fixas: {fmtBRL(fixas)}</p></section>}
-      {!guia && <section className="rounded-2xl border border-border bg-card p-5 shadow-sm"><div className="mb-4"><h2 className="font-sans text-base font-semibold">Despesas não recorrentes</h2><p className="text-xs text-muted-foreground">Despesas operacionais com vencimento no período.</p></div>{operacionais.length ? <ul className="divide-y divide-border">{operacionais.map(d => <li key={d.id} className="flex flex-wrap justify-between gap-2 py-3"><div className="min-w-0"><p className="break-words font-medium">{d.descricao}</p><p className="text-sm text-muted-foreground">Vencimento: {fmtData(d.vencimento)} · {d.data_pagamento ? `Pago em ${fmtData(d.data_pagamento)}` : "Não pago"}</p></div><strong>{fmtBRL(d.valor)}</strong></li>)}</ul> : <p className="text-sm text-muted-foreground">Nenhuma despesa não recorrente no período.</p>}<p className="mt-4 border-t border-border pt-4 text-right font-semibold">Fixas + não recorrentes: {fmtBRL(fixas + t.naoRecorrentes)}</p></section>}
+      {!guia && <section className="rounded-2xl border border-border bg-card p-5 shadow-sm"><div className="mb-4"><h2 className="font-sans text-base font-semibold">Despesas não recorrentes</h2><p className="text-xs text-muted-foreground">Despesas operacionais com vencimento no período.</p></div>{operacionais.length ? <ul className="divide-y divide-border">{operacionais.map(d => <li key={d.id} className="flex flex-wrap justify-between gap-2 py-3"><div className="min-w-0"><p className="break-words font-medium">{d.descricao}</p><p className="text-sm text-muted-foreground">Vencimento: {fmtData(d.vencimento)} · {d.data_pagamento ? `Pago em ${fmtData(d.data_pagamento)}` : "Não pago"}</p></div><strong>{fmtBRL(d.valor)}</strong></li>)}</ul> : <p className="text-sm text-muted-foreground">Nenhuma despesa não recorrente no período.</p>}<p className="mt-4 border-t border-border pt-4 text-right font-semibold">Total de despesas não recorrentes: {fmtBRL(t.naoRecorrentes)}</p></section>}
+      {!guia && !isLoading && !loadingOp && !erroOp && <section aria-label="Resultado final" className="border-t-2 border-border py-6">
+        <h2 className="text-xl font-bold">Resultado final</h2>
+        <p className="mt-1 text-sm text-muted-foreground">O líquido das vendas já desconta comissões, despesas das vendas e Nota Fiscal (6%).</p>
+        <dl className="mt-5 space-y-3">{fechamento.map(([rotulo, valor]) => <div key={rotulo} className="flex justify-between gap-4 text-sm"><dt>{rotulo}</dt><dd className={valor < 0 ? "font-semibold text-destructive" : "font-semibold"}>{fmtBRL(valor)}</dd></div>)}</dl>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"><div><p className="font-semibold">Líquido final</p><p className={t.liquido < 0 ? "text-sm font-semibold text-destructive" : "text-sm font-semibold text-primary"}>{resultado}</p></div><strong className={t.liquido < 0 ? "text-2xl text-destructive" : "text-2xl text-primary"}>{fmtBRL(t.liquido)}</strong></div>
+      </section>}
       {guia && <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5"><p className="text-sm text-muted-foreground">Acerto de comissões</p><p className="mt-1 text-lg">Comissões a pagar para <strong>{guia}</strong></p><p className="mt-2 text-2xl font-bold text-primary">{fmtBRL(t.comissoes)}</p><p className="mt-2 text-xs text-muted-foreground">Despesas da empresa não são descontadas neste filtro.</p></div>}
     </div>
   );
