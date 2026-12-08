@@ -77,7 +77,7 @@ export default function FinReports() {
     const blob = new Blob(["\ufeff" + toCSV(vendas) + `
 
 Nota Fiscal (6%)
-${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.chave, g.n, money(g.notaFiscal)]), ["Total Nota Fiscal", "", money(t.notaFiscal)]])}` + despesas + (guia ? "" : `\n\nResultado final\n${rows([["Descrição", "Valor"], ...fechamento.map(([rotulo, valor]) => [rotulo, money(valor)]), ["Líquido final", money(t.liquido)], [resultado, money(Math.abs(t.liquido))]])}`)], { type: "text/csv;charset=utf-8" });
+${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.chave, g.n, money(g.notaFiscal)]), ["Total Nota Fiscal", "", money(t.notaFiscal)]])}` + despesas + (guia ? "" : `\n\nResultado final\n${rows([["Descrição", "Valor"], ...fechamento.map(([rotulo, valor]) => [rotulo, money(valor)]), ["RESULTADO", money(t.liquido)], [resultado, money(Math.abs(t.liquido))]])}`)], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome + ".csv"; a.click();
   }
 
@@ -115,7 +115,7 @@ ${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.c
       doc.setFontSize(8); doc.text(`Período: ${periodo}${guia ? ` · Guia: ${guia}` : ""}`, largura - 14, 14, { align: "right" });
       doc.text(`Emitido em ${new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(new Date())}`, largura - 14, 21, { align: "right" });
 
-      const indicadores = [["RECEITA BRUTA", fmtBRL(t.bruto)], ["COMISSÕES", fmtBRL(t.comissoes)], ["DESPESAS", fmtBRL(t.despesas + fixas + t.naoRecorrentes)], ["NOTA FISCAL (6%)", fmtBRL(t.notaFiscal)], ["LÍQUIDO FINAL", fmtBRL(t.liquido)], ["VENDAS / PAX", `${t.n} / ${totalPax}`]];
+      const indicadores = [["RECEITA BRUTA", fmtBRL(t.bruto)], ["COMISSÕES", fmtBRL(t.comissoes)], ["DESPESAS", fmtBRL(t.despesas + fixas + t.naoRecorrentes)], ["NOTA FISCAL (6%)", fmtBRL(t.notaFiscal)], ["RESULTADO", fmtBRL(t.liquido)], ["VENDAS / PAX", `${t.n} / ${totalPax}`]];
       const espaco = 4; const cardW = (largura - margem * 2 - espaco * 5) / 6;
       indicadores.forEach(([rotulo, valor], i) => {
         const x = margem + i * (cardW + espaco);
@@ -152,7 +152,7 @@ ${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.c
       if (!guia) {
         autoTable(doc, { ...estiloTabela, startY: tituloSecao("Resultado final · " + resultado, ultimaLinha() + 10),
           head: [["Descrição", "Valor"]], body: fechamento.map(([rotulo, valor]) => [rotulo, fmtBRL(valor)]),
-          foot: [["Líquido final · " + resultado, fmtBRL(t.liquido)]], columnStyles: { 1: { halign: "right" } } });
+          foot: [["RESULTADO · " + resultado, fmtBRL(t.liquido)]], columnStyles: { 1: { halign: "right" } } });
         const y = ultimaLinha() + 5;
         doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(...cinza);
         doc.text("O líquido das vendas já desconta comissões, despesas das vendas e Nota Fiscal (6%).", margem, y);
@@ -217,7 +217,7 @@ ${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.c
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
             <h2 className="font-sans text-base font-semibold">Composição do resultado</h2><p className="mb-4 text-xs text-muted-foreground">Da receita bruta ao líquido final.</p>
             <dl className="space-y-3">{composicao.map(([rotulo, valor, tipo]) => <div key={rotulo} className="flex items-center justify-between gap-4 text-sm"><dt className="text-muted-foreground">{rotulo}</dt><dd className={tipo === "deducao" && valor !== 0 ? "font-medium text-destructive" : "font-medium"}>{tipo === "deducao" && valor !== 0 ? "− " : ""}{fmtBRL(Math.abs(valor))}</dd></div>)}</dl>
-            <div className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-4"><span className="font-semibold">Líquido final</span><strong className="text-lg text-primary">{fmtBRL(t.liquido)}</strong></div>
+            <div className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-4"><span className="font-semibold">RESULTADO</span><strong className="text-lg text-primary">{fmtBRL(t.liquido)}</strong></div>
           </div>
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
             <h2 className="font-sans text-base font-semibold">Receita por forma de pagamento</h2><p className="mb-4 text-xs text-muted-foreground">Participação de cada modalidade no período.</p>
@@ -239,7 +239,7 @@ ${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.c
         <h2 className="text-xl font-bold">Resultado final</h2>
         <p className="mt-1 text-sm text-muted-foreground">O líquido das vendas já desconta comissões, despesas das vendas e Nota Fiscal (6%).</p>
         <dl className="mt-5 space-y-3">{fechamento.map(([rotulo, valor]) => <div key={rotulo} className="flex justify-between gap-4 text-sm"><dt>{rotulo}</dt><dd className={valor < 0 ? "font-semibold text-destructive" : "font-semibold"}>{fmtBRL(valor)}</dd></div>)}</dl>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"><div><p className="font-semibold">Líquido final</p><p className={t.liquido < 0 ? "text-sm font-semibold text-destructive" : "text-sm font-semibold text-primary"}>{resultado}</p></div><strong className={t.liquido < 0 ? "text-2xl text-destructive" : "text-2xl text-primary"}>{fmtBRL(t.liquido)}</strong></div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"><div><p className="font-semibold">RESULTADO</p><p className={t.liquido < 0 ? "text-sm font-semibold text-destructive" : "text-sm font-semibold text-primary"}>{resultado}</p></div><strong className={t.liquido < 0 ? "text-2xl text-destructive" : "text-2xl text-primary"}>{fmtBRL(t.liquido)}</strong></div>
       </section>}
       {guia && <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5"><p className="text-sm text-muted-foreground">Acerto de comissões</p><p className="mt-1 text-lg">Comissões a pagar para <strong>{guia}</strong></p><p className="mt-2 text-2xl font-bold text-primary">{fmtBRL(t.comissoes)}</p><p className="mt-2 text-xs text-muted-foreground">Despesas da empresa não são descontadas neste filtro.</p></div>}
     </div>
