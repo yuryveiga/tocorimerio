@@ -1,8 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { csvCelula, despesaVencida, limiteAlertaDespesas, rotuloVencimento, vencimentoMes, totaisRelatorio, type DespesaOperacional } from "./finOperacionais";
+import type { FinVenda } from "./financeiro";
 
 const d = (p: Partial<DespesaOperacional> = {}): DespesaOperacional => ({ id: "1", descricao: "Transporte", valor: 100, vencimento: "2026-11-26", data_pagamento: null, ...p });
 describe("despesas operacionais", () => {
+  it("desconta Nota Fiscal de 6% junto com despesas fixas e operacionais", () => {
+    const venda: FinVenda = { id: "antiga", data: "2025-01-01", nome_pax: "A", quantidade: 1, contato: null, hotel: null, tour: "T", valor: 0, valor_cobrado: 1000, guia_responsavel: null, comissao: 100, despesas: 50, modo_pagamento: "Pix", origem: "manual", id_externo: null, observacoes: null, campos_editados: [] };
+    const t = totaisRelatorio([venda], 200, [d()]);
+    expect(t.notaFiscal).toBe(60); expect(t.liquido).toBe(490);
+  });
   it("importa vencimento para o novo mês sem inventar datas ausentes", () => {
     expect(vencimentoMes("2026-01-31", "2026-02")).toBe("2026-02-28");
     expect(vencimentoMes("2026-11-10", "2026-12")).toBe("2026-12-10");

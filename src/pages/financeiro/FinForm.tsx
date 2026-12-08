@@ -11,7 +11,7 @@ import { CalendarIcon, Plus, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { MODOS_PAGAMENTO, PIX_A_PARTIR, dataTourVenda, fmtBRL, liquidoVenda, valorComTaxaCartao } from "@/lib/financeiro";
+import { MODOS_PAGAMENTO, PIX_A_PARTIR, dataTourVenda, fmtBRL, liquidoVenda, notaFiscalVenda, valorComTaxaCartao } from "@/lib/financeiro";
 import { useSugestoes } from "./useFin";
 import { FinStripeButton } from "./FinStripeButton";
 
@@ -176,6 +176,7 @@ export default function FinForm() {
           onLink={t => setF(prev => ({ ...prev, observacoes: [prev.observacoes, t].filter(Boolean).join("\n") }))} /></div>
       </div>
       <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/5 p-3"><span className="text-sm font-medium">Nota Fiscal · 6% do valor cobrado</span><strong>{fmtBRL(notaFiscalVenda({ valor_cobrado: valorCobradoFinal() || 0 }))}</strong></div>
         <div className="flex items-center justify-between"><Label>Despesas · total {fmtBRL(totalDesp)}</Label>
           <Button type="button" variant="outline" size="sm" onClick={() => setDesp([...desp, { descricao: "", valor: "" }])}><Plus className="w-4 h-4 mr-1" />Despesa</Button></div>
         {desp.map((d, i) => (
@@ -187,7 +188,7 @@ export default function FinForm() {
         ))}
       </div>
       <div><Label>Observações</Label><Textarea value={f.observacoes} onChange={set("observacoes")} /></div>
-      <p className="text-sm">Líquido desta venda: <strong>{fmtBRL(liquidoVenda({ valor_cobrado: valorCobradoFinal() || 0, comissao: comissaoRS() || 0, despesas: totalDesp }))}</strong></p>
+      <p className="text-sm">Líquido desta venda: <strong>{fmtBRL(liquidoVenda({ valor: num(f.valor) || 0, valor_cobrado: valorCobradoFinal() || 0, comissao: comissaoRS() || 0, despesas: totalDesp }))}</strong></p>
       <div className="flex flex-col sm:flex-row gap-3">
         <Button className="h-12 text-base" disabled={saving} onClick={() => salvar(false)}>{saving ? "Salvando..." : "Salvar"}</Button>
         <Button className="h-12 text-base" variant="outline" disabled={saving} onClick={() => salvar(true)}>Salvar e cadastrar outra</Button>

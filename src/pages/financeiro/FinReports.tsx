@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CalendarRange, Download, FileText, LoaderCircle, SlidersHorizontal, UsersRound, WalletCards } from "lucide-react";
 import { toast } from "sonner";
-import { agrupar, fmtBRL, fmtData, liquidoVenda, mesRange, toCSV, totais, type FinVenda } from "@/lib/financeiro";
+import { agrupar, fmtBRL, fmtData, liquidoVenda, mesRange, notaFiscalVenda, toCSV, totais, type FinVenda } from "@/lib/financeiro";
 import { useVendas } from "./useFin";
 import { FinCards } from "./FinCards";
 import { csvCelula, totaisRelatorio, type DespesaOperacional } from "@/lib/finOperacionais";
@@ -52,12 +52,14 @@ export default function FinReports() {
   const totalPax = vendas.reduce((soma, v) => soma + Number(v.quantidade || 0), 0);
   const ticketMedio = t.n ? t.bruto / t.n : 0;
   const semDados = !vendas.length && !fixasLinhas.length && !operacionais.length;
+  const notasPorMes = agrupar(vendas, v => v.data.slice(0, 7)).sort((a, b) => a.chave.localeCompare(b.chave));
   const resumoPagamento = agrupar(vendas, v => v.modo_pagamento);
   const resumoGuias = agrupar(vendas, v => v.guia_responsavel || "Não informado");
   const composicao = [
     ["Receita bruta", t.bruto, "receita"],
     ["Comissões", -t.comissoes, "deducao"],
     ["Despesas das vendas", -t.despesas, "deducao"],
+    ["Nota Fiscal (6%)", -t.notaFiscal, "deducao"],
     ...(!guia ? [["Despesas fixas", -fixas, "deducao"], ["Despesas não recorrentes", -t.naoRecorrentes, "deducao"]] : []),
   ] as [string, number, string][];
 
@@ -65,7 +67,10 @@ export default function FinReports() {
     const money = (n: number) => n.toFixed(2).replace(".", ",");
     const rows = (r: unknown[][]) => r.map(l => l.map(csvCelula).join(";")).join("\n");
     const despesas = guia ? "" : `\n\nDespesas fixas\n${rows([["Mês", "Descrição", "Valor"], ...fixasLinhas.map(l => [l.mes, l.descricao, money(Number(l.valor))]), ["Total despesas fixas", "", money(fixas)]])}\n\nDespesas não recorrentes\n${rows([["Descrição", "Vencimento", "Data de pagamento", "Valor"], ...operacionais.map(l => [l.descricao, fmtData(l.vencimento), l.data_pagamento ? fmtData(l.data_pagamento) : "Não pago", money(Number(l.valor))]), ["Total despesas não recorrentes", "", "", money(t.naoRecorrentes)], ["Fixas + não recorrentes", "", "", money(fixas + t.naoRecorrentes)], ["Líquido final", "", "", money(t.liquido)]])}\n`;
-    const blob = new Blob(["\ufeff" + toCSV(vendas) + despesas], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob(["\ufeff" + toCSV(vendas) + `
+
+Nota Fiscal (6%)
+${rows([["Mês da venda", "Vendas", "Nota Fiscal"], ...notasPorMes.map(g => [g.chave, g.n, money(g.notaFiscal)]), ["Total Nota Fiscal", "", money(t.notaFiscal)], ["Líquido final", "", money(t.liquido)]])}` + despesas], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome + ".csv"; a.click();
   }
 
@@ -103,8 +108,8 @@ export default function FinReports() {
       doc.setFontSize(8); doc.text(`Período: ${periodo}${guia ? ` · Guia: ${guia}` : ""}`, largura - 14, 14, { align: "right" });
       doc.text(`Emitido em ${new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(new Date())}`, largura - 14, 21, { align: "right" });
 
-      const indicadores = [["RECEITA BRUTA", fmtBRL(t.bruto)], ["COMISSÕES", fmtBRL(t.comissoes)], ["DESPESAS", fmtBRL(t.despesas + fixas + t.naoRecorrentes)], ["LÍQUIDO FINAL", fmtBRL(t.liquido)], ["VENDAS / PAX", `${t.n} / ${totalPax}`]];
-      const espaco = 4; const cardW = (largura - margem * 2 - espaco * 4) / 5;
+      const indicadores = [["RECEITA BRUTA", fmtBRL(t.bruto)], ["COMISSÕES", fmtBRL(t.comissoes)], ["DESPESAS", fmtBRL(t.despesas + fixas + t.naoRecorrentes)], ["NOTA FISCAL (6%)", fmtBRL(t.notaFiscal)], ["LÍQUIDO FINAL", fmtBRL(t.liquido)], ["VENDAS / PAX", `${t.n} / ${totalPax}`]];
+      const espaco = 4; const cardW = (largura - margem * 2 - espaco * 5) / 6;
       indicadores.forEach(([rotulo, valor], i) => {
         const x = margem + i * (cardW + espaco);
         doc.setFillColor(247, 249, 247); doc.roundedRect(x, 40, cardW, 22, 2, 2, "F");
@@ -113,12 +118,16 @@ export default function FinReports() {
       });
 
       autoTable(doc, { ...estiloTabela, startY: tituloSecao("Vendas do período", 72),
-        head: [["Data", "Cliente", "Qtd.", "Hotel", "Tour", "Guia", "Pagamento", "Cobrado", "Comissão", "Despesas", "Líquido"]],
-        body: vendas.slice().reverse().map((v: FinVenda) => [fmtData(v.data), v.nome_pax, v.quantidade, v.hotel || "—", v.tour, v.guia_responsavel || "—", v.modo_pagamento, fmtBRL(v.valor_cobrado), fmtBRL(v.comissao), fmtBRL(v.despesas), fmtBRL(liquidoVenda(v))]),
-        foot: [["Totais", `${t.n} vendas`, totalPax, "", "", "", "", fmtBRL(t.bruto), fmtBRL(t.comissoes), fmtBRL(t.despesas), fmtBRL(base.liquido)]],
-        columnStyles: { 0: { cellWidth: 18 }, 2: { halign: "center", cellWidth: 10 }, 7: { halign: "right" }, 8: { halign: "right" }, 9: { halign: "right" }, 10: { halign: "right" } },
+        head: [["Data", "Cliente", "Qtd.", "Hotel", "Tour", "Guia", "Pagamento", "Cobrado", "Comissão", "Despesas", "NF 6%", "Líquido"]],
+        body: vendas.slice().reverse().map((v: FinVenda) => [fmtData(v.data), v.nome_pax, v.quantidade, v.hotel || "—", v.tour, v.guia_responsavel || "—", v.modo_pagamento, fmtBRL(v.valor_cobrado), fmtBRL(v.comissao), fmtBRL(v.despesas), fmtBRL(notaFiscalVenda(v)), fmtBRL(liquidoVenda(v))]),
+        foot: [["Totais", `${t.n} vendas`, totalPax, "", "", "", "", fmtBRL(t.bruto), fmtBRL(t.comissoes), fmtBRL(t.despesas), fmtBRL(t.notaFiscal), fmtBRL(base.liquido)]],
+        columnStyles: { 0: { cellWidth: 18 }, 2: { halign: "center", cellWidth: 10 }, 7: { halign: "right" }, 8: { halign: "right" }, 9: { halign: "right" }, 10: { halign: "right" }, 11: { halign: "right" } },
       });
 
+      autoTable(doc, { ...estiloTabela, startY: tituloSecao("Nota Fiscal · 6% do valor cobrado", ultimaLinha() + 10),
+        head: [["Mês da venda", "Vendas", "Nota Fiscal"]],
+        body: notasPorMes.map(g => [g.chave.split("-").reverse().join("/"), g.n, fmtBRL(g.notaFiscal)]),
+        foot: [["Total Nota Fiscal", t.n, fmtBRL(t.notaFiscal)]], columnStyles: { 2: { halign: "right" } } });
       if (!guia) {
         autoTable(doc, { ...estiloTabela, startY: tituloSecao("Despesas fixas", ultimaLinha() + 10), head: [["Despesa", "Competência", "Valor"]],
           body: fixasLinhas.map(l => [l.descricao, l.mes.split("-").reverse().join("/"), fmtBRL(Number(l.valor))]), foot: [["Total despesas fixas", "", fmtBRL(fixas)]], columnStyles: { 2: { halign: "right" } } });
@@ -127,8 +136,8 @@ export default function FinReports() {
           foot: [["Total despesas não recorrentes", "", "", fmtBRL(t.naoRecorrentes)], ["Fixas + não recorrentes", "", "", fmtBRL(fixas + t.naoRecorrentes)], ["Líquido final", "", "", fmtBRL(t.liquido)]], columnStyles: { 3: { halign: "right" } } });
       }
       const resumo = (titulo: string, primeiraColuna: string, k: (v: FinVenda) => string) => {
-        autoTable(doc, { ...estiloTabela, startY: tituloSecao(titulo, ultimaLinha() + 10), head: [[primeiraColuna, "Vendas", "Bruto", "Comissões", "Despesas", "Líquido"]],
-          body: agrupar(vendas, k).map(g => [g.chave, g.n, fmtBRL(g.bruto), fmtBRL(g.comissoes), fmtBRL(g.despesas), fmtBRL(g.liquido)]), columnStyles: { 1: { halign: "center" }, 2: { halign: "right" }, 3: { halign: "right" },        4: { halign: "right" }, 5: { halign: "right" } } });
+        autoTable(doc, { ...estiloTabela, startY: tituloSecao(titulo, ultimaLinha() + 10), head: [[primeiraColuna, "Vendas", "Bruto", "Comissões", "Despesas", "NF 6%", "Líquido"]],
+          body: agrupar(vendas, k).map(g => [g.chave, g.n, fmtBRL(g.bruto), fmtBRL(g.comissoes), fmtBRL(g.despesas), fmtBRL(g.notaFiscal), fmtBRL(g.liquido)]), columnStyles: { 1: { halign: "center" }, 2: { halign: "right" }, 3: { halign: "right" },        4: { halign: "right" }, 5: { halign: "right" }, 6: { halign: "right" } } });
       };
       resumo("Resumo por guia", "Guia", v => v.guia_responsavel || "Não informado");
       resumo("Resumo por pagamento", "Forma de pagamento", v => v.modo_pagamento);
@@ -173,6 +182,10 @@ export default function FinReports() {
         <section className="space-y-3">
           <div><h2 className="text-xl font-bold">Resumo executivo</h2><p className="text-sm text-muted-foreground">Visão consolidada do período selecionado.</p></div>
           <FinCards t={t} />
+          <section aria-label="Nota Fiscal por mês" className="rounded-xl border-2 border-primary/40 bg-primary/5 p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">Nota Fiscal · 6%</h2><p className="text-sm text-muted-foreground">Sobre o valor cobrado de cada venda, pela data da venda.</p></div><strong className="text-2xl text-primary">{fmtBRL(t.notaFiscal)}</strong></div>
+            <dl className="mt-4 divide-y divide-primary/20">{notasPorMes.map(g => <div key={g.chave} className="flex flex-wrap justify-between gap-2 py-2 text-sm"><dt>{g.chave.split("-").reverse().join("/")} · {g.n} vendas</dt><dd className="font-semibold">{fmtBRL(g.notaFiscal)}</dd></div>)}</dl>
+          </section>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4"><span className="rounded-lg bg-muted p-2"><WalletCards className="h-5 w-5 text-primary" /></span><div><p className="text-xs text-muted-foreground">Ticket médio por venda</p><p className="text-lg font-semibold">{fmtBRL(ticketMedio)}</p></div></div>
             <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4"><span className="rounded-lg bg-muted p-2"><UsersRound className="h-5 w-5 text-primary" /></span><div><p className="text-xs text-muted-foreground">Total de passageiros</p><p className="text-lg font-semibold">{totalPax} pax</p></div></div>
@@ -198,7 +211,7 @@ export default function FinReports() {
 
         <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="border-b border-border p-5"><h2 className="font-sans text-base font-semibold">Vendas do período</h2><p className="text-xs text-muted-foreground">{t.n} vendas · {totalPax} passageiros</p></div>
-          {vendas.length ? <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/60 text-left text-xs uppercase tracking-wide text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Data</th><th className="px-4 py-3 font-medium">Cliente</th><th className="px-4 py-3 font-medium">Tour</th><th className="px-4 py-3 font-medium">Guia</th><th className="px-4 py-3 text-right font-medium">Cobrado</th><th className="px-4 py-3 text-right font-medium">Líquido</th></tr></thead><tbody className="divide-y divide-border">{vendas.slice().reverse().map(v => <tr key={v.id} className="hover:bg-muted/30"><td className="whitespace-nowrap px-4 py-3">{fmtData(v.data)}</td><td className="px-4 py-3"><p className="font-medium">{v.nome_pax}</p><p className="text-xs text-muted-foreground">{v.quantidade} pax · {v.modo_pagamento}</p></td><td className="max-w-64 px-4 py-3">{v.tour}</td><td className="px-4 py-3">{v.guia_responsavel || "—"}</td><td className="whitespace-nowrap px-4 py-3 text-right">{fmtBRL(v.valor_cobrado)}</td><td className="whitespace-nowrap px-4 py-3 text-right font-semibold">{fmtBRL(liquidoVenda(v))}</td></tr>)}</tbody><tfoot className="border-t border-border bg-muted/40 font-semibold"><tr><td colSpan={4} className="px-4 py-4">Total consolidado</td><td className="whitespace-nowrap px-4 py-4 text-right">{fmtBRL(t.bruto)}</td><td className="whitespace-nowrap px-4 py-4 text-right text-primary">{fmtBRL(base.liquido)}</td></tr></tfoot></table></div> : <p className="p-6 text-sm text-muted-foreground">Nenhuma venda encontrada para os filtros selecionados.</p>}
+          {vendas.length ? <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/60 text-left text-xs uppercase tracking-wide text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Data</th><th className="px-4 py-3 font-medium">Cliente</th><th className="px-4 py-3 font-medium">Tour</th><th className="px-4 py-3 font-medium">Guia</th><th className="px-4 py-3 text-right font-medium">Cobrado</th><th className="px-4 py-3 text-right font-medium">Nota Fiscal (6%)</th><th className="px-4 py-3 text-right font-medium">Líquido</th></tr></thead><tbody className="divide-y divide-border">{vendas.slice().reverse().map(v => <tr key={v.id} className="hover:bg-muted/30"><td className="whitespace-nowrap px-4 py-3">{fmtData(v.data)}</td><td className="px-4 py-3"><p className="font-medium">{v.nome_pax}</p><p className="text-xs text-muted-foreground">{v.quantidade} pax · {v.modo_pagamento}</p></td><td className="max-w-64 px-4 py-3">{v.tour}</td><td className="px-4 py-3">{v.guia_responsavel || "—"}</td><td className="whitespace-nowrap px-4 py-3 text-right">{fmtBRL(v.valor_cobrado)}</td><td className="whitespace-nowrap px-4 py-3 text-right">{fmtBRL(notaFiscalVenda(v))}</td><td className="whitespace-nowrap px-4 py-3 text-right font-semibold">{fmtBRL(liquidoVenda(v))}</td></tr>)}</tbody><tfoot className="border-t border-border bg-muted/40 font-semibold"><tr><td colSpan={4} className="px-4 py-4">Total consolidado</td><td className="whitespace-nowrap px-4 py-4 text-right">{fmtBRL(t.bruto)}</td><td className="whitespace-nowrap px-4 py-4 text-right">{fmtBRL(t.notaFiscal)}</td><td className="whitespace-nowrap px-4 py-4 text-right text-primary">{fmtBRL(base.liquido)}</td></tr></tfoot></table></div> : <p className="p-6 text-sm text-muted-foreground">Nenhuma venda encontrada para os filtros selecionados.</p>}
         </section>
 
         {resumoGuias.length > 0 && <section className="rounded-2xl border border-border bg-card p-5 shadow-sm"><h2 className="font-sans text-base font-semibold">Desempenho por guia</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{resumoGuias.map(g => <div key={g.chave} className="rounded-xl bg-muted/50 p-4"><p className="font-semibold">{g.chave}</p><p className="mt-1 text-xs text-muted-foreground">{g.n} vendas · {fmtBRL(g.comissoes)} em comissões</p><p className="mt-2 text-sm font-semibold">{fmtBRL(g.bruto)}</p></div>)}</div></section>}

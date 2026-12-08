@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription } from "@/components/ui/alert-dialog";
 import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { MODOS_PAGAMENTO, fmtBRL, fmtData, liquidoVenda, mesRange, pendente, totais, type FinVenda } from "@/lib/financeiro";
+import { MODOS_PAGAMENTO, fmtBRL, fmtData, liquidoVenda, mesRange, notaFiscalVenda, pendente, totais, type FinVenda } from "@/lib/financeiro";
 import { useVendas } from "./useFin";
 import { FinCards } from "./FinCards";
 
@@ -87,7 +87,7 @@ export default function FinList() {
             {pendente(sel) && <p className="text-sm text-destructive">Venda do site pendente de preenchimento (guia, comissão ou hotel).</p>}
             <dl className="grid grid-cols-2 gap-2 text-sm">
               {([["Data", fmtData(sel.data)], ["Data do passeio", fmtData(sel.data_tour || sel.data)], ["Quantidade", `${sel.quantidade || 1} pax`], ["Contato/WhatsApp", sel.contato || "—"], ["Hotel", sel.hotel || "—"], ["Tour", sel.tour], ["Guia", sel.guia_responsavel || "—"], ["Valor", fmtBRL(sel.valor)], ["Valor cobrado", fmtBRL(sel.valor_cobrado)],
-                ["Comissão", sel.comissao === null ? "—" : fmtBRL(sel.comissao)], ["Despesas", fmtBRL(sel.despesas)], ["Pagamento", sel.modo_pagamento], ["Origem", sel.origem], ["Líquido", fmtBRL(liquidoVenda(sel))]] as const)
+                ["Comissão", sel.comissao === null ? "—" : fmtBRL(sel.comissao)], ["Despesas", fmtBRL(sel.despesas)], ["Nota Fiscal (6%)", fmtBRL(notaFiscalVenda(sel))], ["Pagamento", sel.modo_pagamento], ["Origem", sel.origem], ["Líquido", fmtBRL(liquidoVenda(sel))]] as const)
                 .map(([k, v]) => <div key={k}><dt className="text-muted-foreground text-xs">{k}</dt><dd className="font-medium">{v}</dd></div>)}
             </dl>
             {sel.observacoes && <p className="text-sm whitespace-pre-wrap">{sel.observacoes}</p>}
