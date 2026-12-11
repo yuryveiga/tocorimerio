@@ -24,8 +24,8 @@ const copy = {
   pt: {
     title: "Calendário Maracanã + Flamengo | Tour Futebol com Alma",
     desc: "Calendário diário do tour Futebol com Alma: Maracanã, Museu do Flamengo e Gávea, com transfer da Zona Sul. Veja os jogos no Maracanã e o itinerário.",
-    h1: "Calendário de jogos no Maracanã",
-    sub: "Confira os próximos jogos e nosso itinerário",
+    h1: "Calendário do Tour Maracanã + Flamengo",
+    sub: "Confira os próximos Tours e nosso itinerário",
     tag: "TOUR DIÁRIO • UMA EXPERIÊNCIA ALÉM DO DIA DE JOGO",
     tour: "Futebol com Alma", tourSub: "Maracanã + Museu do Flamengo + Gávea", daily: "Saídas todos os dias",
     from: "A partir de", per: "por adulto", book: "Escolher data e reservar", match: "Jogo",
@@ -36,8 +36,8 @@ const copy = {
   en: {
     title: "Maracanã + Flamengo Calendar | Football with Soul Tour",
     desc: "Daily calendar for the Football with Soul tour: Maracanã, Flamengo Museum and Gávea with South Zone transfer. See Maracanã matches and the itinerary.",
-    h1: "Match calendar at Maracanã",
-    sub: "Check upcoming matches and our itinerary",
+    h1: "Maracanã + Flamengo Tour calendar",
+    sub: "Check upcoming tours and our itinerary",
     tag: "DAILY TOUR • AN EXPERIENCE BEYOND MATCHDAY",
     tour: "Football with Soul", tourSub: "Maracanã + Flamengo Museum + Gávea", daily: "Departures every day",
     from: "From", per: "per adult", book: "Choose a date and book", match: "Match",
@@ -48,8 +48,8 @@ const copy = {
   es: {
     title: "Calendario Maracanã + Flamengo | Tour Fútbol con Alma",
     desc: "Calendario diario del tour Fútbol con Alma: Maracanã, Museo del Flamengo y Gávea con traslado de la Zona Sur. Partidos en el Maracanã e itinerario.",
-    h1: "Calendario de partidos en el Maracanã",
-    sub: "Consulta los próximos partidos y nuestro itinerario",
+    h1: "Calendario del Tour Maracanã + Flamengo",
+    sub: "Consulta los próximos tours y nuestro itinerario",
     tag: "TOUR DIARIO • UNA EXPERIENCIA MÁS ALLÁ DEL DÍA DE PARTIDO",
     tour: "Fútbol con Alma", tourSub: "Maracanã + Museo del Flamengo + Gávea", daily: "Salidas todos los días",
     from: "Desde", per: "por adulto", book: "Elegir fecha y reservar", match: "Partido",
