@@ -1,3 +1,4 @@
+import CalendarioMaracanaFlamengo from "./pages/CalendarioMaracanaFlamengo";
 // Force clean build after dependency cleanup
 import { lazy, Suspense, useState, useEffect, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -258,6 +259,8 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
                       <Route path="/carrinho" element={<Cart />} />
                       <Route path="/confirmacao" element={<CheckoutSuccess />} />
                       <Route path="/maracana-calendario" element={<MaracanaCalendar />} />
+                      <Route path="/calendario-maracana-flamengo" element={<CalendarioMaracanaFlamengo />} />
+                      <Route path="/calendário-maracana-flamengo" element={<Navigate to="/calendario-maracana-flamengo" replace />} />
                       <Route path="/football-experiences-in-rio-de-janeiro" element={<FootballExperiencesRio />} />
                       <Route path="/maracanã-calendário" element={<Navigate to="/maracana-calendario" replace />} />
                       <Route path="/maracanacalendar" element={<Navigate to="/maracana-calendario" replace />} />
