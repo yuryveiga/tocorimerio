@@ -12,7 +12,7 @@ import { format } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { MODOS_PAGAMENTO, PIX_A_PARTIR, dataTourVenda, fmtBRL, liquidoVenda, notaFiscalVenda, valorComTaxaCartao } from "@/lib/financeiro";
-import { useSugestoes } from "./useFin";
+import { useFornecedores, useSugestoes } from "./useFin";
 import { FinStripeButton } from "./FinStripeButton";
 
 const hoje = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
@@ -25,6 +25,7 @@ const dataLocal = (iso: string) => new Date(`${iso}T12:00:00`);
 export default function FinForm() {
   const { id } = useParams(); const nav = useNavigate(); const qc = useQueryClient();
   const { data: sug } = useSugestoes();
+  const { data: forn } = useFornecedores();
   const [f, setF] = useState(vazio()); const [desp, setDesp] = useState<Desp[]>([]);
   const [taxaCartao, setTaxaCartao] = useState(false);
   const [agendar, setAgendar] = useState(false);
@@ -119,7 +120,8 @@ export default function FinForm() {
     <div className="space-y-5">
       <h1 className="text-2xl font-bold">{id ? "Editar venda" : "Cadastrar venda"}</h1>
       <datalist id="fin-tours">{sug?.tours.map(t => <option key={t} value={t} />)}</datalist>
-      <datalist id="fin-guias">{sug?.guias.map(t => <option key={t} value={t} />)}</datalist>
+      <datalist id="fin-hoteis">{forn?.hoteis.map(t => <option key={t} value={t} />)}</datalist>
+      <datalist id="fin-guias">{forn?.guias.map(t => <option key={t} value={t} />)}</datalist>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="f-4917">Data</Label>
@@ -160,7 +162,7 @@ export default function FinForm() {
         <div><Label htmlFor="f-taxid">Tax ID (CPF/Passaporte)</Label><Input id="f-taxid" value={f.tax_id} onChange={set("tax_id")} className="h-12" /></div>
         <div><Label htmlFor="f-email">Email do cliente</Label><Input id="f-email" type="email" autoComplete="email" value={f.email} onChange={set("email")} className="h-12" /></div>
         <div className="sm:col-span-2"><Label htmlFor="f-endereco">Endereço completo</Label><Input id="f-endereco" autoComplete="street-address" placeholder="Rua, número, cidade, país, CEP" value={f.endereco} onChange={set("endereco")} className="h-12" /></div>
-        <div><Label htmlFor="f-899">Hotel</Label><Input id="f-899" value={f.hotel} onChange={set("hotel")} className="h-12" /></div>
+        <div><Label htmlFor="f-899">Hotel</Label><Input id="f-899" list="fin-hoteis" value={f.hotel} onChange={set("hotel")} className="h-12" /></div>
         <div><Label htmlFor="f-6396">Tour *</Label><Input id="f-6396" list="fin-tours" value={f.tour} onChange={set("tour")} className="h-12" /></div>
         <div><Label htmlFor="f-4282">Valor (tabela)</Label><Input id="f-4282" {...money} value={f.valor} onChange={set("valor")} className="h-12" /></div>
         <div>

@@ -25,3 +25,19 @@ export function useSugestoes() {
     staleTime: 600000,
   });
 }
+
+// Hotel and guide options for the sale form come from the supplier registers (Fornecedores).
+export function useFornecedores() {
+  return useQuery({
+    queryKey: ["fin-fornecedores"],
+    queryFn: async () => {
+      const [h, g] = await Promise.all([
+        supabase.from("fin_hoteis").select("nome").order("nome"),
+        supabase.from("fin_guias").select("nome").order("nome"),
+      ]);
+      const uniq = (rows: { nome: string }[] | null) => [...new Set((rows || []).map(x => String(x.nome || "").trim()).filter(Boolean))];
+      return { hoteis: uniq(h.data), guias: uniq(g.data) };
+    },
+    staleTime: 600000,
+  });
+}
