@@ -37,8 +37,8 @@ function Lista({ tipo }: { tipo: Tipo }) {
     {!data.length ? <p className="text-muted-foreground text-sm">Nenhum cadastro.</p> :
       <ul className="divide-y divide-border rounded-lg border border-border">
         {data.map(r => <li key={r.id} className="p-3 flex justify-between gap-2 break-words">
-          <div><div className="font-semibold">{r.nome}</div>
-            <div className="text-sm text-muted-foreground">{c.campos.slice(1).map(([k, l]) => r[k] && <div key={k}>{l}: {r[k]}</div>)}</div></div>
+          <div className="min-w-0"><div className="font-semibold">{r.nome}</div>
+            <div className="text-sm text-muted-foreground">{c.campos.slice(1).map(([k, l]) => <div key={k}>{l}: <span className={r[k] ? "break-all text-foreground" : ""}>{r[k] || "—"}</span></div>)}</div></div>
           <div className="flex gap-1 shrink-0">
             <Button size="icon" variant="ghost" onClick={() => { setEdit(r.id); setF(Object.fromEntries(c.campos.map(([k]) => [k, r[k] || ""]))); }}><Pencil className="w-4 h-4" /></Button>
             <Button size="icon" variant="ghost" onClick={() => remover(r.id)}><Trash2 className="w-4 h-4" /></Button>
