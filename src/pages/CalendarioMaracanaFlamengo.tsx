@@ -9,11 +9,12 @@ import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useMatches } from "@/hooks/useMatches";
+import { useTours } from "@/hooks/useSiteData";
 import { getMatchDateInRio, isMatchOnDay } from "@/lib/dateUtils";
 import { cleanMatchSlug, getCanonicalUrl } from "@/utils/seo";
 
 const TOUR_SLUG = "futebol-com-alma";
-const PRICE_BRL = 520;
+const PRICE_BRL = 520; // usado apenas como valor inicial; o preço exibido vem do cadastro do passeio
 const locales = { pt: ptBR, en: enUS, es } as const;
 const week = {
   pt: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
@@ -65,6 +66,8 @@ const CalendarioMaracanaFlamengo = () => {
   const lang = (["pt", "en", "es"].includes(language) ? language : "en") as keyof typeof copy;
   const c = copy[lang];
   const { data: matches } = useMatches();
+  const { data: tours } = useTours();
+  const priceBrl = tours?.find((t) => t.slug === TOUR_SLUG)?.price ?? PRICE_BRL;
   const [month, setMonth] = useState(startOfMonth(new Date()));
   const today = startOfDay(new Date());
 
@@ -94,7 +97,7 @@ const CalendarioMaracanaFlamengo = () => {
             <h2 className="font-playfair text-2xl font-bold">{c.tour}</h2>
             <p>{c.tourSub}</p>
             <p className="text-sm text-muted-foreground">{c.daily}</p>
-            <p className="text-lg">{c.from} <strong>{formatPrice(PRICE_BRL)}</strong> {c.per}</p>
+            <p className="text-lg">{c.from} <strong>{formatPrice(priceBrl)}</strong> {c.per}</p>
             <Link to={tourLink()} className="mt-2 inline-flex justify-center rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground hover:opacity-90">{c.book}</Link>
           </div>
         </Card>
@@ -118,7 +121,7 @@ const CalendarioMaracanaFlamengo = () => {
                   <span className="font-semibold">{format(d, "d")}</span>
                   {!past && (
                     <Link to={tourLink(d)} className="rounded bg-primary/10 px-1 py-0.5 text-primary hover:bg-primary/20 leading-tight">
-                      ⚽ {c.tour}<span className="hidden sm:inline"> • {formatPrice(PRICE_BRL)}</span>
+                      ⚽ {c.tour}<span className="hidden sm:inline"> • {formatPrice(priceBrl)}</span>
                     </Link>
                   )}
                   {dayMatches.map(m => (
