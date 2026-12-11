@@ -1,7 +1,7 @@
 import { NavLink, Navigate, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { Home, PlusCircle, Search, FileText, Moon, Sun, Users, Receipt, Repeat, Contact } from "lucide-react";
+import { Home, PlusCircle, Search, FileText, Moon, Sun, Users, Receipt, Repeat, Contact, Truck } from "lucide-react";
 import { FinAvisos } from "./FinAvisos";
 
 const NAV = [
@@ -12,6 +12,7 @@ const NAV = [
   { to: "/financeiro/despesas-fixas", label: "Despesas Fixas", icon: Repeat },
   { to: "/financeiro/despesas-operacionais", label: "Despesas Operacionais", icon: Receipt },
   { to: "/financeiro/clientes", label: "Clientes", icon: Contact },
+  { to: "/financeiro/fornecedores", label: "Fornecedores", icon: Truck },
 ];
 
 export default function FinLayout() {

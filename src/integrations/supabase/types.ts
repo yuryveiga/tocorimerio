@@ -350,6 +350,53 @@ export type Database = {
         }
         Relationships: []
       }
+      fin_guias: {
+        Row: {
+          contato: string | null
+          created_at: string
+          id: string
+          nome: string
+          pix: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          contato?: string | null
+          created_at?: string
+          id?: string
+          nome: string
+          pix?: string | null
+        }
+        Update: {
+          contato?: string | null
+          created_at?: string
+          id?: string
+          nome?: string
+          pix?: string | null
+        }
+        Relationships: []
+      }
+      fin_hoteis: {
+        Row: {
+          created_at: string
+          endereco: string | null
+          id: string
+          nome: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          endereco?: string | null
+          id?: string
+          nome: string
+        }
+        Update: {
+          created_at?: string
+          endereco?: string | null
+          id?: string
+          nome?: string
+        }
+        Relationships: []
+      }
       fin_vendas: {
         Row: {
           campos_editados: string[]
