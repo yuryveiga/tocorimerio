@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Trash2 } from "lucide-react";
 
 type Tipo = "hoteis" | "guias";
-const CFG = {
+const CFG: Record<Tipo, { table: string; titulo: string; campos: [string, string][] }> = {
   hoteis: { table: "fin_hoteis", titulo: "Hotéis", campos: [["nome", "Nome do hotel"], ["endereco", "Endereço"]] },
   guias: { table: "fin_guias", titulo: "Guias", campos: [["nome", "Nome"], ["contato", "Contato"], ["pix", "Pix"]] },
-} as const;
+};
 
 function Lista({ tipo }: { tipo: Tipo }) {
   const c = CFG[tipo]; const qc = useQueryClient();
