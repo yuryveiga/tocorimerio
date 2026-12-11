@@ -115,8 +115,9 @@ serve(async (req) => {
     if (bearer) {
       const { data: user } = await db.auth.getUser(bearer);
       if (user?.user) {
-        const { data: admin } = await db.rpc('has_role', { _user_id: user.user.id, _role: 'admin' });
-        verifiedAdmin = admin === true;
+        // Direct lookup: has_role has two overloads (text/app_role), making the RPC ambiguous.
+        const { data: roleRow } = await db.from('user_roles').select('role').eq('user_id', user.user.id).eq('role', 'admin').maybeSingle();
+        verifiedAdmin = !!roleRow;
       }
     }
 

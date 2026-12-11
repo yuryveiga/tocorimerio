@@ -23,7 +23,7 @@ Deno.serve(async req => {
       if (!bearer) return json({ error: 'Unauthorized' }, 401);
       const { data: user } = await db.auth.getUser(bearer);
       if (!user.user) return json({ error: 'Unauthorized' }, 401);
-      const { data: admin } = await db.rpc('has_role', { _user_id: user.user.id, _role: 'admin' });
+      const { data: admin } = await db.from('user_roles').select('role').eq('user_id', user.user.id).eq('role', 'admin').maybeSingle();
       if (!admin) return json({ error: 'Forbidden' }, 403);
     }
     const { error } = await db.rpc('enqueue_paid_sale_email', { _sale_id: saleId });
