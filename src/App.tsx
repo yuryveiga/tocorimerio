@@ -2,6 +2,7 @@ import CalendarioMaracanaFlamengo from "./pages/CalendarioMaracanaFlamengo";
 // Force clean build after dependency cleanup
 import { lazy, Suspense, useState, useEffect, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import blogRedirects from "@/lib/blogRedirects.json";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { StaticRouter } from "react-router-dom/server";
 const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
@@ -294,8 +295,10 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
                       <Route path="/passeio/um-dia-em-niter-i" element={<Navigate to="/passeio/um-dia-em-niteroi" replace />} />
                       <Route path="/match/:id" element={<MatchDetail />} />
 
-                      {/* Fix: blog slug that was indexed by Google but doesn't exist in DB */}
-                      <Route path="/blog/is-rio-de-janeiro-safe-for-foreign-tourists" element={<Navigate to="/blog/rio-safety-guide-for-us-european-travelers" replace />} />
+                      {/* Old blog URLs → consolidated posts (src/lib/blogRedirects.json) */}
+                      {Object.entries(blogRedirects).map(([from, to]) => (
+                        <Route key={from} path={`/blog/${from}`} element={<Navigate to={`/blog/${to}`} replace />} />
+                      ))}
 
                       <Route path="/jogo/:id" element={<JogoLanding />} />
                       <Route path="/flamengo-x-vasco-maracana" element={<FlamengoVascoMaracana />} />
