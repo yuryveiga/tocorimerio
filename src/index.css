@@ -409,3 +409,14 @@ html.has-mc body { /* keep system cursor — custom cursor is additive, less ris
     transition: opacity 200ms ease, transform 250ms ease;
   }
 }
+
+/* Tour detail page: keep floating buttons off the booking card and content. */
+@media (min-width: 768px) {
+  body.booking-card-visible .floating-buttons { bottom: 9rem; }
+}
+@media (max-width: 767px) {
+  body.tour-detail-page { padding-bottom: 3.5rem; }
+  body.tour-detail-page [class*="elfsight-app-"],
+  body.tour-detail-page div[class^="eapps-"],
+  body.tour-detail-page .floating-buttons > div:not(button) { display: none !important; }
+}

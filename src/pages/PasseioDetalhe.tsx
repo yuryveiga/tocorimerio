@@ -358,6 +358,7 @@ export function PasseioDetalhe() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         bookingVisible = entry.isIntersecting;
+        document.body.classList.toggle("booking-card-visible", entry.isIntersecting);
         update();
       },
       { threshold: 0.15 }
@@ -365,8 +366,10 @@ export function PasseioDetalhe() {
     if (bookingCardRef.current) observer.observe(bookingCardRef.current);
     window.addEventListener("scroll", update, { passive: true });
     update();
+    document.body.classList.add("tour-detail-page");
     return () => {
       observer.disconnect();
+      document.body.classList.remove("booking-card-visible", "tour-detail-page");
       window.removeEventListener("scroll", update);
     };
   }, [tour]);

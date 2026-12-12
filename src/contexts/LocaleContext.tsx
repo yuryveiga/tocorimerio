@@ -30,6 +30,12 @@ const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'tocorime-locale';
 const TTL_MS = 24 * 60 * 60 * 1000; // 1 day
+const CURRENCY_MANUAL_KEY = 'tocorime-currency-manual';
+const currencyForLanguage = (lang: string): Currency =>
+  lang === 'pt' ? 'BRL' : lang === 'de' || lang === 'fr' || lang === 'it' ? 'EUR' : 'USD';
+const readManualCurrency = (): Currency | null => {
+  try { return (window.localStorage.getItem(CURRENCY_MANUAL_KEY) as Currency) || null; } catch { return null; }
+};
 
 // Priority order:
 // 1. ?lang= URL param  (highest)
@@ -107,7 +113,8 @@ const persistLocale = (lang: Language, curr: Currency) => {
 };
 
 export const LocaleProvider = ({ children }: { children: ReactNode }) => {
-  const initial = detectLocale();
+  const detected = detectLocale();
+  const initial = { language: detected.language, currency: (typeof window !== 'undefined' && readManualCurrency()) || currencyForLanguage(detected.language) };
   const [language, setLanguageState] = useState<Language>(initial.language);
   const [currency, setCurrencyState] = useState<Currency>(initial.currency);
   const { rates } = useCurrency();
@@ -129,19 +136,23 @@ export const LocaleProvider = ({ children }: { children: ReactNode }) => {
     };
     const match = map[urlLang.toLowerCase()];
     if (match && match.language !== language) {
+      const curr = readManualCurrency() || currencyForLanguage(match.language);
       setLanguageState(match.language);
-      setCurrencyState(match.currency);
-      persistLocale(match.language, match.currency);
+      setCurrencyState(curr);
+      persistLocale(match.language, curr);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 
   const setLanguage = (lang: Language) => {
+    const curr = readManualCurrency() || currencyForLanguage(lang);
     setLanguageState(lang);
-    persistLocale(lang, currency);
+    setCurrencyState(curr);
+    persistLocale(lang, curr);
   };
 
   const setCurrency = (curr: Currency) => {
+    try { window.localStorage.setItem(CURRENCY_MANUAL_KEY, curr); } catch {}
     setCurrencyState(curr);
     persistLocale(language, curr);
   };

@@ -10,7 +10,7 @@ export const translationsDe: Record<string, string> = {
   "galeria": "Fotogalerie",
   "galeria_sub": "Eindrücke unserer Touren und Landschaften von Rio de Janeiro",
   "reservar": "Jetzt buchen",
-  "book_exclamation": "BUCHEN!",
+  "book_exclamation": "JETZT BUCHEN!",
   "urgency_bar": "🔥 Begrenzte Plätze – jetzt buchen, bevor es ausgebucht ist!",
   "urgency_free_cancel": "Kostenlose Stornierung bis zu 72 Std. vorher",
   "urgency_rated": "4.9 auf TripAdvisor",
