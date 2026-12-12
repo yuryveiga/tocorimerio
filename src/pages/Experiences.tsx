@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
 import Star from "lucide-react/dist/esm/icons/star";
 import Award from "lucide-react/dist/esm/icons/award";
@@ -115,11 +116,8 @@ export default function Experiences() {
         <meta name="description" content={t("ex_meta_desc")} />
         {/* Canonical/hreflang sempre na URL limpa: o site troca de idioma na
             própria página, sem URLs separadas por idioma. */}
-        <link rel="canonical" href="https://tocorimerio.com/experiences" />
-        <link rel="alternate" hrefLang="en" href="https://tocorimerio.com/experiences" />
-        <link rel="alternate" hrefLang="pt-BR" href="https://tocorimerio.com/experiences" />
-        <link rel="alternate" hrefLang="es" href="https://tocorimerio.com/experiences" />
-        <link rel="alternate" hrefLang="x-default" href="https://tocorimerio.com/experiences" />
+        <link rel="canonical" href={getCanonicalUrl("/experiences")} />
+        {getHreflangLinks("/experiences").map((l) => <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />)}
         <meta property="og:title" content={t("ex_og_title")} />
         <meta property="og:description" content={t("ex_og_desc")} />
         <meta property="og:type" content="website" />

@@ -3,6 +3,7 @@ import { useSiteData } from "@/hooks/useSiteData";
 import { useLocale } from "@/contexts/LocaleContext";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
 import { ChevronRight, Map, Globe, Newspaper, Ticket, Info, Home } from "lucide-react";
 
 const Sitemap = () => {
@@ -68,7 +69,7 @@ const Sitemap = () => {
         <title>{t("sitemap") || "Mapa do Site"} | Tocorime Rio</title>
         <meta name="description" content="Navegue por todas as páginas, passeios, experiências de futebol e artigos da Tocorime Rio." />
         <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href="https://tocorimerio.com/sitemap" />
+        <link rel="canonical" href={getCanonicalUrl("/sitemap")} />
       </Helmet>
 
       <div className="bg-primary/5 py-16 mb-12">

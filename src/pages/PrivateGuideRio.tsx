@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
+import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
 import { Link } from "react-router-dom";
 import { useSiteData } from "@/hooks/useSiteData";
 import { useCurrency } from "@/contexts/CurrencyContext";
@@ -138,10 +139,9 @@ export default function PrivateGuideRio() {
     <div className="font-sans text-[#1A1A1A] bg-[#FBF8F2] min-h-screen selection:bg-[#C8633F] selection:text-white relative">
       <NoiseOverlay />
       <Helmet>
-        <html lang="en" />
         <title>Private Hourly Guide in Rio de Janeiro | Tocorime Rio</title>
         <meta name="description" content="Hire a licensed, bilingual private guide in Rio de Janeiro by the hour. Custom itineraries, total flexibility, 4h minimum." />
-        <link rel="canonical" href="https://tocorimerio.com/your-private-guide-in-rio" />
+        <link rel="canonical" href={getCanonicalUrl("/your-private-guide-in-rio")} />
         <meta property="og:title" content="Private Hourly Guide in Rio de Janeiro | Tocorime Rio" />
         <meta property="og:description" content="A licensed, bilingual local guide at your full disposal — no fixed itineraries, no rush, no tourist traps." />
         <meta property="og:url" content="https://tocorimerio.com/your-private-guide-in-rio" />

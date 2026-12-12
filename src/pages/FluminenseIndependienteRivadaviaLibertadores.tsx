@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { getCanonicalUrl, generateSportsEventSchema, generateBreadcrumbsSchema, generateFAQSchema } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, generateSportsEventSchema, generateBreadcrumbsSchema, generateFAQSchema } from "@/utils/seo";
 
 const TARGET_DATE = new Date('2026-08-11T19:00:00-03:00');
 const BOOKING_URL = "https://tocorimerio.com/match/fluminense-vs-independiente-rivadavia-2026-08-11";
@@ -514,12 +514,7 @@ const FluminenseIndependienteRivadaviaLibertadores = () => {
     },
   };
   const seo = SEO[lang];
-  const hreflang = [
-    { hreflang: "pt-BR", href: `${canonical}?lang=pt` },
-    { hreflang: "en", href: `${canonical}?lang=en` },
-    { hreflang: "es", href: `${canonical}?lang=es` },
-    { hreflang: "x-default", href: canonical },
-  ];
+  const hreflang = getHreflangLinks(PAGE_PATH);
 
   const waLink = `${WHATSAPP_URL}?text=${encodeURIComponent(
     lang === 'pt'

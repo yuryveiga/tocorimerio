@@ -7,6 +7,7 @@ import { translationsFr } from "@/translations/fr";
 import { translationsIt } from "@/translations/it";
 import { setTlLanguage } from "@/lib/tl";
 import { useCurrency } from './CurrencyContext';
+import { currentPrefix, getPathPrefix, isPrefixExcluded, prefixForLanguage, stripPrefix, withPrefix } from '@/lib/langPrefix';
 
 export type SiteLanguage = 'pt' | 'en' | 'es' | 'de' | 'fr' | 'it';
 type Language = SiteLanguage | 'zh-CN' | 'zh-TW';
@@ -65,6 +66,10 @@ const detectLocale = (): { language: Language; currency: Currency } => {
     if (match) return match;
   }
 
+  // --- 0. /es/ or /pt/ URL prefix wins over any saved language ---
+  const prefixLang = currentPrefix();
+  if (prefixLang) return { language: prefixLang, currency: prefixLang === 'pt' ? 'BRL' : 'USD' };
+
   // --- 2. localStorage (with 1-day TTL) ---
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -122,6 +127,7 @@ export const LocaleProvider = ({ children }: { children: ReactNode }) => {
 
   // React to ?lang= changes on SPA navigation (e.g. user clicks a hreflang link)
   useEffect(() => {
+    if (currentPrefix()) return;
     const urlLang = new URLSearchParams(location.search).get('lang');
     if (!urlLang) return;
     const map: Record<string, { language: Language; currency: Currency }> = {
@@ -146,10 +152,42 @@ export const LocaleProvider = ({ children }: { children: ReactNode }) => {
 
   const setLanguage = (lang: Language) => {
     const curr = readManualCurrency() || currencyForLanguage(lang);
+    persistLocale(lang, curr);
+    // Navigate to the equivalent /es/, /pt/ or unprefixed URL.
+    if (typeof window !== 'undefined') {
+      const logical = stripPrefix(window.location.pathname);
+      const target = prefixForLanguage(lang);
+      if (!isPrefixExcluded(logical) && target !== currentPrefix()) {
+        window.location.assign(withPrefix(logical, target) + window.location.search + window.location.hash);
+        return;
+      }
+    }
     setLanguageState(lang);
     setCurrencyState(curr);
-    persistLocale(lang, curr);
   };
+
+  // Prefixed mode: admin/checkout leave the prefix; raw <a href="/..."> links keep it.
+  useEffect(() => {
+    const prefix = currentPrefix();
+    if (!prefix) return;
+    if (isPrefixExcluded(location.pathname)) {
+      window.location.replace(location.pathname + location.search + location.hash);
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const prefix = currentPrefix();
+    if (!prefix) return;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="/"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (href.startsWith('//') || getPathPrefix(href.split(/[?#]/)[0])) return;
+      a.setAttribute('href', withPrefix(href.split(/[?#]/)[0], prefix) + href.slice(href.split(/[?#]/)[0].length));
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
 
   const setCurrency = (curr: Currency) => {
     try { window.localStorage.setItem(CURRENCY_MANUAL_KEY, curr); } catch {}

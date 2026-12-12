@@ -179,41 +179,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/passeio/sunset-sailing-rio</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178439310_p7ohei4s7y.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178454055_e29cuehfko.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178455147_i0m6je1fw2.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178456169_s5y3zc4k1dg.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178456826_otj514vif2.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178437254_3tp7eykr1l9.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178437966_sj78ip4t5mp.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178438657_g014cowadp.webp</image:loc>
-      <image:caption>Sailing Rio - Baia de Guanabara</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/passeio/degustacao-de-cafe-brasileiro</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1781744352241_xb9jevsms8i.webp</image:loc>
@@ -428,6 +393,52 @@
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776136907236_krryobfqceq.webp</image:loc>
       <image:caption>Costão do Pão de Açúcar</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/passeio/turismo-na-favela-santa-marta</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795628020117_v73x1b6z61a.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795628020684_gz5g6rpwks7.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097688380_6v6gbm9r07s.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097689484_9gvbr7fkcfb.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097690243_zm9gzu3nw7.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/passeio/futebol-com-alma</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1796951392145_rzikzi6x0nf.webp</image:loc>
+      <image:caption>Maracanã + Museu do Flamengo + Gávea</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797086876235_bjbl32tklcw.webp</image:loc>
+      <image:caption>Maracanã + Museu do Flamengo + Gávea</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797087417159_fdrhclqyv3l.webp</image:loc>
+      <image:caption>Maracanã + Museu do Flamengo + Gávea</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797087580502_qlyi7s4rxbr.webp</image:loc>
+      <image:caption>Maracanã + Museu do Flamengo + Gávea</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797087640066_sxuiov4pp5o.webp</image:loc>
+      <image:caption>Maracanã + Museu do Flamengo + Gávea</image:caption>
     </image:image>
   </url>
   <url>
@@ -973,6 +984,10 @@
       <image:caption>City Tour Rio Completo!</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795627653117_h18kzejkxm.webp</image:loc>
+      <image:caption>City Tour Rio Completo!</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776598374230_r3yp0787t1.webp</image:loc>
       <image:caption>City Tour Rio Completo!</image:caption>
     </image:image>
@@ -1049,57 +1064,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/passeio/sailing-rio-ilhas-cagarras</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178359892_6dl8jjedune.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178392325_qa7mm53s7d.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178393030_785dzt67nnn.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178393898_v6at9w2h06.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178394730_96j9g3cpeyr.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776600166946_l6gas12b9a.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776600167855_5hcwgcdyl2w.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776600168474_o4nbpt6431.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178357711_4dsdifqdiy3.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776600147469_pmyeiwa7kb8.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776600148458_js0brxytkae.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776600149225_iqtw998lwja.webp</image:loc>
-      <image:caption>Sailing Rio - Ilhas Cagarras</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/passeio/transfer-aeroporto-cidade</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&amp;w=1200</image:loc>
@@ -1157,6 +1121,10 @@
       <image:caption>City Tour Expresso</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795627616439_mh8hfct77kk.webp</image:loc>
+      <image:caption>City Tour Expresso</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776136542329_f48dheb496n.webp</image:loc>
       <image:caption>City Tour Expresso</image:caption>
     </image:image>
@@ -1190,17 +1158,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/copa-do-mundo-feminina-2027-maracana</loc>
+    <loc>https://tocorimerio.com/blog/football-rio-de-janeiro-2027</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1789011746264_5j6eyaf6lwu.webp</image:loc>
-      <image:caption>Rio de Janeiro é o centro das atenções: Maracanã sediará a partida de abertura e a final da Copa do Mundo Feminina de 2027</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1794117540377_t1ad58ynhqe.webp</image:loc>
+      <image:caption>Futebol em Rio de Janeiro em 2027: uma prévia dos jogos e grandes torneios do Maracanã</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/rio-alem-do-obvio-lugares-secretos</loc>
+    <loc>https://tocorimerio.com/blog/new-years-eve-rio-copacabana-guide</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776136532621_bydozzr39nb.webp</image:loc>
-      <image:caption>Rio Além do Óbvio: 5 Lugares Secretos para Fugir da Multidão</image:caption>
+      <image:loc>https://images.pexels.com/photos/23732528/pexels-photo-23732528.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600</image:loc>
+      <image:caption>Réveillon em Copacabana: guia para a virada no Rio</image:caption>
     </image:image>
   </url>
   <url>
@@ -1211,6 +1179,13 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tocorimerio.com/blog/private-tours-vs-group-tours-in-rio-de-janeiro-which-is-worth-it</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1784941877813_zdwlhrxhsge.webp</image:loc>
+      <image:caption>Passeio Privado ou em Grupo no Rio: Qual Compensa</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tocorimerio.com/blog/rooftops-santa-teresa-rio-vistas-privadas</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785031830030_iv2ph1wcs6b.webp</image:loc>
@@ -1218,17 +1193,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/christ-the-redeemer-without-the-crowds</loc>
+    <loc>https://tocorimerio.com/blog/copa-do-mundo-feminina-2027-maracana</loc>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1593995863951-57c27e518295?w=1200&amp;q=80</image:loc>
-      <image:caption>Cristo Redentor Sem Filas: Horários e Acesso</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1789011746264_5j6eyaf6lwu.webp</image:loc>
+      <image:caption>Rio de Janeiro é o centro das atenções: Maracanã sediará a partida de abertura e a final da Copa do Mundo Feminina de 2027</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/carnaval-rio-guia-definitivo</loc>
+    <loc>https://tocorimerio.com/blog/long-layover-rio-galeao-private-tour</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696779659_sdj1p6tvg3a.png</image:loc>
-      <image:caption>Carnaval no Rio: o Guia Definitivo para Aproveitar</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776449767100_shj8j2w059.webp</image:loc>
+      <image:caption>Conexão longa no Galeão: como conhecer o Rio em poucas horas</image:caption>
     </image:image>
   </url>
   <url>
@@ -1239,17 +1214,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/packing-list-for-rio-from-beach-to-rainforest</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776795501321_2kuhhczlms.webp</image:loc>
-      <image:caption>O Que Levar na Mala para o Rio: Da Praia à Floresta Tropical</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/blog/onde-comer-no-rio-gastronomia</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775701360748_19elgcf090q.png</image:loc>
       <image:caption>Onde Comer no Rio: Gastronomia e Sabores Cariocas</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/melhores-mirantes-gratuitos-rj</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776444389833_5q228qpzgfu.webp</image:loc>
+      <image:caption>Os 3 Melhores Mirantes Gratuitos no Rio de Janeiro</image:caption>
     </image:image>
   </url>
   <url>
@@ -1260,10 +1235,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tocorimerio.com/blog/gastronomia-carioca-pratos-tipicos</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776154873773_6061xrix9z7.webp</image:loc>
+      <image:caption>Comida Típica de Rio de Janeiro: 5 Pratos Imperdíveis</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tocorimerio.com/blog/how-to-get-to-rio-de-janeiro-new-flights-routes</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178620123_asifj7wd7z7.webp</image:loc>
       <image:caption>Como Chegar ao Rio de Janeiro: Novas Rotas Aéreas</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/watch-a-match-at-maracana-why-you-shouldnt-go-alone</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776792731605_1j9usvzlsrp.webp</image:loc>
+      <image:caption>Jogo no Maracanã: Por Que Não Ir Sozinho</image:caption>
     </image:image>
   </url>
   <url>
@@ -1281,6 +1270,20 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tocorimerio.com/blog/free-hikes-vs-guided-tours-rio</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776155715338_sjykr9pmjzh.webp</image:loc>
+      <image:caption>Trilha Sozinho ou com Guia no Rio: o Que Compensa</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/helicopter-tour-rio-de-janeiro-routes-prices-what-to-expect</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810841769_3okykdqwdcy.webp</image:loc>
+      <image:caption>Passeio de Helicóptero no Rio: Rotas e Preços</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tocorimerio.com/blog/how-to-hire-a-safe-tour-guide-in-rio-de-janeiro-without-getting-scammed</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1781072233646_z90cm3z3l4.webp</image:loc>
@@ -1295,17 +1298,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/best-feijoada-rio-de-janeiro-tourists</loc>
+    <loc>https://tocorimerio.com/blog/melhor-agencia-de-turismo-do-rio-de-janeiro</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1777144245848_af37x43rp8q.webp</image:loc>
-      <image:caption>Melhor Feijoada do Rio de Janeiro: as 8 Melhores (2026)</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1787715366094_9oxiix2xex5.webp</image:loc>
+      <image:caption>Por Que Somos a Melhor Agência de Turismo do Rio de Janeiro</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/luxury-travel-rio-de-janeiro</loc>
+    <loc>https://tocorimerio.com/blog/christ-the-redeemer-without-the-crowds</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178598223_s0w825hcry.webp</image:loc>
-      <image:caption>Viagens de Luxo no Rio de Janeiro: Guia Exclusivo</image:caption>
+      <image:loc>https://images.unsplash.com/photo-1593995863951-57c27e518295?w=1200&amp;q=80</image:loc>
+      <image:caption>Cristo Redentor Sem Filas: Horários e Acesso</image:caption>
     </image:image>
   </url>
   <url>
@@ -1316,52 +1319,17 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/the-complete-guide-to-custom-sightseeing</loc>
+    <loc>https://tocorimerio.com/blog/o-que-fazer-no-rio-de-janeiro-10-experiencias-que-voce-nao-pode-perder</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810844363_vu866taa8ln.webp</image:loc>
-      <image:caption>Tour Privado no Rio de Janeiro: Guia Completo</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696781922_xxs40z6z3q.png</image:loc>
+      <image:caption>O Que Fazer no Rio de Janeiro: 10 Experiências</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/pontos-turisticos-em-santa-teresa</loc>
+    <loc>https://tocorimerio.com/blog/o-renascimento-verde-a-incrivel-historia-do-reflorestamento-da-floresta-da-tijuca</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776136527563_dzcmntxz28d.webp</image:loc>
-      <image:caption>Pontos Turísticos de Santa Teresa: o Que Ver</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/authentic-rio-experiences-live-like-a-carioca</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776154938233_l17i77lm62l.webp</image:loc>
-      <image:caption>Viva Como um Carioca: Experiências Imersivas no Rio</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/beyond-the-beach-discovering-rios-hidden-gems-by-sea</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178598223_s0w825hcry.webp</image:loc>
-      <image:caption>Além da Praia: os Tesouros Escondidos do Rio pelo Mar</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/watch-a-match-at-maracana-why-you-shouldnt-go-alone</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776792731605_1j9usvzlsrp.webp</image:loc>
-      <image:caption>Jogo no Maracanã: Por Que Não Ir Sozinho</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/melhor-agencia-de-turismo-do-rio-de-janeiro</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1787715366094_9oxiix2xex5.webp</image:loc>
-      <image:caption>Por Que Somos a Melhor Agência de Turismo do Rio de Janeiro</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/buzios-cabo-frio-regiao-dos-lagos</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696760353_ms1kvra8fha.png</image:loc>
-      <image:caption>Búzios e Cabo Frio: Guia da Região dos Lagos</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776444378668_vzexl1lplmt.webp</image:loc>
+      <image:caption>Reflorestamento da Floresta da Tijuca: a História</image:caption>
     </image:image>
   </url>
   <url>
@@ -1372,10 +1340,31 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/free-hikes-vs-guided-tours-rio</loc>
+    <loc>https://tocorimerio.com/blog/the-complete-guide-to-custom-sightseeing</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776155715338_sjykr9pmjzh.webp</image:loc>
-      <image:caption>Trilha Sozinho ou com Guia no Rio: o Que Compensa</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810844363_vu866taa8ln.webp</image:loc>
+      <image:caption>Tour Privado no Rio de Janeiro: Guia Completo</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/best-feijoada-rio-de-janeiro-tourists</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1777144245848_af37x43rp8q.webp</image:loc>
+      <image:caption>Melhor Feijoada do Rio de Janeiro: as 8 Melhores (2026)</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/rio-alem-do-obvio-lugares-secretos</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776136532621_bydozzr39nb.webp</image:loc>
+      <image:caption>Rio Além do Óbvio: 5 Lugares Secretos para Fugir da Multidão</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/luxury-travel-rio-de-janeiro</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178598223_s0w825hcry.webp</image:loc>
+      <image:caption>Viagens de Luxo no Rio de Janeiro: Guia Exclusivo</image:caption>
     </image:image>
   </url>
   <url>
@@ -1393,17 +1382,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/rock-climbing-beginners-rio-de-janeiro</loc>
+    <loc>https://tocorimerio.com/blog/authentic-rio-experiences-live-like-a-carioca</loc>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1522163182402-834f871fd851?w=1200&amp;q=80</image:loc>
-      <image:caption>Escalada para Iniciantes no Rio: Por Onde Começar</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/flamengo-cruzeiro-libertadores-maracana-guide</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785185327349_np1xnrg881d.webp</image:loc>
-      <image:caption>Flamengo x Cruzeiro no Maracanã: Guia do Visitante</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776154938233_l17i77lm62l.webp</image:loc>
+      <image:caption>Viva Como um Carioca: Experiências Imersivas no Rio</image:caption>
     </image:image>
   </url>
   <url>
@@ -1414,10 +1396,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/o-que-fazer-no-rio-de-janeiro-10-experiencias-que-voce-nao-pode-perder</loc>
+    <loc>https://tocorimerio.com/blog/buzios-cabo-frio-regiao-dos-lagos</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696781922_xxs40z6z3q.png</image:loc>
-      <image:caption>O Que Fazer no Rio de Janeiro: 10 Experiências</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696760353_ms1kvra8fha.png</image:loc>
+      <image:caption>Búzios e Cabo Frio: Guia da Região dos Lagos</image:caption>
     </image:image>
   </url>
   <url>
@@ -1428,13 +1410,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/o-renascimento-verde-a-incrivel-historia-do-reflorestamento-da-floresta-da-tijuca</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776444378668_vzexl1lplmt.webp</image:loc>
-      <image:caption>Reflorestamento da Floresta da Tijuca: a História</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/blog/the-best-months-to-visit-rio-for-hiking-and-outdoor-activities</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776795733435_l6lqgufjqg.webp</image:loc>
@@ -1442,24 +1417,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/helicopter-tour-rio-de-janeiro-routes-prices-what-to-expect</loc>
+    <loc>https://tocorimerio.com/blog/packing-list-for-rio-from-beach-to-rainforest</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810841769_3okykdqwdcy.webp</image:loc>
-      <image:caption>Passeio de Helicóptero no Rio: Rotas e Preços</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/private-tours-vs-group-tours-in-rio-de-janeiro-which-is-worth-it</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1784941877813_zdwlhrxhsge.webp</image:loc>
-      <image:caption>Passeio Privado ou em Grupo no Rio: Qual Compensa</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/sunset-in-rio-de-janeiro-guide</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785798054675_ruab49a7nyk.webp</image:loc>
-      <image:caption>Pôr do Sol no Rio: Guia dos Melhores Mirantes</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776795501321_2kuhhczlms.webp</image:loc>
+      <image:caption>O Que Levar na Mala para o Rio: Da Praia à Floresta Tropical</image:caption>
     </image:image>
   </url>
   <url>
@@ -1470,10 +1431,80 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tocorimerio.com/blog/pontos-turisticos-em-santa-teresa</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776136527563_dzcmntxz28d.webp</image:loc>
+      <image:caption>Santa Teresa Rio de Janeiro: Pontos Turísticos e Roteiro</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tocorimerio.com/blog/a-journey-through-history-sailing-the-waters-of-guanabara-bay</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776136539659_dhflxgmz62g.webp</image:loc>
       <image:caption>Navegando pela História na Baía de Guanabara</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/rock-climbing-beginners-rio-de-janeiro</loc>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1522163182402-834f871fd851?w=1200&amp;q=80</image:loc>
+      <image:caption>Escalada para Iniciantes no Rio: Por Onde Começar</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/sunset-in-rio-de-janeiro-guide</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785798054675_ruab49a7nyk.webp</image:loc>
+      <image:caption>Pôr do Sol no Rio: Guia dos Melhores Mirantes</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/flamengo-cruzeiro-libertadores-maracana-guide</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785185327349_np1xnrg881d.webp</image:loc>
+      <image:caption>Flamengo x Cruzeiro no Maracanã: Guia do Visitante</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/beyond-the-beach-discovering-rios-hidden-gems-by-sea</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178598223_s0w825hcry.webp</image:loc>
+      <image:caption>Além da Praia: os Tesouros Escondidos do Rio pelo Mar</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/carnaval-rio-guia-definitivo</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696779659_sdj1p6tvg3a.png</image:loc>
+      <image:caption>Carnaval no Rio: o Guia Definitivo para Aproveitar</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/rio-de-janeiro-2027-private-tours-carnival-world-cup</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810841769_3okykdqwdcy.webp</image:loc>
+      <image:caption>Rio de Janeiro 2027: Carnaval, Copa e Passeios Privados</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/tours-privados-rio-en-espanol-argentinos-chilenos</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1783515522914_jp9aru6uhja.webp</image:loc>
+      <image:caption>Passeios no Rio em espanhol: guia para argentinos e chilenos</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/brazil-e-visa-us-canada-australia-guide</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776449765760_g6d594lzg7d.webp</image:loc>
+      <image:caption>Visto eletrônico do Brasil para EUA, Canadá e Austrália</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/rio-shore-excursions-private-tours-cruise-port</loc>
+    <image:image>
+      <image:loc>https://images.pexels.com/photos/36622478/pexels-photo-36622478.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600</image:loc>
+      <image:caption>Rio para quem chega de cruzeiro: passeios privados</image:caption>
     </image:image>
   </url>
   <url>
@@ -1519,13 +1550,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/gastronomia-carioca-pratos-tipicos</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776154873773_6061xrix9z7.webp</image:loc>
-      <image:caption>Comida Típica de Rio de Janeiro: 5 Pratos Imperdíveis</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/blog/the-nfl-is-coming-to-rio-de-janeiro-everything-to-know-about-the-2026-rio-game</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785810368885_7xcsnhtr0f6.webp</image:loc>
@@ -1561,13 +1585,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/melhores-mirantes-gratuitos-rj</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776444389833_5q228qpzgfu.webp</image:loc>
-      <image:caption>Os 3 Melhores Mirantes Gratuitos no Rio de Janeiro</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/blog/boutique-hotels-rio-rooftops-vista-privada</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785031883321_2chm7rqrbj9.webp</image:loc>
@@ -1578,7 +1595,7 @@
     <loc>https://tocorimerio.com/blog/praias-do-rio-de-janeiro</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696770274_874g00vopl.png</image:loc>
-      <image:caption>Praias e Litoral do Rio de Janeiro: Guia Completo</image:caption>
+      <image:caption>Praias do Rio de Janeiro: Guia de Copacabana a Grumari</image:caption>
     </image:image>
   </url>
   <url>

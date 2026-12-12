@@ -207,6 +207,18 @@ async function generateSitemap() {
 
     xml += `</urlset>`;
 
+    // Language URLs: every page also exists under /es/ and /pt/ (hreflang alternates).
+    xml = xml.replace(/  <url>\n([\s\S]*?)  <\/url>\n/g, (block, inner) => {
+      const m = inner.match(/<loc>([^<]*)<\/loc>/);
+      if (!m) return block;
+      const p = m[1].slice(siteUrl.length) || '/';
+      const at = (pre) => `${siteUrl}${pre ? (p === '/' ? `/${pre}` : `/${pre}${p}`) : (p === '/' ? '' : p)}`;
+      const alts = [['en', at(null)], ['es', at('es')], ['pt-BR', at('pt')], ['x-default', at(null)]]
+        .map(([l, h]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>\n`).join('');
+      return [null, 'es', 'pt'].map((pre) =>
+        `  <url>\n${inner.replace(/<loc>[^<]*<\/loc>/, `<loc>${at(pre)}</loc>`)}${alts}  </url>\n`).join('');
+    });
+
     // Write to public/ (for local dev and git tracking)
     const publicPath = path.join(__dirname, '../public/sitemap.xml');
     fs.writeFileSync(publicPath, xml);

@@ -314,6 +314,16 @@ async function run() {
     writeRoute(r, html);
     count++;
   });
+  // Language-prefixed shells (/es/..., /pt/...); prerender fills them with translated HTML.
+  for (const pre of ['es', 'pt']) {
+    [...routes, '/'].forEach((r) => {
+      if (/^\/(admin|financeiro|confirmacao|carrinho)(\/|$)/.test(r)) return;
+      const target = r === '/' ? `/${pre}` : `/${pre}${r}`;
+      if (fs.existsSync(path.join(distPath, target, 'index.html'))) return;
+      writeRoute(target, indexHtml);
+      count++;
+    });
+  }
   console.log(`[spa-fallback] ${count} rotas com index.html escritas em dist/`);
 }
 

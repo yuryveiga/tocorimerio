@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter } from "react-router-dom";
+import { routerBasename } from "@/lib/langPrefix";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -91,7 +92,7 @@ const framedShell = mountVendasFrame(rootElement);
 
 if (!framedShell) createRoot(rootElement).render(
   <HelmetProvider>
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename()}>
       <App />
     </BrowserRouter>
   </HelmetProvider>

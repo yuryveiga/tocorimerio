@@ -53,7 +53,7 @@ export default function FlamengoEstudiantesMaracana() {
         <title>{copy.title}</title>
         <meta name="description" content={copy.description} />
         <meta name="robots" content="index,follow,max-image-preview:large" />
-        <link rel="canonical" href={FLAMENGO_ESTUDIANTES_CANONICAL} />
+        <link rel="canonical" href={getCanonicalUrl(new URL(FLAMENGO_ESTUDIANTES_CANONICAL).pathname)} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={FLAMENGO_ESTUDIANTES_CANONICAL} />
         <meta property="og:title" content={copy.title} />

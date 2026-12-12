@@ -68,6 +68,7 @@ const ROUTE_SELECTOR_PATTERNS = [
 ];
 
 function getSelectorForRoute(route) {
+  route = logicalRoute(route);
   if (ROUTE_SELECTORS[route]) return ROUTE_SELECTORS[route];
   for (const { pattern, selector } of ROUTE_SELECTOR_PATTERNS) {
     if (pattern.test(route)) return selector;
@@ -194,8 +195,14 @@ async function fetchDynamicRoutes() {
     console.warn('Could not fetch matches from partner:', e.message);
   }
 
+  // Language URLs: every public route also under /es/ and /pt/.
+  const base = [...routes];
+  for (const pre of ['es', 'pt']) base.forEach((r) => routes.push(r === '/' ? `/${pre}` : `/${pre}${r}`));
   return routes;
 }
+
+const routePrefix = (route) => (/^\/(es|pt)(\/|$)/.exec(route) || [])[1] || null;
+const logicalRoute = (route) => (routePrefix(route) ? route.slice(3) || '/' : route);
 
 async function prerender() {
   console.log('Starting prerender process...');
@@ -348,6 +355,16 @@ async function prerender() {
           { timeout: 30000 }
         ).catch(() => console.warn(`  ⚠ ${route}: content wait timeout, saving anyway`));
 
+        // Prefixed routes: wait until the page switched to the prefix language
+        // and its translated title is in place before saving.
+        const pre = routePrefix(route);
+        if (pre) {
+          await page.waitForFunction((lang) => {
+            const htmlLang = document.documentElement.lang || '';
+            return (lang === 'pt' ? htmlLang === 'pt-BR' : htmlLang === lang) && document.title.trim().length > 0;
+          }, pre, { timeout: 30000 }).catch(() => console.warn(`  ⚠ ${route}: language wait timeout`));
+        }
+
         // Wait for network to settle
         await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => { });
 
@@ -445,13 +462,24 @@ async function prerender() {
           await page.evaluate((r) => {
             const SITE = 'https://tocorimerio.com';
             const clean = r === '/' ? '/' : r.replace(/\/$/, '');
-            const base = `${SITE}${clean === '/' ? '/' : clean}`;
+            const pm = /^\/(es|pt)(\/|$)/.exec(clean);
+            const logical = pm ? clean.slice(3) || '/' : clean;
+            const at = (pre) => `${SITE}${pre ? (logical === '/' ? `/${pre}` : `/${pre}${logical}`) : (logical === '/' ? '/' : logical)}`;
+            const base = at(pm ? pm[1] : null);
             const alternates = [
-              ['en', base],
-              ['pt-BR', `${base}?lang=pt`],
-              ['es', `${base}?lang=es`],
-              ['x-default', base],
+              ['en', at(null)],
+              ['es', at('es')],
+              ['pt-BR', at('pt')],
+              ['x-default', at(null)],
             ];
+            // Internal links keep the page's language prefix.
+            if (pm) {
+              document.querySelectorAll('a[href^="/"]').forEach((a) => {
+                const h = a.getAttribute('href');
+                if (h.startsWith('//') || /^\/(es|pt)(\/|[?#]|$)/.test(h) || /^\/(admin|financeiro|confirmacao|carrinho)(\/|[?#]|$)/.test(h)) return;
+                a.setAttribute('href', `/${pm[1]}${h === '/' ? '' : h}`);
+              });
+            }
             document
               .querySelectorAll('link[rel="alternate"][hreflang]')
               .forEach((el) => el.remove());

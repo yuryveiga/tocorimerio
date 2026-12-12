@@ -402,7 +402,7 @@ const BlogPost = () => {
             <meta name="description" content="Discover 10 compelling reasons to visit Rio de Janeiro, from iconic Christ the Redeemer and stunning beaches to vibrant culture and thrilling football. Plan your unforgettable trip to the Marvelous City with local insights." />
             <meta name="keywords" content="Visit Rio de Janeiro, things to do Rio, Rio travel guide, Christ the Redeemer, Copacabana, Ipanema, Tijuca Forest, Rio culture, Rio football, safe travel Rio, Tocorime Rio" />
             <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://tocorimerio.com/blog/visit-rio-de-janeiro" />
+            <link rel="canonical" href={getCanonicalUrl("/blog/visit-rio-de-janeiro")} />
 
             {/* Open Graph (Facebook, WhatsApp, LinkedIn) */}
             <meta property="og:type" content="article" />
@@ -476,7 +476,7 @@ const BlogPost = () => {
             <meta name="description" content="Discover the ultimate guide to visiting Sugarloaf Mountain in Rio de Janeiro. Learn about the cable car, best times for breathtaking views, and insider tips. Book a private tour with Tocorime Rio for an unforgettable experience." />
             <meta name="keywords" content="Rio de Janeiro, Sugarloaf Mountain, Pão de Açúcar, cable car, tourist guide Rio, private tours Rio, things to do Rio, best views Rio, travel guide Rio, Tocorime Rio" />
             <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://tocorimerio.com/blog/visit-sugar-loaf-rio" />
+            <link rel="canonical" href={getCanonicalUrl("/blog/visit-sugar-loaf-rio")} />
 
             <meta property="og:type" content="article" />
             <meta property="og:title" content="Visit Sugarloaf Mountain Rio: Ultimate Guide & Private Tours" />
@@ -504,7 +504,7 @@ const BlogPost = () => {
             <meta name="description" content="Learn how to hire a safe and professional tour guide in Rio de Janeiro and avoid scams. Get tips on verifying credentials, checking reviews, and choosing private tours for a secure and enjoyable trip with Tocorime Rio." />
             <meta name="keywords" content="Rio de Janeiro tour guide, safe tour guide Rio, avoid scams Rio, private tours Rio, professional guide Rio, travel safety Rio, Tocorime Rio, how to hire a guide Rio" />
             <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://tocorimerio.com/blog/how-to-hire-a-safe-tour-guide-in-rio-de-janeiro-without-getting-scammed" />
+            <link rel="canonical" href={getCanonicalUrl("/blog/how-to-hire-a-safe-tour-guide-in-rio-de-janeiro-without-getting-scammed")} />
 
             <meta property="og:type" content="article" />
             <meta property="og:title" content={metaTitleOverride || 'How to Hire a Safe Tour Guide in Rio de Janeiro'} />
@@ -531,7 +531,7 @@ const BlogPost = () => {
             <title>{metaTitleOverride || `${title} | ${siteTitle}`}</title>
             <meta name="description" content={metaDescOverride || generateOptimizedMetaDescription(excerpt || content || title, title, language)} />
             <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://tocorimerio.com/blog/how-to-get-tickets-for-maracana-the-comp" />
+            <link rel="canonical" href={getCanonicalUrl("/blog/how-to-get-tickets-for-maracana-the-comp")} />
 
             <meta property="og:type" content="article" />
             <meta property="og:title" content={metaTitleOverride || `${title} | ${siteTitle}`} />

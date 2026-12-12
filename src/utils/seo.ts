@@ -1,4 +1,5 @@
 import { getMatchEventDetails } from "@/lib/matchEventStatus";
+import { currentPrefix, getPathPrefix, withPrefix, stripPrefix } from "@/lib/langPrefix";
 
 export const BASE_URL = "https://tocorimerio.com";
 
@@ -12,7 +13,8 @@ export const getCanonicalUrl = (path: string = "") => {
   const noQuery = String(path || "").split("?")[0].split("#")[0];
   const cleanPath = noQuery.startsWith("/") ? noQuery : `/${noQuery}`;
   // Remove trailing slash unless it's just the root
-  const finalPath = cleanPath === "/" ? "" : cleanPath.replace(/\/+$/g, "");
+  const prefixed = getPathPrefix(cleanPath) ? cleanPath : withPrefix(cleanPath, currentPrefix());
+  const finalPath = prefixed === "/" ? "" : prefixed.replace(/\/+$/g, "");
   return `${BASE_URL}${finalPath}`;
 };
 
@@ -94,15 +96,16 @@ export const uncleanMatchSlug = (slug: string = "") => {
  * Isso sinaliza ao Google que existem versões traduzidas no mesmo path.
  */
 export const getHreflangLinks = (path: string = "") => {
-  const url = getCanonicalUrl(path);
+  const base = stripPrefix(String(path || "/").split("?")[0].split("#")[0] || "/");
+  const url = (p: "es" | "pt" | null) => {
+    const full = withPrefix(base, p);
+    return `${BASE_URL}${full === "/" ? "" : full.replace(/\/+$/g, "")}`;
+  };
   return [
-    { hreflang: "pt-BR", href: url },
-    { hreflang: "en", href: url },
-    { hreflang: "es", href: url },
-    { hreflang: "de", href: url },
-    { hreflang: "fr", href: url },
-    { hreflang: "it", href: url },
-    { hreflang: "x-default", href: url },
+    { hreflang: "en", href: url(null) },
+    { hreflang: "es", href: url("es") },
+    { hreflang: "pt-BR", href: url("pt") },
+    { hreflang: "x-default", href: url(null) },
   ];
 };
 
