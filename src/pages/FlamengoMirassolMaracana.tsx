@@ -612,8 +612,7 @@ const FlamengoMirassolMaracana = () => {
             radial-gradient(ellipse 55% 40% at 10% 80%, rgba(139,0,0,0.18) 0%, transparent 50%),
             radial-gradient(ellipse 50% 45% at 90% 60%, rgba(0,59,150,0.15) 0%, transparent 55%),
             radial-gradient(ellipse 40% 35% at 50% 50%, rgba(201,162,39,0.06) 0%, transparent 50%),
-            linear-gradient(180deg, rgba(14,12,8,0.75) 0%, rgba(14,12,8,0.95) 100%),
-            url('https://lncimg.lance.com.br/cdn-cgi/image/width=1600,quality=80,fit=cover,format=webp/uploads/2016/10/19/5807e137e598d.jpeg');
+            linear-gradient(180deg, rgba(14,12,8,0.75) 0%, rgba(14,12,8,0.95) 100%);
           background-size: cover; background-position: center;
         }
         .mir-hero-bg::before {
@@ -950,7 +949,7 @@ const FlamengoMirassolMaracana = () => {
 
       {/* HERO */}
       <section className="mir-hero">
-        <div className="mir-hero-bg" />
+        <img src="https://lncimg.lance.com.br/cdn-cgi/image/width=1600,quality=80,fit=cover,format=webp/uploads/2016/10/19/5807e137e598d.jpeg" alt="" loading="eager" decoding="async" {...{ fetchpriority: "high" }} className="absolute inset-0 w-full h-full object-cover z-0" /><div className="mir-hero-bg" />
 
         {/* Libertadores badge */}
         <div className="mir-lib-emblem">
@@ -958,7 +957,7 @@ const FlamengoMirassolMaracana = () => {
             src="https://upload.wikimedia.org/wikipedia/pt/thumb/2/23/Confedera%C3%A7%C3%A3o_Brasileira_de_Futebol.svg/200px-Confedera%C3%A7%C3%A3o_Brasileira_de_Futebol.svg.png"
             alt="Brasileirão"
             className="mir-lib-logo"
-            onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
+            onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} decoding="async" loading="eager"
           />
           <span className="mir-lib-name">Brasileirão 2026</span>
         </div>
@@ -970,7 +969,7 @@ const FlamengoMirassolMaracana = () => {
 
         <div className="mir-match-header">
           <div className="mir-team-block">
-            <img src="https://crests.football-data.org/1783.png" alt="CR Flamengo" className="mir-team-logo" loading="eager" />
+            <img src="https://crests.football-data.org/1783.png" alt="CR Flamengo" className="mir-team-logo" loading="eager" decoding="async" />
             <div className="mir-team-name fla">Flamengo</div>
             <div className="mir-team-sub">Rio de Janeiro · BRA</div>
           </div>
@@ -984,7 +983,7 @@ const FlamengoMirassolMaracana = () => {
               src="https://logodownload.org/wp-content/uploads/2019/02/mirassol-logo-escudo-0.png"
               alt="Mirassol"
               className="mir-team-logo"
-              loading="eager"
+              loading="eager" decoding="async"
             />
             <div className="mir-team-name riv">Mirassol</div>
             <div className="mir-team-sub">Mirassol · SP</div>

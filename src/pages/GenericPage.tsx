@@ -8,6 +8,7 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import { Helmet } from "react-helmet-async";
 import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
 import DOMPurify from "dompurify";
+import { optimizeContentImages } from "@/utils/imageOptimization";
 
 const GenericPage = () => {
   const { slug } = useParams();
@@ -64,7 +65,7 @@ const GenericPage = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/60 z-10" />
           <OptimizedImage 
             src="/placeholder.svg" 
-            alt="Fundo" 
+            alt=""
             width={1600}
             containerClassName="w-full h-full"
             className="w-full h-full object-cover"
@@ -82,7 +83,7 @@ const GenericPage = () => {
           <div className="bg-card rounded-3xl shadow-2xl p-8 sm:p-12 border border-border/50">
             <div 
               className="prose prose-lg dark:prose-invert max-w-none font-sans leading-relaxed ql-viewer"
-              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(page.content || "") || "<p className='text-center text-muted-foreground font-sans'>Página em construção.</p>" }}
+              dangerouslySetInnerHTML={{ __html: optimizeContentImages(DOMPurify.sanitize(page.content || ""), page.title) || "<p className='text-center text-muted-foreground font-sans'>Página em construção.</p>" }}
             />
           </div>
         </div>

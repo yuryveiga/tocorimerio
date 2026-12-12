@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { tl } from "@/lib/tl";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -35,10 +36,10 @@ export function TourGuidesCard() {
               <div className="w-14 h-14 rounded-full overflow-hidden shrink-0 border-2 border-background shadow-md group-hover/guide:border-accent/40 group-hover/guide:scale-105 transition-all">
                 {guide.photo_url ? (
                   <img
-                    src={guide.photo_url}
+                    src={getOptimizedImage(guide.photo_url, 128, 80, undefined, "contain")}
                     alt={guide.name}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover" decoding="async"
                   />
                 ) : (
                   <div className="w-full h-full bg-primary/10 flex items-center justify-center font-serif text-lg font-bold text-primary">

@@ -16,6 +16,7 @@ import Heart from "lucide-react/dist/esm/icons/heart";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { ViewFadeIn } from "@/components/ViewFadeIn";
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { useSiteData } from "@/hooks/useSiteData";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -138,10 +139,12 @@ export default function Experiences() {
 
       {/* ─── HERO ───────────────────────────────────────────────────────────── */}
       <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-black">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
+        <img
+          src={getOptimizedImage(HERO_BG, 1280)}
+          srcSet={[640, 960, 1280, 1920].map(width => `${getOptimizedImage(HERO_BG, width)} ${width}w`).join(", ")}
+          sizes="100vw" alt="" loading="eager" decoding="async" {...{ fetchpriority: "high" }}
+          className="absolute inset-0 w-full h-full object-cover"
           style={{
-            backgroundImage: `url(${HERO_BG})`,
             transform: `translate3d(0, ${Math.min(scrollY * 0.35, 240)}px, 0) scale(1.06)`,
             animation: "ken-burns 18s ease-in-out infinite alternate",
             willChange: "transform",
@@ -279,7 +282,7 @@ export default function Experiences() {
                     <h3 className="font-serif text-3xl font-bold mb-2 drop-shadow-lg leading-tight">
                       {cat.label}
                     </h3>
-                    <p className="text-white/85 text-sm mb-4 leading-relaxed line-clamp-3">
+                    <p className="text-white/85 text-sm mb-4 leading-relaxed line-clamp-2">
                       {cat.desc}
                     </p>
                     <div className="flex items-center justify-between">
@@ -311,7 +314,7 @@ export default function Experiences() {
                     src="/__l5e/assets-v1/ff11c649-d82d-46b6-b474-e88118fed024/marius-guide.jpg"
                     alt="Marius Dobbin — Private Guide in Rio de Janeiro"
                     className="absolute inset-0 w-full h-full object-cover"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </div>
               </div>

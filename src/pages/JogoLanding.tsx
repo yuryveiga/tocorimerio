@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Calendar, MapPin, Ticket, ArrowRight, Check, Play } from "lucide-react";
@@ -122,9 +123,9 @@ export default function JogoLanding() {
 
             {match.home_team_logo && match.away_team_logo && (
               <div className="flex items-center justify-center gap-8 my-8">
-                <img src={match.home_team_logo} alt={match.home_team} className="w-24 h-24 sm:w-32 sm:h-32 object-contain" loading="lazy" />
+                <img src={getOptimizedImage(match.home_team_logo, 128, 80, undefined, "contain")} alt={match.home_team} className="w-24 h-24 sm:w-32 sm:h-32 object-contain" loading="eager" decoding="async" />
                 <span className="text-3xl font-bold text-muted-foreground">VS</span>
-                <img src={match.away_team_logo} alt={match.away_team} className="w-24 h-24 sm:w-32 sm:h-32 object-contain" loading="lazy" />
+                <img src={getOptimizedImage(match.away_team_logo, 128, 80, undefined, "contain")} alt={match.away_team} className="w-24 h-24 sm:w-32 sm:h-32 object-contain" loading="eager" decoding="async" />
               </div>
             )}
 
@@ -182,7 +183,7 @@ export default function JogoLanding() {
                     src={`https://img.youtube.com/vi/${FEATURED_VIDEO_ID}/maxresdefault.jpg`}
                     alt={FEATURED_VIDEO_TITLE}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                   <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center">

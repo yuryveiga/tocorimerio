@@ -197,7 +197,7 @@ export const TourItem = memo(({ tour }: { tour: TourCardProps }) => {
         {/* Mobile: long description collapsed behind "Ver detalhes" */}
         <div className="sm:hidden mb-3">
           {showDetails && (
-            <p className="text-muted-foreground text-sm font-sans leading-relaxed mb-2">{short_description}</p>
+            <p className="text-muted-foreground text-sm font-sans leading-relaxed mb-2 line-clamp-2">{short_description}</p>
           )}
           <button
             type="button"

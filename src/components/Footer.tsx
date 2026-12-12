@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { Instagram, MapPin, Mail, Phone, Facebook, Youtube, Music } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSiteData } from "@/hooks/useSiteData";
@@ -218,19 +219,19 @@ export function Footer() {
 
             <div className="flex items-center gap-2 mt-auto">
               <img
-                src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/redes/viator_dark_bg.png?width=150&quality=80&resize=contain"
+                src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/redes/viator_dark_bg.png?width=150&quality=80&resize=contain", 150, 80, undefined, "contain")}
                 alt="Viator"
-                className="w-24 h-auto opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300 cursor-pointer object-contain"
+                className="w-24 h-auto opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300 cursor-pointer object-contain" decoding="async" loading="lazy"
               />
               <img
-                src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/redes/homefans_dark_bg.png?width=150&quality=80&resize=contain"
+                src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/redes/homefans_dark_bg.png?width=150&quality=80&resize=contain", 150, 80, undefined, "contain")}
                 alt="Homefans"
-                className="w-24 h-auto opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300 cursor-pointer object-contain"
+                className="w-24 h-auto opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300 cursor-pointer object-contain" decoding="async" loading="lazy"
               />
               <img
-                src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/redes/turismo_responsavel_dark.png?width=150&quality=80&resize=contain"
+                src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/redes/turismo_responsavel_dark.png?width=150&quality=80&resize=contain", 150, 80, undefined, "contain")}
                 alt="Turismo Responsável"
-                className="w-24 h-auto opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300 cursor-pointer object-contain"
+                className="w-24 h-auto opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300 cursor-pointer object-contain" decoding="async" loading="lazy"
               />
             </div>
           </div>
@@ -263,9 +264,9 @@ export function Footer() {
                 aria-label="Visit Rio (abre em nova aba)"
               >
                 <img 
-                  src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images//Captura_de_tela_2026-04-26_092353-removebg-preview.png" 
+                  src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images//Captura_de_tela_2026-04-26_092353-removebg-preview.png", 150, 80, undefined, "contain")}
                   alt="Visit Rio" 
-                  className="h-8 w-auto brightness-0 invert opacity-80 hover:opacity-100 transition-opacity object-contain"
+                  className="h-8 w-auto brightness-0 invert opacity-80 hover:opacity-100 transition-opacity object-contain" decoding="async" loading="lazy"
                 />
               </a>
               <a 
@@ -278,7 +279,7 @@ export function Footer() {
                 <img 
                   src="https://logodownload.org/wp-content/uploads/2018/02/cadastur-logo-1.png" 
                   alt="Cadastur" 
-                  className="h-10 w-auto brightness-0 invert opacity-80 hover:opacity-100 transition-opacity"
+                  className="h-10 w-auto brightness-0 invert opacity-80 hover:opacity-100 transition-opacity" decoding="async" loading="lazy"
                 />
               </a>
             </div>

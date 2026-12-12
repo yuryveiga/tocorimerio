@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Star } from "lucide-react";
@@ -20,7 +21,7 @@ function ReviewAvatar({ review }: { review: TripadvisorReview }) {
     <div aria-hidden="true" className="h-11 w-11 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold">{review.author.slice(0, 1).toUpperCase()}</div>
   );
   if (!review.avatar_url || failed) return fallback;
-  return <img src={review.avatar_url} alt="" aria-hidden="true" width="44" height="44" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} className="h-11 w-11 shrink-0 rounded-full object-cover" />;
+  return <img src={getOptimizedImage(review.avatar_url, 44, 80, undefined, "contain")} alt="" aria-hidden="true" width="44" height="44" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} className="h-11 w-11 shrink-0 rounded-full object-cover" decoding="async" />;
 }
 
 export function TripadvisorReviewsCarousel() {
@@ -54,7 +55,7 @@ export function TripadvisorReviewsCarousel() {
     <section id="reviews" className="py-20 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <img src="/logos/tripadvisor.webp" alt="Tripadvisor" width="140" height="42" loading="lazy" className="h-10 w-36 object-contain mx-auto mb-5" />
+          <img src="/logos/tripadvisor.webp" alt="Tripadvisor" width="140" height="42" loading="lazy" className="h-10 w-36 object-contain mx-auto mb-5" decoding="async" />
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4 text-balance">{t("visitantes_dizem")}</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto font-sans">{t("reviews_desc")}</p>
         </div>

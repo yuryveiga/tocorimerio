@@ -191,13 +191,13 @@ export function HeroSection() {
       <div className="h-20 w-20 sm:h-24 sm:w-24 flex items-center justify-center shrink-0">
         {logoUrl && (
           <img
-            src={logoUrl}
+            src={getOptimizedImage(logoUrl, 96, 80, undefined, "contain")}
             alt={siteName}
             width={96}
             height={96}
             className="h-full w-full object-contain drop-shadow-lg"
             loading="eager"
-            decoding="sync"
+            decoding="async"
           />
         )}
       </div>
@@ -278,9 +278,9 @@ export function HeroSection() {
             width={1920}
             height={1080}
             className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
-            fetchPriority={index === 0 ? "high" : "low"}
+            {...{ fetchpriority: index === 0 ? "high" : "low" }}
             loading={index === 0 ? "eager" : "lazy"}
-            decoding={index === 0 ? "sync" : "async"}
+            decoding="async"
           />
         </div>
       ))}

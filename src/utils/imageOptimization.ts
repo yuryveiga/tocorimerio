@@ -5,7 +5,7 @@ export function isOptimizable(url: string): boolean {
   if (!url) return false;
   // Unsplash + Supabase Storage both support server-side image transformation.
   // Supabase requires the Image Transformation add-on (confirmed enabled on this project).
-  return url.includes("images.unsplash.com") || /supabase\.(co|in)\/storage\/v1\/object\/public\//.test(url);
+  return url.includes("images.unsplash.com") || /\/storage\/v1\/(?:object|render\/image)\/public\//.test(url);
 }
 
 /**
@@ -44,7 +44,7 @@ export function getOptimizedImage(
   }
  
   // Supabase Storage — rewrite to /render/image/public/ with resize+quality+format.
-  const sbMatch = url.match(/^(https?:\/\/[^/]+)\/storage\/v1\/object\/public\/(.+)$/);
+  const sbMatch = url.match(/^(https?:\/\/[^/]+)\/storage\/v1\/(?:object|render\/image)\/public\/(.+)$/);
   if (sbMatch) {
     const [, origin, rest] = sbMatch;
     const [pathPart, existingQuery = ""] = rest.split("?");
@@ -70,6 +70,24 @@ export function getOptimizedImage(
   }
 
   return url;
+}
+
+/** Adjust only image tags in public article/page HTML, leaving the text intact. */
+export function optimizeContentImages(html: string, title: string, width = 960): string {
+  return html.replace(/<img\b[^>]*>/gi, (tag) => {
+    const template = document.createElement("template");
+    template.innerHTML = tag;
+    const image = template.content.querySelector("img");
+    if (!image) return tag;
+    if (!image.hasAttribute("alt")) image.alt = title;
+    image.setAttribute("loading", "lazy");
+    image.setAttribute("decoding", "async");
+    image.removeAttribute("fetchpriority");
+    const source = image.getAttribute("src");
+    const declaredWidth = Number(image.getAttribute("width"));
+    if (source) image.setAttribute("src", getOptimizedImage(source, declaredWidth > 0 ? Math.min(declaredWidth, width) : width, 80, undefined, "contain"));
+    return image.outerHTML;
+  });
 }
 
 /**

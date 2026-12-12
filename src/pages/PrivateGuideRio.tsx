@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
@@ -168,7 +169,7 @@ export default function PrivateGuideRio() {
       {/* Header */}
       <header className="relative z-50 flex justify-between items-center px-6 lg:px-12 py-5 border-b border-[#14241F]/10 bg-[#FBF8F2]/90 backdrop-blur-md">
         <Link to="/" className="flex items-center gap-3 font-serif text-xl lg:text-2xl text-[#14241F] tracking-wide">
-          <img src="/logo.png" alt="Tocorime Rio" className="h-10 lg:h-12 w-auto object-contain" />
+          <img src="/logo.png" alt="Tocorime Rio" className="h-10 lg:h-12 w-auto object-contain" decoding="async" loading="eager" />
           <span>Tocorime Rio</span>
         </Link>
         <nav className="hidden md:flex items-center gap-10">
@@ -189,16 +190,17 @@ export default function PrivateGuideRio() {
 
       {/* HERO */}
       <section ref={heroRef} className="relative min-h-[90vh] flex items-end text-white overflow-hidden bg-[#14241F]">
-        <motion.div 
+        <motion.img
+          src="https://imgmd.net/images/v1/guia/1698673/rio-de-janeiro-4-c.jpg"
+          alt="" loading="eager" decoding="async" {...{ fetchpriority: "high" }}
           initial={{ scale: 1.25, filter: "brightness(0.2)" }}
           animate={{ scale: 1.05, filter: "brightness(1)" }}
           transition={{ duration: 2.5, ease: [0.19, 1, 0.22, 1] }}
           style={{ 
             y: yParallax,
             opacity: opacityParallax,
-            backgroundImage: "url('https://imgmd.net/images/v1/guia/1698673/rio-de-janeiro-4-c.jpg')" 
           }} 
-          className="absolute inset-0 bg-cover bg-center origin-bottom z-0"
+          className="absolute inset-0 w-full h-full object-cover origin-bottom z-0"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#14241F]/40 to-[#14241F] z-10 pointer-events-none" />
 
@@ -254,7 +256,7 @@ export default function PrivateGuideRio() {
                 <img 
                   src="/__l5e/assets-v1/ff11c649-d82d-46b6-b474-e88118fed024/marius-guide.jpg"
                   alt="Marius Dobbin — Private Guide in Rio de Janeiro"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover" decoding="async" loading="lazy"
                 />
               </div>
               <a 
@@ -265,7 +267,7 @@ export default function PrivateGuideRio() {
                 aria-label="Ver certificado Cadastur (abre em nova aba)"
               >
                 <div className="w-12 h-12 rounded-full bg-[#2A6B4A]/10 flex items-center justify-center group-hover:bg-[#2A6B4A]/20 transition-colors">
-                  <img src="https://logodownload.org/wp-content/uploads/2018/02/cadastur-logo-1.png" alt="Cadastur Certified" className="w-8 h-8 object-contain" loading="lazy" />
+                  <img src="https://logodownload.org/wp-content/uploads/2018/02/cadastur-logo-1.png" alt="Cadastur Certified" className="w-8 h-8 object-contain" loading="lazy" decoding="async" />
                 </div>
                 <div>
                   <div className="text-[0.65rem] font-medium tracking-[0.2em] uppercase text-[#6e6e6e]">Certified</div>
@@ -356,41 +358,41 @@ export default function PrivateGuideRio() {
             <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[20vh] md:auto-rows-[25vh] gap-3 lg:gap-4 mt-8 mb-4" ref={imgRef1}>
               <motion.div style={{ y: yImg1 }} className="col-span-2 row-span-2 overflow-hidden bg-[#E8E4D9] relative group">
                 <img 
-                  src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776449709807_2jtntizosth.webp" 
+                  src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776449709807_2jtntizosth.webp", 480, 80, undefined, "contain")}
                   alt="Rio Moments"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" decoding="async" loading="lazy"
                 />
               </motion.div>
               
               <div className="col-span-1 row-span-1 overflow-hidden bg-[#E8E4D9] relative group">
                 <img 
-                  src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1779633510849_1isznf8lppu.webp" 
+                  src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1779633510849_1isznf8lppu.webp", 480, 80, undefined, "contain")}
                   alt="Rio Details"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" decoding="async" loading="lazy"
                 />
               </div>
 
               <div className="col-span-1 row-span-1 overflow-hidden bg-[#E8E4D9] relative group hidden md:block">
                 <img 
-                  src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776155353108_6itdq4lagzl.webp" 
+                  src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776155353108_6itdq4lagzl.webp", 480, 80, undefined, "contain")}
                   alt="Rio Atmosphere"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" decoding="async" loading="lazy"
                 />
               </div>
 
               <div className="col-span-1 row-span-1 overflow-hidden bg-[#E8E4D9] relative group">
                 <img 
-                  src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776155616073_7bsda572n4r.webp" 
+                  src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776155616073_7bsda572n4r.webp", 480, 80, undefined, "contain")}
                   alt="Rio Views"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" decoding="async" loading="lazy"
                 />
               </div>
 
               <div className="col-span-1 md:col-span-2 row-span-1 overflow-hidden bg-[#E8E4D9] relative group">
                 <img 
-                  src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178627858_v7p52s0zhet.webp" 
+                  src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776178627858_v7p52s0zhet.webp", 480, 80, undefined, "contain")}
                   alt="Rio Experience"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" decoding="async" loading="lazy"
                 />
               </div>
             </div>
@@ -667,7 +669,7 @@ export default function PrivateGuideRio() {
       <footer className="bg-[#14241F] text-[#8fa39c] py-20 px-6 lg:px-12 text-sm tracking-wide">
         <div className="max-w-[1800px] mx-auto flex flex-col md:flex-row justify-between items-center gap-10 pb-12 border-b border-white/10">
           <div className="flex items-center gap-5 text-[#F4EFE6] font-serif italic text-3xl">
-            <img src="/logo.png" alt="Tocorime Rio" className="h-12 w-auto brightness-0 invert opacity-90" />
+            <img src="/logo.png" alt="Tocorime Rio" className="h-12 w-auto brightness-0 invert opacity-90" decoding="async" loading="lazy" />
             Tocorime Rio
           </div>
           <div className="text-[0.65rem] font-medium tracking-[0.3em] uppercase text-center md:text-right">

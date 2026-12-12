@@ -20,6 +20,7 @@ import { TourItem, TourCardProps } from "@/components/TourItem";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import "react-quill-new/dist/quill.snow.css";
+import { getOptimizedImage, optimizeContentImages } from "@/utils/imageOptimization";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { getCanonicalUrl, generateOptimizedMetaDescription, getHreflangLinks, generateArticleSchema, generateBreadcrumbsSchema, getOgImage, generateFAQSchema } from "@/utils/seo";
 import { BlogPostRating } from "@/components/BlogPostRating";
@@ -275,7 +276,7 @@ const BlogPost = () => {
               className="max-w-none ql-editor blog-content-area"
               style={{ padding: 0 }}
               lang={language}
-              dangerouslySetInnerHTML={{ __html: withSanitize ? sanitizeHtml(part) : part }}
+              dangerouslySetInnerHTML={{ __html: optimizeContentImages(withSanitize ? sanitizeHtml(part) : part, title) }}
             />
             {index < contentParts.length - 1 && (
               target
@@ -734,9 +735,11 @@ const BlogPost = () => {
           <>
             {/* HERO SECTION FOR BLOG POST - NEW STYLE */}
             <section className="relative h-[75vh] sm:h-[85vh] flex items-center justify-center overflow-hidden bg-black">
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[length:20000ms] hover:scale-110"
-                style={{ backgroundImage: `url('${post.image_url || fallbackImage}')` }}
+              <img
+                src={getOptimizedImage(post.image_url || fallbackImage, 1280)}
+                srcSet={[640, 960, 1280, 1920].map(width => `${getOptimizedImage(post.image_url || fallbackImage, width)} ${width}w`).join(", ")}
+                sizes="100vw" alt={title} loading="eager" decoding="async" {...{ fetchpriority: "high" }}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[length:20000ms] hover:scale-110"
               />
               <div className="absolute inset-0 bg-black/50" />
               <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent z-[5]" />
@@ -780,7 +783,7 @@ const BlogPost = () => {
                       src="/__l5e/assets-v1/ff11c649-d82d-46b6-b474-e88118fed024/marius-guide.jpg" 
                       alt="Marius Dobbin" 
                       className="w-full h-full object-cover"
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                     />
                   </div>
                   <div className="flex-1 text-center md:text-left">
@@ -907,7 +910,7 @@ const BlogPost = () => {
                     src="/__l5e/assets-v1/ff11c649-d82d-46b6-b474-e88118fed024/marius-guide.jpg" 
                     alt="Marius Dobbin" 
                     className="w-full h-full object-cover"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </div>
                 <div className="flex-1 text-center md:text-left">

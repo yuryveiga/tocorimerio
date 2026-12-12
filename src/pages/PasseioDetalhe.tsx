@@ -1017,6 +1017,7 @@ export function PasseioDetalhe() {
                 fit="cover"
                 className="w-full h-full object-cover transition-transform duration-[length:1500ms] ease-out group-hover/item:scale-110" 
                 fetchPriority="high"
+                loading="eager"
               />
               <div className="absolute inset-0 bg-black/0 group-hover/item:bg-black/20 transition-all duration-500" />
             </div>

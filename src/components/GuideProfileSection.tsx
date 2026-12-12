@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { tl } from "@/lib/tl";
 import React, { useEffect, useState } from 'react';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -45,10 +46,10 @@ export const GuideProfileSection = () => {
                     <div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden shrink-0 border-4 border-background shadow-xl group-hover/guide:border-accent/30 group-hover/guide:scale-105 transition-all">
                       {guide.photo_url ? (
                         <img
-                          src={guide.photo_url}
+                          src={getOptimizedImage(guide.photo_url, 128, 80, undefined, "contain")}
                           alt={guide.name}
                           loading="lazy"
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover" decoding="async"
                         />
                       ) : (
                         <div className="w-full h-full bg-primary/10 flex items-center justify-center font-serif text-2xl font-bold text-primary">

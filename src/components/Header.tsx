@@ -154,6 +154,9 @@ export function Header({ forceLanguage }: { forceLanguage?: 'pt' | 'en' | 'es' }
               <OptimizedImage 
                 src={siteSettings?.logo_url || logoUrl} 
                 alt="Tocorime Rio - Passeios Privados no Rio de Janeiro" 
+                width={96}
+                sizes="96px"
+                loading="eager"
                 fit="contain"
                 className="w-full h-full object-contain filter drop-shadow-sm transition-transform duration-500" 
               />

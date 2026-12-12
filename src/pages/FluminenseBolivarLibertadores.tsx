@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -187,8 +188,7 @@ const FluminenseBolivarLibertadores = () => {
             radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,122,46,0.18) 0%, transparent 60%),
             radial-gradient(ellipse 60% 40% at 20% 80%, rgba(139,0,0,0.15) 0%, transparent 50%),
             radial-gradient(ellipse 50% 50% at 80% 60%, rgba(212,168,67,0.08) 0%, transparent 50%),
-            linear-gradient(180deg, rgba(10,10,10,0.78) 0%, rgba(13,13,13,0.92) 100%),
-            url('https://lncimg.lance.com.br/cdn-cgi/image/width=1600,quality=80,fit=cover,format=webp/uploads/2016/10/19/5807e137e598d.jpeg');
+            linear-gradient(180deg, rgba(10,10,10,0.78) 0%, rgba(13,13,13,0.92) 100%);
           background-size: cover;
           background-position: center;
           background-repeat: no-repeat;
@@ -780,7 +780,7 @@ const FluminenseBolivarLibertadores = () => {
 
       {/* HERO */}
       <section className="hero">
-        <div className="hero-bg"></div>
+        <img src="https://lncimg.lance.com.br/cdn-cgi/image/width=1600,quality=80,fit=cover,format=webp/uploads/2016/10/19/5807e137e598d.jpeg" alt="" loading="eager" decoding="async" {...{ fetchpriority: "high" }} className="absolute inset-0 w-full h-full object-cover z-0" /><div className="hero-bg" />
 
         <div className="competition-badge">
           <span className="badge-dot"></span>
@@ -789,7 +789,7 @@ const FluminenseBolivarLibertadores = () => {
 
         <div className="match-header">
           <div className="team-block">
-            <img src="https://crests.football-data.org/1765.png" alt="Fluminense FC" className="team-logo" loading="eager" />
+            <img src="https://crests.football-data.org/1765.png" alt="Fluminense FC" className="team-logo" loading="eager" decoding="async" />
             <div className="team-name flu">Fluminense</div>
             <div className="team-sub">Rio de Janeiro · BRA</div>
           </div>
@@ -799,7 +799,7 @@ const FluminenseBolivarLibertadores = () => {
             <div className="vs-divider"></div>
           </div>
           <div className="team-block">
-            <img src={bolivarCrest} alt="Club Bolívar" className="team-logo" loading="eager" />
+            <img src={getOptimizedImage(bolivarCrest, 128, 80, undefined, "contain")} alt="Club Bolívar" className="team-logo" loading="eager" decoding="async" />
             <div className="team-name blv">Bolívar</div>
             <div className="team-sub">La Paz · BOL</div>
           </div>

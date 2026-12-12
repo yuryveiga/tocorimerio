@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -91,7 +92,7 @@ const CalendarioMaracanaFlamengo = () => {
         </header>
 
         <Card className="overflow-hidden mb-10 grid md:grid-cols-2">
-          <img src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1796951392145_rzikzi6x0nf.webp" alt={`${c.tour} – Maracanã`} className="w-full h-56 md:h-full object-cover" />
+          <img src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1796951392145_rzikzi6x0nf.webp", 600, 80, undefined, "contain")} alt={`${c.tour} – Maracanã`} className="w-full h-56 md:h-full object-cover" decoding="async" loading="eager" {...{ fetchpriority: "high" }} srcSet={[320, 480, 640, 960, 1280].map(width => `${getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1796951392145_rzikzi6x0nf.webp", width, 80, undefined, "contain")} ${width}w`).join(", ")} sizes="(max-width: 768px) 100vw, 50vw" />
           <div className="p-6 flex flex-col justify-center gap-2">
             <p className="text-xs font-semibold tracking-wider text-primary">{c.tag}</p>
             <h2 className="font-playfair text-2xl font-bold">{c.tour}</h2>

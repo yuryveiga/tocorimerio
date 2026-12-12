@@ -107,7 +107,7 @@ export const ExploreRioWithTocorime = ({ target, tours, className = "" }: Props)
           <h3 className="font-serif text-xl sm:text-2xl font-bold leading-tight mb-2 text-foreground">
             {copy.heading(name)}
           </h3>
-          <p className="text-sm text-muted-foreground leading-relaxed mb-4">{copy.desc}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{copy.desc}</p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-xs font-semibold text-muted-foreground">
             {tour?.duration && (

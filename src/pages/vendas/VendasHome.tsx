@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import { useSiteData } from "@/hooks/useSiteData";
@@ -49,7 +50,7 @@ export default function VendasHome() {
             return (
               <Link key={c.slug} to={`/vendas/${c.slug}`}
                 className="group relative block h-[200px] overflow-hidden rounded-2xl bg-muted shadow-md transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                {img && <img src={img} alt={c.name[lang] || c.name.pt} loading={i === 0 ? "eager" : "lazy"} decoding="async"
+                {img && <img src={getOptimizedImage(img, 600, 80, undefined, "contain")} alt={c.name[lang] || c.name.pt} loading={i === 0 ? "eager" : "lazy"} decoding="async" {...{ fetchpriority: i === 0 ? "high" : "auto" }}
                   className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4 text-background">

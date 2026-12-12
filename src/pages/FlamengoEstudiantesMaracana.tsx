@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Check, Clock, MapPin, Ticket } from "lucide-react";
@@ -69,14 +70,14 @@ export default function FlamengoEstudiantesMaracana() {
       <Header />
       <main lang={lang}>
         <section className="relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden bg-sidebar text-sidebar-foreground px-4 pb-12 pt-28 sm:px-8">
-          <img src={heroImage} alt="Maracanã, Rio de Janeiro" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <img src={getOptimizedImage(heroImage, 1920, 80, undefined, "contain")} alt="Maracanã, Rio de Janeiro" {...{ fetchpriority: "high" }} className="absolute inset-0 -z-20 h-full w-full object-cover" decoding="async" loading="eager" srcSet={[320, 480, 640, 960, 1280, 1920].map(width => `${getOptimizedImage(heroImage, width, 80, undefined, "contain")} ${width}w`).join(", ")} sizes="100vw" />
           <div className="absolute inset-0 -z-10 bg-sidebar/60" />
           <div className="mx-auto w-full max-w-6xl">
             <nav aria-label={copy.calendar} className="mb-10 text-sm"><Link to="/maracana-calendario" className="underline underline-offset-4">{copy.calendar}</Link><span className="mx-3">/</span>Flamengo x Estudiantes</nav>
             {competition && <p className="mb-4 text-sm font-semibold uppercase">{competition}</p>}
             <div className="mb-5 flex items-center gap-5">
-              {match?.home_team_logo && <img src={match.home_team_logo} alt={match.home_team} className="h-16 w-16 object-contain sm:h-20 sm:w-20" />}
-              {match?.away_team_logo && <img src={match.away_team_logo} alt={match.away_team} className="h-16 w-16 object-contain sm:h-20 sm:w-20" />}
+              {match?.home_team_logo && <img src={getOptimizedImage(match.home_team_logo, 128, 80, undefined, "contain")} alt={match.home_team} className="h-16 w-16 object-contain sm:h-20 sm:w-20" decoding="async" loading="eager" />}
+              {match?.away_team_logo && <img src={getOptimizedImage(match.away_team_logo, 128, 80, undefined, "contain")} alt={match.away_team} className="h-16 w-16 object-contain sm:h-20 sm:w-20" decoding="async" loading="eager" />}
             </div>
             <h1 className="mb-5 max-w-4xl font-serif text-4xl font-bold leading-tight tracking-normal sm:text-6xl">Flamengo <span className="text-sidebar-foreground/70">x</span> Estudiantes</h1>
             <p className="mb-6 max-w-2xl text-base leading-relaxed text-sidebar-foreground/90">{copy.intro}</p>

@@ -47,7 +47,7 @@ export function AboutSection() {
               <div className="h-48 lg:h-64 rounded-2xl overflow-hidden relative">
                 <OptimizedImage
                   src={aboutImages[0]}
-                  alt="About 1"
+                  alt=""
                   containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                   fit="contain"
@@ -56,7 +56,7 @@ export function AboutSection() {
               <div className="h-32 lg:h-40 rounded-2xl overflow-hidden relative">
                 <OptimizedImage
                   src={aboutImages[1]}
-                  alt="About 2"
+                  alt=""
                   containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                   fit="contain"
@@ -67,7 +67,7 @@ export function AboutSection() {
               <div className="h-32 lg:h-40 rounded-2xl overflow-hidden relative">
                 <OptimizedImage
                   src={aboutImages[2]}
-                  alt="About 3"
+                  alt=""
                   containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                   fit="contain"
@@ -76,7 +76,7 @@ export function AboutSection() {
               <div className="h-48 lg:h-64 rounded-2xl overflow-hidden relative">
                 <OptimizedImage
                   src={aboutImages[3]}
-                  alt="About 4"
+                  alt=""
                   containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
                   fit="contain"

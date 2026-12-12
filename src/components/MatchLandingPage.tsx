@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { tl } from "@/lib/tl";
 import { useEffect, useState, useMemo } from "react";
 import { Link, Navigate } from "react-router-dom";
@@ -221,13 +222,11 @@ export default function MatchLandingPage({
         className={`relative pt-32 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-br ${accentClass} text-white min-h-[85vh] flex flex-col justify-center`}
       >
         {/* Background Image & Overlay */}
-        <div 
-          className="absolute inset-0 z-0 opacity-40 mix-blend-overlay"
-          style={{
-            backgroundImage: `url('${heroBackground || "/maracana-hero.webp"}')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
+        <img
+          src={getOptimizedImage(heroBackground || "/maracana-hero.webp", 1280)}
+          srcSet={[640, 960, 1280, 1920].map(width => `${getOptimizedImage(heroBackground || "/maracana-hero.webp", width)} ${width}w`).join(", ")}
+          sizes="100vw" alt="" loading="eager" decoding="async" {...{ fetchpriority: "high" }}
+          className="absolute inset-0 w-full h-full object-cover z-0 opacity-40 mix-blend-overlay"
         />
         <div className="absolute inset-0 z-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         
@@ -250,11 +249,11 @@ export default function MatchLandingPage({
 
           <div className="flex items-center justify-center gap-4 sm:gap-10 mb-6">
             {match.home_team_logo && (
-              <img src={match.home_team_logo} alt={match.home_team} className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-2xl" />
+              <img src={getOptimizedImage(match.home_team_logo, 128, 80, undefined, "contain")} alt={match.home_team} className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-2xl" decoding="async" loading="eager" />
             )}
             <span className="font-serif text-2xl sm:text-4xl opacity-80">×</span>
             {match.away_team_logo && (
-              <img src={match.away_team_logo} alt={match.away_team} className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-2xl" />
+              <img src={getOptimizedImage(match.away_team_logo, 128, 80, undefined, "contain")} alt={match.away_team} className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-2xl" decoding="async" loading="eager" />
             )}
           </div>
 
@@ -458,7 +457,7 @@ export default function MatchLandingPage({
                               src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`}
                               alt={v.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
-                              loading="lazy"
+                              loading="lazy" decoding="async"
                             />
                             <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                               <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
@@ -503,7 +502,7 @@ export default function MatchLandingPage({
               {galleryImages.map((img, i) => (
                 <CarouselItem key={i} className="basis-full sm:basis-1/2 md:basis-1/3">
                   <div className="rounded-2xl overflow-hidden shadow-lg h-[250px]">
-                    <img src={img} alt="Maracana Gallery" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    <img src={getOptimizedImage(img, 600, 80, undefined, "contain")} alt="Maracana Gallery" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                   </div>
                 </CarouselItem>
               ))}

@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { getCanonicalUrl, getHreflangLinks, generateSportsEventSchema, generateBreadcrumbsSchema, generateFAQSchema } from "@/utils/seo";
@@ -693,8 +694,7 @@ const FluminenseIndependienteRivadaviaLibertadores = () => {
             radial-gradient(ellipse 55% 40% at 10% 80%, rgba(139,0,0,0.18) 0%, transparent 50%),
             radial-gradient(ellipse 50% 45% at 90% 60%, rgba(0,59,150,0.15) 0%, transparent 55%),
             radial-gradient(ellipse 40% 35% at 50% 50%, rgba(201,162,39,0.06) 0%, transparent 50%),
-            linear-gradient(180deg, rgba(14,12,8,0.75) 0%, rgba(14,12,8,0.95) 100%),
-            url('https://lncimg.lance.com.br/cdn-cgi/image/width=1600,quality=80,fit=cover,format=webp/uploads/2016/10/19/5807e137e598d.jpeg');
+            linear-gradient(180deg, rgba(14,12,8,0.75) 0%, rgba(14,12,8,0.95) 100%);
           background-size: cover; background-position: center;
         }
         .riv-hero-bg::before {
@@ -1031,7 +1031,7 @@ const FluminenseIndependienteRivadaviaLibertadores = () => {
 
       {/* HERO */}
       <section className="riv-hero">
-        <div className="riv-hero-bg" />
+        <img src="https://lncimg.lance.com.br/cdn-cgi/image/width=1600,quality=80,fit=cover,format=webp/uploads/2016/10/19/5807e137e598d.jpeg" alt="" loading="eager" decoding="async" {...{ fetchpriority: "high" }} className="absolute inset-0 w-full h-full object-cover z-0" /><div className="riv-hero-bg" />
 
         {/* Libertadores badge */}
         <div className="riv-lib-emblem">
@@ -1039,7 +1039,7 @@ const FluminenseIndependienteRivadaviaLibertadores = () => {
             src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3c/CONMEBOL_Copa_Libertadores_logo.svg/200px-CONMEBOL_Copa_Libertadores_logo.svg.png"
             alt="Copa Libertadores"
             className="riv-lib-logo"
-            onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
+            onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} decoding="async" loading="eager"
           />
           <span className="riv-lib-name">Copa Libertadores 2026</span>
         </div>
@@ -1051,7 +1051,7 @@ const FluminenseIndependienteRivadaviaLibertadores = () => {
 
         <div className="riv-match-header">
           <div className="riv-team-block">
-            <img src="https://crests.football-data.org/1765.png" alt="Fluminense FC" className="riv-team-logo" loading="eager" />
+            <img src="https://crests.football-data.org/1765.png" alt="Fluminense FC" className="riv-team-logo" loading="eager" decoding="async" />
             <div className="riv-team-name flu">Fluminense</div>
             <div className="riv-team-sub">Rio de Janeiro · BRA</div>
           </div>
@@ -1062,10 +1062,10 @@ const FluminenseIndependienteRivadaviaLibertadores = () => {
           </div>
           <div className="riv-team-block">
             <img
-              src="https://ruacloirelfsbejduefa.supabase.co/storage/v1/object/public/crests/0599b17b-7b6a-4492-8c13-110552ef037c/visitante.png"
+              src={getOptimizedImage("https://ruacloirelfsbejduefa.supabase.co/storage/v1/object/public/crests/0599b17b-7b6a-4492-8c13-110552ef037c/visitante.png", 128, 80, undefined, "contain")}
               alt="Independiente Rivadavia"
               className="riv-team-logo"
-              loading="eager"
+              loading="eager" decoding="async"
             />
             <div className="riv-team-name riv">Ind. Rivadavia</div>
             <div className="riv-team-sub">Mendoza · ARG</div>

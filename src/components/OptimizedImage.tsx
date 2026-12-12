@@ -114,6 +114,8 @@ export const OptimizedImage = memo(function OptimizedImage({
         <img
           src={blurSrc}
           alt=""
+          loading={loading}
+          decoding="async"
           className={cn(
             "absolute inset-0 w-full h-full blur-2xl transition-opacity duration-1000 ease-in-out",
             fit === "cover" ? "object-cover scale-110" : "object-contain scale-100",
@@ -152,7 +154,7 @@ export const OptimizedImage = memo(function OptimizedImage({
           }}
           onError={() => setIsLoaded(true)}
           loading={loading}
-          fetchPriority={fetchPriority}
+          {...{ fetchpriority: fetchPriority }}
           decoding={decoding}
 
           className={cn(

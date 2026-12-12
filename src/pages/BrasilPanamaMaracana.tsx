@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { tl } from "@/lib/tl";
 import { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
@@ -1121,7 +1122,7 @@ const BrasilPanamaMaracana = () => {
       {/* NAV */}
       <nav id="nav-bp">
         <a href="/" className="nav-logo">
-          <img src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776136512230_pbsqj7cxjr.webp?quality=70&width=800&format=avif&resize=contain&v=1778307264662" alt="TocorimeRio" />
+          <img src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776136512230_pbsqj7cxjr.webp?quality=70&width=800&format=avif&resize=contain&v=1778307264662", 96, 80, undefined, "contain")} alt="TocorimeRio" decoding="async" loading="eager" />
           <span>TocorimeRio</span>
         </a>
         <div className="nav-right">
@@ -1142,7 +1143,7 @@ const BrasilPanamaMaracana = () => {
       {/* HERO */}
       <section className="hero">
         <div className="hero-bg">
-          <img src="https://i0.wp.com/www.portaleducadora.com/wp-content/uploads/2023/10/estadio-do-maracana-na-copa-das-americas-2019.jpeg" alt="Maracanã" />
+          <img src="https://i0.wp.com/www.portaleducadora.com/wp-content/uploads/2023/10/estadio-do-maracana-na-copa-das-americas-2019.jpeg" alt="Maracanã" decoding="async" loading="eager" {...{ fetchpriority: "high" }} />
           <div className="hero-bg-grad"></div>
           <div className="hero-bg-grid"></div>
           <div className="hero-bg-arc"></div>
@@ -1159,7 +1160,7 @@ const BrasilPanamaMaracana = () => {
 
           <div className="teams-row">
             <div className="team">
-              <img className="team-crest" src="https://ruacloirelfsbejduefa.supabase.co/storage/v1/object/public/crests/e996b731-bddd-4da8-972d-0080b80186ea/casa.png" alt="Brasil" />
+              <img className="team-crest" src={getOptimizedImage("https://ruacloirelfsbejduefa.supabase.co/storage/v1/object/public/crests/e996b731-bddd-4da8-972d-0080b80186ea/casa.png", 128, 80, undefined, "contain")} alt="Brasil" decoding="async" loading="eager" />
               <div className="team-name brazil">{t('bp_brazil')}</div>
               <div className="team-country">{t('bp_brazil_sub')}</div>
             </div>
@@ -1171,7 +1172,7 @@ const BrasilPanamaMaracana = () => {
             </div>
 
             <div className="team">
-              <img className="team-crest" src="https://ruacloirelfsbejduefa.supabase.co/storage/v1/object/public/crests/e996b731-bddd-4da8-972d-0080b80186ea/visitante.png" alt="Panamá" />
+              <img className="team-crest" src={getOptimizedImage("https://ruacloirelfsbejduefa.supabase.co/storage/v1/object/public/crests/e996b731-bddd-4da8-972d-0080b80186ea/visitante.png", 128, 80, undefined, "contain")} alt="Panamá" decoding="async" loading="eager" />
               <div className="team-name panama">{t('bp_panama')}</div>
               <div className="team-country">{t('bp_panama_sub')}</div>
             </div>
@@ -1598,7 +1599,7 @@ const BrasilPanamaMaracana = () => {
       {/* FOOTER */}
       <footer style={{ padding: '60px 24px', borderTop: '1px solid var(--border)', textAlign: 'center', background: 'var(--ink-2)' }}>
         <a href="/" className="nav-logo" style={{ justifyContent: 'center', marginBottom: '24px' }}>
-          <img src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776136512230_pbsqj7cxjr.webp?quality=70&width=800&format=avif&resize=contain&v=1778307264662" alt="TocorimeRio" style={{ height: '40px' }} />
+          <img src={getOptimizedImage("https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776136512230_pbsqj7cxjr.webp?quality=70&width=800&format=avif&resize=contain&v=1778307264662", 96, 80, undefined, "contain")} alt="TocorimeRio" style={{ height: '40px' }} decoding="async" loading="lazy" />
           <span style={{ fontSize: '20px' }}>TocorimeRio</span>
         </a>
         <p style={{ fontSize: '13px', color: 'var(--muted)', maxWidth: '500px', margin: '0 auto 32px' }}>

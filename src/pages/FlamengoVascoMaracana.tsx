@@ -1,3 +1,4 @@
+import { getOptimizedImage } from "@/utils/imageOptimization";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -202,7 +203,7 @@ const FlamengoVascoMaracana = () => {
       {/* ============ HERO ============ */}
       <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="Maracanã Stadium at night packed with Flamengo fans" className="w-full h-full object-cover" width={1920} height={1080} fetchPriority="high" />
+          <img src={getOptimizedImage(heroImg, 1920, 80, undefined, "contain")} alt="Maracanã Stadium at night packed with Flamengo fans" className="w-full h-full object-cover" width={1920} height={1080} {...{ fetchpriority: "high" }} decoding="async" loading="eager" srcSet={[320, 480, 640, 960, 1280, 1920].map(width => `${getOptimizedImage(heroImg, width, 80, undefined, "contain")} ${width}w`).join(", ")} sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black" />
         </div>
 
@@ -337,7 +338,7 @@ const FlamengoVascoMaracana = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 mb-14">
             <div className="rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-auto">
-              <img src={fansImg} alt="Passionate Flamengo fans celebrating at Maracanã" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} />
+              <img src={getOptimizedImage(fansImg, 1280, 80, undefined, "contain")} alt="Passionate Flamengo fans celebrating at Maracanã" className="w-full h-full object-cover" loading="lazy" width={1280} height={960} decoding="async" />
             </div>
             <div className="rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-auto bg-[#1a1a1a] flex items-center justify-center">
               <div className="text-center p-10">
@@ -367,7 +368,7 @@ const FlamengoVascoMaracana = () => {
       {/* ============ HOW IT WORKS ============ */}
       <section className="relative py-20 sm:py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={skylineImg} alt="Rio de Janeiro skyline at dusk" className="w-full h-full object-cover opacity-25" loading="lazy" width={1280} height={720} />
+          <img src={getOptimizedImage(skylineImg, 1280, 80, undefined, "contain")} alt="Rio de Janeiro skyline at dusk" className="w-full h-full object-cover opacity-25" loading="lazy" width={1280} height={720} decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/80 to-[#0a0a0a]" />
         </div>
 
@@ -425,7 +426,7 @@ const FlamengoVascoMaracana = () => {
                           onClick={() => setActiveVideo(v.id)}
                           className="absolute inset-0 w-full h-full group"
                         >
-                          <img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                          <img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                           <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                             <div className="w-14 h-14 rounded-full bg-[#e63946] flex items-center justify-center shadow-lg">
                               <svg className="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -461,7 +462,7 @@ const FlamengoVascoMaracana = () => {
       {/* ============ FINAL CTA ============ */}
       <section className="relative py-24 sm:py-32 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="" className="w-full h-full object-cover" loading="lazy" />
+          <img src={getOptimizedImage(heroImg, 600, 80, undefined, "contain")} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/80 to-black" />
         </div>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
