@@ -8,6 +8,8 @@ describe("public image requests", () => {
     const url = new URL(getOptimizedImage(storage, 480));
     expect(url.pathname).toBe("/storage/v1/render/image/public/site-images/photo.jpg");
     expect(url.searchParams.get("width")).toBe("480");
+    expect(url.searchParams.get("quality")).toBe("70");
+    expect(url.searchParams.get("format")).toBe("webp");
   });
   it("resizes already transformed storage URLs to the displayed width", () => {
     const url = new URL(getOptimizedImage(storage.replace("object/public", "render/image/public") + "?width=1920&v=7", 96));

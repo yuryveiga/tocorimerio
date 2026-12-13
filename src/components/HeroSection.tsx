@@ -46,8 +46,7 @@ export function HeroSection() {
   const siteName = siteSettings['site_name'] || 'Tocorime Rio';
   const logoUrl = siteSettings?.logo_url || images['logo'];
 
-  // Default shown immediately — no API wait (critical for LCP)
-  // AVIF used as preload; <img>/CSS load this AVIF (~200KB vs ~258KB WebP, ~22% smaller).
+  // Default shown immediately — no API wait (critical for LCP).
   // Precisa ser EXATAMENTE o mesmo arquivo de site_images.hero_bg — senão o
   // browser baixa a imagem do hero duas vezes (a padrão e, depois, a do banco).
   const DEFAULT_HERO = "https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776157066514_2zl4bonrweg.webp";
@@ -62,22 +61,14 @@ export function HeroSection() {
   // Once the API resolves, availableBgs will have real URLs and override.
   const rawHeroBgs = availableBgs.length > 0 ? availableBgs : [DEFAULT_HERO];
 
-  // Nunca sirva o original: mesmo no desktop, o arquivo de origem chega a
-  // ~1.5MB. Passamos tudo pelo transformador de imagem do storage, que devolve
-  // WebP/AVIF conforme o Accept do browser.
-  const heroBgs = isMobile
-    ? rawHeroBgs.map((u) => getOptimizedImage(u, 640, 45))
-    : rawHeroBgs.map((u) => getOptimizedImage(u, 1920, 62));
-
-  // srcset responsivo para a imagem LCP — o browser baixa só a largura que
-  // realmente precisa. No celular a foto fica atrás de um overlay preto 50%,
-  // então qualidade 45 em até 750px é indistinguível e corta ~60% do peso.
+  // Uma única lista para o primeiro render e para o preload evita downloads
+  // duplicados e deixa o navegador escolher o tamanho antes de executar React.
   // MANTER EM SINCRONIA com o preload do hero em index.html.
-  const HERO_WIDTHS_MOBILE = [360, 480, 640, 750];
-  const HERO_WIDTHS_DESKTOP = [1080, 1280, 1600, 1920];
+  const HERO_WIDTHS = [480, 768, 1080];
+  const heroBgs = rawHeroBgs.map((u) => getOptimizedImage(u, 1080, 70, "webp"));
   const heroSrcSet = (raw: string) =>
-    (isMobile ? HERO_WIDTHS_MOBILE : HERO_WIDTHS_DESKTOP)
-      .map((w) => `${getOptimizedImage(raw, w, w <= 750 ? 45 : 62)} ${w}w`)
+    HERO_WIDTHS
+      .map((w) => `${getOptimizedImage(raw, w, 70, "webp")} ${w}w`)
       .join(", ");
 
   // No mobile o slideshow (2ª/3ª imagem) só gasta banda e CPU — 1 imagem basta.
@@ -162,18 +153,8 @@ export function HeroSection() {
     }
   };
 
-  // Split heroTitle into per-word spans with staggered reveal animation.
-  const renderRevealTitle = (text: string = heroTitle) => (
-    <span className="title-reveal">
-      {text.split(/(\s+)/).map((word, i) =>
-        word.trim() === '' ? (
-          <React.Fragment key={i}>{word}</React.Fragment>
-        ) : (
-          <span key={i} style={{ animationDelay: `${0.1 + i * 0.06}s` }}>{word}</span>
-        )
-      )}
-    </span>
-  );
+  // O título é texto visível desde o primeiro paint, sem animação de entrada.
+  const renderRevealTitle = (text: string = heroTitle) => <span>{text}</span>;
 
   // Responsive title: specific promise on mobile, full title from settings on desktop.
   const renderHeroTitle = () => (
@@ -196,7 +177,7 @@ export function HeroSection() {
             width={96}
             height={96}
             className="h-full w-full object-contain drop-shadow-lg"
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
         )}
@@ -294,7 +275,7 @@ export function HeroSection() {
     return (
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
         {renderSlideshowBackgrounds()}
-        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 mt-16 animate-fade-in-up min-h-[720px] sm:min-h-[760px]" style={contentParallax}>
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 mt-16 min-h-[720px] sm:min-h-[760px]" style={contentParallax}>
           <div className="bg-background/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-12 text-center shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent to-transparent opacity-60"></div>
 
@@ -331,7 +312,7 @@ export function HeroSection() {
         </div>
 
         <div className="w-full lg:w-[55%] relative z-10 flex items-center justify-center p-6 sm:p-12 lg:p-20 bg-background lg:bg-transparent lg:bg-gradient-to-r lg:from-background lg:via-background lg:to-transparent mt-[50vh] lg:mt-0" style={contentParallax}>
-          <div className="max-w-xl w-full text-center lg:text-left animate-fade-in-up min-h-[720px]">
+          <div className="max-w-xl w-full text-center lg:text-left min-h-[720px]">
             <div className="lg:justify-start"><MiniBrand light={false} /></div>
             <SocialProofChip light={false} />
 
@@ -363,7 +344,7 @@ export function HeroSection() {
       {renderSlideshowBackgrounds()}
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white mt-16 min-h-[720px] sm:min-h-[640px]" style={contentParallax}>
-        <div className="animate-fade-in-up">
+        <div>
           <MiniBrand />
           <div className="flex justify-center"><SocialProofChip /></div>
 

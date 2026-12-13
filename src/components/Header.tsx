@@ -156,7 +156,7 @@ export function Header({ forceLanguage }: { forceLanguage?: 'pt' | 'en' | 'es' }
                 alt="Tocorime Rio - Passeios Privados no Rio de Janeiro" 
                 width={96}
                 sizes="96px"
-                loading="eager"
+                loading="lazy"
                 fit="contain"
                 className="w-full h-full object-contain filter drop-shadow-sm transition-transform duration-500" 
               />

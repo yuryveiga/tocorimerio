@@ -8,7 +8,7 @@ import { ReactNode } from "react";
 export function RouteFader({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   return (
-    <div key={pathname} className="route-fade">
+    <div key={pathname} className={pathname === "/" ? undefined : "route-fade"}>
       {children}
     </div>
   );

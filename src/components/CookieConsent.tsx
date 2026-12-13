@@ -74,6 +74,7 @@ const COPY: Record<CopyLang, Copy> = {
 };
 
 let clarityLoaded = false;
+let clarityScheduled = false;
 function loadClarity() {
   if (clarityLoaded) return;
   clarityLoaded = true;
@@ -83,6 +84,22 @@ function loadClarity() {
   s.async = true;
   s.src = "https://www.clarity.ms/tag/xr7yea2piv";
   document.head.appendChild(s);
+}
+
+function scheduleClarityLoad() {
+  if (clarityLoaded || clarityScheduled) return;
+  clarityScheduled = true;
+  const run = () => {
+    clarityScheduled = false;
+    void canTrack("analytics").then((allowed) => { if (allowed) loadClarity(); });
+  };
+  const schedule = () => {
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 });
+    else window.setTimeout(run, 0);
+  };
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, { once: true });
 }
 
 export function CookieConsent() {
@@ -97,7 +114,7 @@ export function CookieConsent() {
   useEffect(() => {
     let alive = true;
     needsAnswer(PURPOSES).then((n) => alive && n && setOpen(true));
-    const maybeClarity = () => canTrack("analytics").then((ok) => ok && loadClarity());
+    const maybeClarity = () => canTrack("analytics").then((ok) => ok && scheduleClarityLoad());
     maybeClarity();
     const off = onConsentChange(maybeClarity);
     const openSettings = () => {

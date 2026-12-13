@@ -1,4 +1,3 @@
-import CalendarioMaracanaFlamengo from "./pages/CalendarioMaracanaFlamengo";
 // Force clean build after dependency cleanup
 import { lazy, Suspense, useState, useEffect, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -110,6 +109,7 @@ const ThingsToDoInRio        = lazy(() => import("./pages/ThingsToDoInRio"));
 const PrivateToursRio        = lazy(() => import("./pages/PrivateToursRio"));
 const CustomTourRio          = lazy(() => import("./pages/CustomTourRio"));
 const FootballExperiencesRio = lazy(() => import("./pages/FootballExperiencesRio"));
+const CalendarioMaracanaFlamengo = lazy(() => import("./pages/CalendarioMaracanaFlamengo"));
 
 const PageLoader = () => <div className="min-h-screen flex items-center justify-center bg-background"><div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" /></div>;
 

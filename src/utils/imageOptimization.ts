@@ -15,7 +15,7 @@ export function isOptimizable(url: string): boolean {
 export function getOptimizedImage(
   url: string, 
   width: number = 800, 
-  quality: number = 80, 
+  quality: number = 70,
   format?: 'webp' | 'avif',
   fit: 'cover' | 'contain' = 'cover',
   height?: number,
@@ -52,10 +52,8 @@ export function getOptimizedImage(
     params.set("width", String(width));
     if (height) params.set("height", String(height));
     params.set("quality", String(Math.round(quality)));
+    params.set("format", format ?? "webp");
     params.set("resize", fit === "cover" ? "cover" : "contain");
-    // Do NOT set format — Supabase auto-serves WebP via Accept header (~35% smaller than origin).
-    // Passing format=origin would defeat this. The <picture type="image/avif"> hint is harmless:
-    // the browser's Accept header still drives what Supabase returns.
     if (version) params.set("v", String(version));
     // Preserve any pre-existing query bits (rare) so we don't strip auth tokens etc.
     const preserved = new URLSearchParams(existingQuery);

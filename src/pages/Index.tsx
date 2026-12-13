@@ -4,7 +4,6 @@ import { LazyMount } from "@/components/LazyMount";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { TrustMarquee } from "@/components/TrustMarquee";
 import { useSiteData } from "@/hooks/useSiteData";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
@@ -21,6 +20,7 @@ const GallerySection = lazy(() => import("@/components/GallerySection").then(m =
 const BlogCarousel = lazy(() => import("@/components/BlogCarousel").then(m => ({ default: m.BlogCarousel })));
 const FinalCTASection = lazy(() => import("@/components/FinalCTASection").then(m => ({ default: m.FinalCTASection })));
 const Footer = lazy(() => import("@/components/Footer").then(m => ({ default: m.Footer })));
+const TrustMarquee = lazy(() => import("@/components/TrustMarquee").then(m => ({ default: m.TrustMarquee })));
 
 const SectionLoader = () => <div className="h-40 w-full flex items-center justify-center"><div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" /></div>;
 
@@ -62,7 +62,7 @@ const Index = () => {
       </Helmet>
       <Header />
       <HeroSection />
-      <TrustMarquee />
+      <LazyMount minHeight={46}><Suspense fallback={null}><TrustMarquee /></Suspense></LazyMount>
 
       {/* Each lazy section in its own Suspense so a slow chunk
           doesn't hold back the others from rendering. */}

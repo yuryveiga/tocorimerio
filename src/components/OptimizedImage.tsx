@@ -3,7 +3,7 @@ import { getOptimizedImage, getBlurPlaceholder, isOptimizable } from "@/utils/im
 import { cn } from "@/lib/utils";
 import { useSiteData } from "@/hooks/useSiteData";
 
-const SRCSET_WIDTHS = [320, 480, 640, 800, 1024, 1280, 1600, 1920];
+const SRCSET_WIDTHS = [480, 768, 1080];
 const DEFAULT_SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw";
 
 function buildSrcSet(
@@ -15,9 +15,9 @@ function buildSrcSet(
   version: string | number | undefined,
   fmt?: "webp" | "avif"
 ) {
-  const cap = SRCSET_WIDTHS.find((w) => w >= maxWidth) ?? SRCSET_WIDTHS[SRCSET_WIDTHS.length - 1];
-  return SRCSET_WIDTHS
-    .filter((w) => w <= cap)
+  const responsiveWidth = Math.min(maxWidth, SRCSET_WIDTHS[SRCSET_WIDTHS.length - 1]);
+  const widths = [...SRCSET_WIDTHS.filter((w) => w < responsiveWidth), responsiveWidth];
+  return widths
     .map((w) => `${getOptimizedImage(src, w, quality, fmt, fit, height, version)} ${w}w`)
     .join(", ");
 }
@@ -46,7 +46,7 @@ export const OptimizedImage = memo(function OptimizedImage({
   src,
   alt,
   width = 800,
-  quality = 60,
+  quality = 70,
   className,
   containerClassName,
   loading = "lazy",
@@ -94,10 +94,6 @@ export const OptimizedImage = memo(function OptimizedImage({
     }
   }, [finalSrc]);
 
-  const srcSetAvif = useMemo(
-    () => (optimizable ? buildSrcSet(width, src, quality, fit, height, version, "avif") : undefined),
-    [width, src, quality, fit, height, version, optimizable]
-  );
   const srcSetWebp = useMemo(
     () => (optimizable ? buildSrcSet(width, src, quality, fit, height, version, "webp") : undefined),
     [width, src, quality, fit, height, version, optimizable]
@@ -129,11 +125,6 @@ export const OptimizedImage = memo(function OptimizedImage({
       <picture className={cn(!fill && "flex items-center justify-center w-full h-full")}>
         {optimizable && (
           <>
-            <source 
-              srcSet={srcSetAvif} 
-              type="image/avif" 
-              sizes={sizes}
-            />
             <source 
               srcSet={srcSetWebp} 
               type="image/webp" 
