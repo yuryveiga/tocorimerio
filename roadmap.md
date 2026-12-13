@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Remover manualChunks, isolar editor/Recharts no admin lazy, trocar fontes locais por Google Fonts e abortar pré-render com crash ou mais de 10% de rotas puladas; importação do redimensionamento de imagens normalizada. Build, home, post público, editor e Analytics verificados sem erros; simulações confirmaram que crash não salva HTML e que crash/excesso de rotas puladas terminam com exit 1.
 - [x] Ajustar somente imagens públicas (prioridade, lazy/async, alt e largura) e descrições de cards em duas linhas; cinco testes passaram, atributos verificados em nove telas e fotos carregadas conferidas no navegador, incluindo recomendações desktop/mobile.
 - [x] Criar campanhas Google Ads em espanhol (Rocinha ES R$4, Cristo ES R$3) e reduzir as em inglês (R$8 e R$4,50), total mantido em R$19,50/dia; ativas, anúncios em revisão do Google.
 - [x] Aplicar Nota Fiscal de 6% do valor cobrado por venda, inclusive antigas, descontando do líquido e destacando totais mensais na tela, PDF e CSV; cálculos testados e relatório autenticado de novembro validado sem modificar vendas existentes.

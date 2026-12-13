@@ -30,7 +30,8 @@ import { slugify } from "@/utils/slugify";
 import ReactQuill, { Quill } from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
 // @ts-ignore
-import ImageResize from "quill-image-resize-module-react";
+import ImageResizeModule from "quill-image-resize-module-react";
+const ImageResize = (ImageResizeModule as { default?: unknown }).default || ImageResizeModule;
 Quill.register("modules/imageResize", ImageResize as unknown);
 
 const AdminBlog = () => {

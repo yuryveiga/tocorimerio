@@ -2,35 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Self-hosted fonts (eliminates Google Fonts round-trip ~2s) ─────────── */
-/* Subsetted to Latin + Latin-1 Supplement (~77% smaller than full TTF→WOFF2).
-   unicode-range lets the browser skip the download if no matching glyph is used. */
-@font-face {
-  font-family: 'Playfair Display';
-  src: url('/fonts/PlayfairDisplay-700.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Poppins';
-  src: url('/fonts/Poppins-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Poppins';
-  src: url('/fonts/Poppins-600.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* Playfair Display and Poppins are loaded from Google Fonts in index.html. */
 
 /* Fallback face matched to Poppins metrics — eliminates CLS during font swap */
 @font-face {

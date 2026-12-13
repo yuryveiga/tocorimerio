@@ -214,12 +214,13 @@ async function prerender() {
 
   const browser = await chromium.launch({ headless: true });
   const CONCURRENCY = 3;
-  const results = { ok: 0, fail: 0, failed: [], emptySelector: [] };
+  const results = { ok: 0, fail: 0, failed: [], emptySelector: [], crashes: [] };
 
   for (let i = 0; i < routes.length; i += CONCURRENCY) {
     const batch = routes.slice(i, i + CONCURRENCY);
     await Promise.all(batch.map(async (route) => {
       const page = await browser.newPage();
+      let browserCrashed = false;
       
       // Log browser console messages
       page.on('console', msg => {
@@ -230,9 +231,13 @@ async function prerender() {
         // else console.log(`  [BROWSER LOG] ${route}: ${text}`);
       });
 
-      page.on('pageerror', err => {
+      const recordBrowserCrash = (err) => {
+        browserCrashed = true;
+        if (!results.crashes.includes(route)) results.crashes.push(route);
         console.error(`  [BROWSER CRASH] ${route}: ${err.stack || err.message}`);
-      });
+      };
+      page.on('pageerror', recordBrowserCrash);
+      page.on('crash', recordBrowserCrash);
 
       // Strict sandbox isolation: allow only localhost and Supabase, block/mock everything else
       await page.route('**/*', (route) => {
@@ -503,6 +508,10 @@ async function prerender() {
         }
 
         let content = await page.content();
+        if (browserCrashed) {
+          console.error(`  ✗ ${route}: BROWSER CRASH — HTML não será salvo`);
+          return;
+        }
 
         const savePath = route === '/'
           ? path.join(distPath, 'index.html')
@@ -510,6 +519,10 @@ async function prerender() {
 
         const dirPath = path.dirname(savePath);
         await fs.mkdir(dirPath, { recursive: true });
+        if (browserCrashed) {
+          console.error(`  ✗ ${route}: BROWSER CRASH — HTML não será salvo`);
+          return;
+        }
 
         await fs.writeFile(savePath, content);
         console.log(`✓ Saved ${savePath}`);
@@ -526,12 +539,21 @@ async function prerender() {
 
   await browser.close();
   server.close();
-  console.log(`\nPrerendering complete! ✓ ${results.ok} ok, ✗ ${results.fail} failed`);
+  const skipped = routes.length - results.ok;
+  console.log(`\nPrerendering complete! ✓ ${results.ok} ok, ✗ ${results.fail} failed, ↷ ${skipped} skipped`);
   if (results.failed.length) console.log('Failed routes:', results.failed);
+  if (results.crashes.length) console.error('Routes with browser crashes:', results.crashes);
   if (results.emptySelector.length) {
     console.warn(`\n⚠ ${results.emptySelector.length} rotas pularam o save (seletor não apareceu):`);
     results.emptySelector.forEach(r => console.warn(`   - ${r}`));
   }
+  if (results.crashes.length > 0 || skipped > routes.length * 0.1) {
+    console.error(`Prerender failed: ${results.crashes.length} route(s) with browser crashes; ${skipped}/${routes.length} route(s) skipped.`);
+    process.exit(1);
+  }
 }
 
-prerender().catch(console.error);
+prerender().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

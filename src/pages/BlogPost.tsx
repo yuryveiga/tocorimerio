@@ -19,7 +19,6 @@ import { useSiteData } from "@/hooks/useSiteData";
 import { TourItem, TourCardProps } from "@/components/TourItem";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import "react-quill-new/dist/quill.snow.css";
 import { getOptimizedImage, optimizeContentImages } from "@/utils/imageOptimization";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { getCanonicalUrl, generateOptimizedMetaDescription, getHreflangLinks, generateArticleSchema, generateBreadcrumbsSchema, getOgImage, generateFAQSchema } from "@/utils/seo";
