@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Playfair Display and Poppins are self-hosted; @font-face and the H1 preload live in index.html. */
+/* Playfair Display and Poppins are loaded from Google Fonts in index.html. */
 
 /* Fallback face matched to Poppins metrics — eliminates CLS during font swap */
 @font-face {

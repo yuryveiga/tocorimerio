@@ -57,8 +57,10 @@ gtag("consent", "default", {
     <!-- Performance: Preconnect only to the most critical origins -->
     <link rel="preconnect" href="https://ogzasprtfgimjqrtcseg.supabase.co">
     <link rel="dns-prefetch" href="https://ogzasprtfgimjqrtcseg.supabase.co">
-    <!-- Fontes locais: o peso do H1 chega junto com o HTML, sem origem externa. -->
-    <link rel="preload" href="/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Fontes servidas e validadas pelo Google Fonts, sem arquivos WOFF2 locais. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <!-- Preload da imagem LCP somente nas três versões da home. As URLs e o
          srcset são idênticos aos da HeroSection, sem download duplo. -->
@@ -122,9 +124,6 @@ gtag("consent", "default", {
 
     <!-- CSS crítico apenas para a hero estática; o React a substitui ao montar. -->
     <style>
-      @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/PlayfairDisplay-700.woff2') format('woff2')}
-      @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/Poppins-400.woff2') format('woff2')}
-      @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Poppins-600.woff2') format('woff2')}
       :root{--bg:#f4f6f4;--fg:#141f18;--primary:#153723;--accent:#eb7847}
       html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:'Poppins','Poppins Fallback',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
       h1,h2,h3{font-family:'Playfair Display','Playfair Fallback',Georgia,serif;margin:0}
