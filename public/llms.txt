@@ -15,11 +15,6 @@ Tocorime Rio is a boutique tour operator based in Rio de Janeiro, Brazil. The si
 - [/maracana-calendario](/maracana-calendario): Maracanã Stadium match calendar and upcoming games schedule.
 - [/match/flamengo-vs-vasco-2026-07-05](/match/flamengo-vs-vasco-2026-07-05): Example match detail page with ticketing options.
 - [/jogo/flamengo-vs-vasco-2026-07-05](/jogo/flamengo-vs-vasco-2026-07-05): Example game landing page with tickets and hospitality packages.
-- [/flamengo-x-vasco-maracana](/flamengo-x-vasco-maracana): Dedicated landing page for the Flamengo vs Vasco match at Maracanã.
-- [/fluminense-bolivar-libertadores](/fluminense-bolivar-libertadores): Dedicated landing page for the Fluminense vs Bolívar Libertadores match.
-- [/fluminense-x-deportivo-guaira-libertadores](/fluminense-x-deportivo-guaira-libertadores): Dedicated landing page for the Fluminense vs Deportivo Guairá Libertadores match.
-- [/flamengo-x-coritiba-maracana](/flamengo-x-coritiba-maracana): Dedicated landing page for the Flamengo vs Coritiba match at Maracanã.
-- [/brasil-x-panama-maio-maracana](/brasil-x-panama-maio-maracana): Dedicated landing page for the Brazil vs Panama match at Maracanã.
 
 ## Optional
 

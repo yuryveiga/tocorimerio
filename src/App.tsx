@@ -97,18 +97,7 @@ const MaracanaCalendar       = lazy(() => import("./pages/MaracanaCalendar"));
 const GenericPage            = lazy(() => import("./pages/GenericPage"));
 const CheckoutSuccess        = lazy(() => import("./pages/CheckoutSuccess"));
 const MatchDetail            = lazy(() => import("./pages/MatchDetail"));
-const FlamengoVascoMaracana  = lazy(() => import("./pages/FlamengoVascoMaracana"));
-const FluminenseBolivarLibertadores = lazy(() => import("./pages/FluminenseBolivarLibertadores"));
-const FluminenseDeportivoGuairaLibertadores = lazy(() => import("./pages/FluminenseDeportivoGuairaLibertadores"));
-const FlamengoCoritibaMaracana = lazy(() => import("./pages/FlamengoCoritibaMaracana"));
-const VascoBocaMaracana = lazy(() => import("./pages/VascoBocaMaracana"));
-const FlamengoEstudiantesMaracana = lazy(() => import("./pages/FlamengoEstudiantesMaracana"));
-const FluminenseIndependienteRivadaviaLibertadores = lazy(() => import("./pages/FluminenseIndependienteRivadaviaLibertadores"));
-const FlamengoMirassolMaracana = lazy(() => import("./pages/FlamengoMirassolMaracana"));
-const FluminensePlatenseLibertadores = lazy(() => import("./pages/FluminensePlatenseLibertadores"));
-const FlamengoIndependienteDelValleLibertadores = lazy(() => import("./pages/FlamengoIndependienteDelValleLibertadores"));
 const PasseiosIndex          = lazy(() => import("./pages/PasseiosIndex"));
-// BrasilPanamaMaracana removida — redirecionada para /#tours
 const JogoLanding            = lazy(() => import("./pages/JogoLanding"));
 const Sitemap                = lazy(() => import("./pages/Sitemap"));
 const PasseiosCategoria      = lazy(() => import("./pages/PasseiosCategoria"));
@@ -123,14 +112,6 @@ const CustomTourRio          = lazy(() => import("./pages/CustomTourRio"));
 const FootballExperiencesRio = lazy(() => import("./pages/FootballExperiencesRio"));
 
 const PageLoader = () => <div className="min-h-screen flex items-center justify-center bg-background"><div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" /></div>;
-
-// Redireciona para a home com hash, usando window.location para garantir o scroll ao anchor
-const RedirectToHash = ({ hash }: { hash: string }) => {
-  useEffect(() => {
-    window.location.replace(`/${hash}`);
-  }, [hash]);
-  return <PageLoader />;
-};
 
 // Deferred analytics — runs after first paint to avoid blocking main thread
 const AnalyticsTracker = () => {
@@ -301,19 +282,6 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
                       ))}
 
                       <Route path="/jogo/:id" element={<JogoLanding />} />
-                      <Route path="/flamengo-x-vasco-maracana" element={<FlamengoVascoMaracana />} />
-                      <Route path="/fluminense-bolivar-libertadores" element={<FluminenseBolivarLibertadores />} />
-                      <Route path="/fluminense-x-deportivo-guaira-libertadores" element={<FluminenseDeportivoGuairaLibertadores />} />
-                      <Route path="/flamengo-x-coritiba-maracana" element={<FlamengoCoritibaMaracana />} />
-                      <Route path="/vasco-x-boca-sulamericana-maracana" element={<VascoBocaMaracana />} />
-                      <Route path="/flamengo-x-estudiantes-libertadores-maracana" element={<FlamengoEstudiantesMaracana />} />
-                      <Route path="/fluminense-indenpediente-rivadavia-libertadores-maracana" element={<FluminenseIndependienteRivadaviaLibertadores />} />
-                      <Route path="/flamengo-x-mirassol-maracana-tickets-02-09" element={<FlamengoMirassolMaracana />} />
-                      <Route path="/Fluminense-x-patense-libertadores-maracana-tickets" element={<FluminensePlatenseLibertadores />} />
-                      <Route path="/fluminense-x-patense-libertadores-maracana-tickets" element={<FluminensePlatenseLibertadores />} />
-                      <Route path="/Flamengo-x-Independiente-del-Valle-libertadores-maracana-tickets" element={<FlamengoIndependienteDelValleLibertadores />} />
-                      <Route path="/flamengo-x-independiente-del-valle-libertadores-maracana-tickets" element={<FlamengoIndependienteDelValleLibertadores />} />
-                      <Route path="/brasil-x-panama-maio-maracana" element={<RedirectToHash hash="#tours" />} />
 
                       <Route path="/financeiro" element={<FinLayout />}>
                         <Route index element={<FinHome />} />

@@ -54,8 +54,6 @@ const ROUTE_SELECTORS = {
   '/passeio': '[data-tour-card]',
   '/blog': '[data-blog-card]',
   '/maracana-calendario': '[data-match-card]',
-  '/vasco-x-boca-sulamericana-maracana': '[data-vasco-boca-details="ready"]',
-  '/flamengo-x-estudiantes-libertadores-maracana': '[data-flamengo-estudiantes-details="ready"]',
   '/football-experiences-in-rio-de-janeiro': '[data-football-experiences]',
 };
 
@@ -127,13 +125,7 @@ async function fetchDynamicRoutes() {
     '/city-tour',
     '/hiking',
     '/one-day',
-    '/flamengo-x-vasco-maracana',
-    '/vasco-x-boca-sulamericana-maracana',
-    '/flamengo-x-estudiantes-libertadores-maracana',
-    '/fluminense-bolivar-libertadores',
-    '/brasil-x-panama-maio-maracana',
-    '/fluminense-indenpediente-rivadavia-libertadores-maracana',
-    '/flamengo-x-mirassol-maracana-tickets-02-09'
+    '/calendario-maracana-flamengo',
   ];
 
   console.log('Fetching dynamic routes from Supabase...');

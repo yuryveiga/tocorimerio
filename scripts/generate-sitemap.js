@@ -88,14 +88,8 @@ async function generateSitemap() {
       { url: '/custom-private-tour-rio-de-janeiro' },
       { url: '/your-private-guide-in-rio' },
       { url: '/maracana-calendario' },
+      { url: '/calendario-maracana-flamengo' },
       { url: '/football-experiences-in-rio-de-janeiro' },
-      { url: '/flamengo-x-vasco-maracana' },
-      { url: '/vasco-x-boca-sulamericana-maracana' },
-      { url: '/flamengo-x-estudiantes-libertadores-maracana' },
-      { url: '/fluminense-bolivar-libertadores' },
-      { url: '/brasil-x-panama-maio-maracana' },
-      { url: '/fluminense-indenpediente-rivadavia-libertadores-maracana' },
-      { url: '/flamengo-x-mirassol-maracana-tickets-02-09' },
     ];
 
     const escapeXml = (s) => String(s || '')
