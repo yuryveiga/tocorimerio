@@ -58,8 +58,6 @@ export function UrgencyBadges({ tourId, tourSlug }: Props) {
   const lang = (["pt", "en", "es"].includes(language) ? language : "pt") as "pt" | "en" | "es";
   const s = STRINGS[lang];
 
-  if (hideUrgency) return null;
-
   const [viewing, setViewing] = useState<number>(0);
   const [weekBookings, setWeekBookings] = useState<number>(0);
   const [recentSales, setRecentSales] = useState<RecentSale[]>([]);
@@ -116,6 +114,10 @@ export function UrgencyBadges({ tourId, tourSlug }: Props) {
     }, 6000);
     return () => clearInterval(interval);
   }, [recentSales.length]);
+
+  // The early exit has to stay below the hooks: returning before them makes
+  // React see a different hook count and crash the whole tour page.
+  if (hideUrgency) return null;
 
   const currentSale = recentSales[currentSaleIdx];
 

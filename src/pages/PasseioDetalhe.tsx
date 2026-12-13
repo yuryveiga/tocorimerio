@@ -52,6 +52,7 @@ import { LazyMount } from "@/components/LazyMount";
 
 const YouMayAlsoLike = lazy(() => import("@/components/YouMayAlsoLike").then(m => ({ default: m.YouMayAlsoLike })));
 const RelatedBlogPosts = lazy(() => import("@/components/RelatedBlogPosts").then(m => ({ default: m.RelatedBlogPosts })));
+const ReviewsCarousel = lazy(() => import("@/components/TripadvisorReviewsCarousel").then(m => ({ default: m.ReviewsCarousel })));
 import { TourGuidesCard } from "@/components/TourGuidesCard";
 import { track, trackAlways } from "@/lib/analytics";
 
@@ -304,37 +305,15 @@ export function PasseioDetalhe() {
     { name: translatedTitle, url: canonicalUrl }
   ]);
 
-  const reviewsRef = useRef<HTMLDivElement>(null);
- 
   useEffect(() => {
     window.scrollTo(0, 0);
     const handleScroll = () => {
       setShowStickyBar(window.scrollY > 600);
     };
     window.addEventListener('scroll', handleScroll);
- 
-    // Lazy load TripAdvisor script
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        const script = document.createElement("script");
-        script.src = "https://elfsightcdn.com/platform.js";
-        script.async = true;
-        document.body.appendChild(script);
-        observer.disconnect();
-      }
-    }, { rootMargin: '200px' });
- 
-    if (reviewsRef.current) {
-      observer.observe(reviewsRef.current);
-    }
- 
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-      const existingScript = document.querySelector('script[src="https://elfsightcdn.com/platform.js"]');
-      if (existingScript) {
-        document.body.removeChild(existingScript);
-      }
     };
   }, []);
 
@@ -1751,9 +1730,11 @@ export function PasseioDetalhe() {
             </div>
           </div>
           
-          <div className="min-h-[300px]" ref={reviewsRef}>
-            <div className="elfsight-app-bbfeb008-113f-47f2-bfa9-91793656db8e" data-elfsight-app-lazy></div>
-          </div>
+          <LazyMount minHeight={520} rootMargin="400px">
+            <Suspense fallback={<div className="h-[520px]" />}>
+              <ReviewsCarousel />
+            </Suspense>
+          </LazyMount>
         </div>
       </section>
       
