@@ -63,7 +63,7 @@ gtag("consent", "default", {
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <!-- Preload da imagem LCP somente nas três versões da home. As URLs e o
-         arquivo original é idêntico ao da HeroSection, sem download duplo. -->
+         fontes mobile/desktop são idênticas às da HeroSection, sem download duplo. -->
     <script>
       (function () {
         try {
@@ -88,11 +88,21 @@ gtag("consent", "default", {
           document.documentElement.dataset.staticLanguage = lang;
           document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
           var BASE = 'https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776157066514_2zl4bonrweg.webp';
+          var mobile = window.matchMedia('(max-width: 767px)').matches;
           var l = document.createElement('link');
           l.rel = 'preload';
           l.as = 'image';
           l.setAttribute('fetchpriority', 'high');
-          l.href = BASE;
+          if (mobile) {
+            var mobileBase = BASE.replace('/object/public/', '/render/image/public/');
+            l.setAttribute('imagesrcset', [480, 640, 768].map(function (w) {
+              return mobileBase + '?width=' + w + '&quality=70&format=webp&resize=cover ' + w + 'w';
+            }).join(', '));
+            l.setAttribute('imagesizes', '100vw');
+            l.href = mobileBase + '?width=768&quality=70&format=webp&resize=cover';
+          } else {
+            l.href = BASE;
+          }
           document.head.appendChild(l);
         } catch (e) {}
       })();
@@ -242,11 +252,14 @@ gtag("consent", "default", {
     <div id="root"><!-- STATIC_HOME_HERO_START --><main class="flex flex-col">
       <section id="static-home-hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black" aria-labelledby="static-hero-title">
         <div class="static-hero-slide absolute inset-0 opacity-100">
+          <picture>
+            <source media="(max-width: 767px)" srcset="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776157066514_2zl4bonrweg.webp?width=480&amp;quality=70&amp;format=webp&amp;resize=cover 480w, https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776157066514_2zl4bonrweg.webp?width=640&amp;quality=70&amp;format=webp&amp;resize=cover 640w, https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776157066514_2zl4bonrweg.webp?width=768&amp;quality=70&amp;format=webp&amp;resize=cover 768w" sizes="100vw">
           <img
             src="https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776157066514_2zl4bonrweg.webp"
             alt="" aria-hidden="true" width="1920" height="1080"
             class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
             fetchpriority="high" loading="eager" decoding="async">
+          </picture>
         </div>
         <div class="static-hero-overlay absolute inset-0 bg-black/50"></div>
         <div class="static-hero-content relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white mt-16 min-h-[720px] sm:min-h-[640px]">

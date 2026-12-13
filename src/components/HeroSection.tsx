@@ -61,10 +61,12 @@ export function HeroSection() {
   // Once the API resolves, availableBgs will have real URLs and override.
   const rawHeroBgs = availableBgs.length > 0 ? availableBgs : [DEFAULT_HERO];
 
-  // Preserve the uploaded photos: reducing a landscape image to viewport width
-  // blurs it when object-cover enlarges it across the tall hero. Keep the first
-  // source identical to the static hero and its preload in index.html.
+  // Desktop keeps the uploaded original; picture selects the lighter mobile
+  // source before React runs. Keep these URLs aligned with index.html.
   const heroBgs = rawHeroBgs;
+  const mobileHeroSrcSet = (raw: string) => [480, 640, 768]
+    .map((width) => `${getOptimizedImage(raw, width, 70, "webp")} ${width}w`)
+    .join(", ");
 
   // No mobile o slideshow (2ª/3ª imagem) só gasta banda e CPU — 1 imagem basta.
   const slides = isMobile ? heroBgs.slice(0, 1) : heroBgs;
@@ -242,7 +244,8 @@ export function HeroSection() {
               : { animation: `ken-burns 14s ease-in-out ${index * 2}s infinite alternate`, willChange: 'transform' }
           }
         >
-          {/* Keep the original photo, with first-slide loading priority. */}
+          <picture>
+            <source media="(max-width: 767px)" srcSet={mobileHeroSrcSet(bg)} sizes="100vw" />
           <img
             src={bg}
             alt=""
@@ -254,6 +257,7 @@ export function HeroSection() {
             loading={index === 0 ? "eager" : "lazy"}
             decoding="async"
           />
+          </picture>
         </div>
       ))}
       <div className="absolute inset-0 bg-black/50" />
