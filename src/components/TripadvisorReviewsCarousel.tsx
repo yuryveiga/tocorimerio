@@ -68,7 +68,7 @@ export function ReviewsCarousel() {
                       <p className="text-xs text-muted-foreground truncate" lang="pt-BR">{review.date_label}</p>
                     </div>
                   </div>
-                  {review.rating > 0 && <div className="flex gap-1 text-primary mb-3" aria-label={`${review.rating}/5`}>
+                  {review.rating > 0 && <div className="flex gap-1 text-primary mb-3" role="img" aria-label={`${review.rating}/5`}>
                     {Array.from({ length: 5 }, (_, index) => <Star key={index} aria-hidden="true" className={`h-4 w-4 ${index < review.rating ? "fill-current" : "text-muted-foreground/30"}`} />)}
                   </div>}
                   {review.title && <h3 className="font-semibold line-clamp-2 mb-2">{review.title}</h3>}

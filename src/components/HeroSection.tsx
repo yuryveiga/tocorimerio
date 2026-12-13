@@ -64,8 +64,8 @@ export function HeroSection() {
   // Uma única lista para o primeiro render e para o preload evita downloads
   // duplicados e deixa o navegador escolher o tamanho antes de executar React.
   // MANTER EM SINCRONIA com o preload do hero em index.html.
-  const HERO_WIDTHS = [480, 768, 1080];
-  const heroBgs = rawHeroBgs.map((u) => getOptimizedImage(u, 1080, 70, "webp"));
+  const HERO_WIDTHS = [480, 640, 768];
+  const heroBgs = rawHeroBgs.map((u) => getOptimizedImage(u, 768, 70, "webp"));
   const heroSrcSet = (raw: string) =>
     HERO_WIDTHS
       .map((w) => `${getOptimizedImage(raw, w, 70, "webp")} ${w}w`)
@@ -209,7 +209,7 @@ export function HeroSection() {
       <Button
         size="lg"
         onClick={handleWhatsAppClick}
-        className="shimmer-cta group h-14 sm:h-12 text-base sm:text-lg px-8 font-bold font-sans bg-accent hover:bg-accent/90 text-accent-foreground shadow-[0_8px_30px_-4px_hsl(var(--accent)/0.5)] hover:shadow-[0_12px_40px_-4px_hsl(var(--accent)/0.7)] transition-all hover:scale-[1.02]"
+        className="shimmer-cta group h-14 sm:h-12 text-base sm:text-lg px-8 font-bold font-sans bg-accent hover:bg-accent/90 text-primary shadow-[0_8px_30px_-4px_hsl(var(--accent)/0.5)] hover:shadow-[0_12px_40px_-4px_hsl(var(--accent)/0.7)] transition-all hover:scale-[1.02]"
       >
         {t('plan_custom_tour')}
         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -227,7 +227,7 @@ export function HeroSection() {
 
   const ScarcityBadge = ({ light = true }: { light?: boolean }) => hideUrgency ? null : (
     <div className="mt-6 hidden sm:flex justify-center">
-      <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold animate-pulse ${light ? 'bg-accent/95 text-accent-foreground shadow-lg' : 'bg-accent/15 text-accent border border-accent/40'}`}>
+      <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold animate-pulse ${light ? 'bg-accent text-primary shadow-lg' : 'bg-accent/15 text-accent border border-accent/40'}`}>
         <Flame className="w-4 h-4" />
         {t('last_spots_week')}
       </span>

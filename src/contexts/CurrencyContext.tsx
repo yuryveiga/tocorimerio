@@ -1,4 +1,3 @@
-import { supabase } from '@/integrations/supabase/client';
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 type Currency = 'BRL' | 'USD' | 'EUR' | 'CNY';
@@ -40,6 +39,8 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
       } catch (error) {
         console.error('Error fetching currency rates, using weekly fallback:', error);
         try {
+          // O SDK só é baixado no raro fallback; a home não precisa dele no pacote inicial.
+          const { supabase } = await import('@/integrations/supabase/client');
           const { data } = await supabase.from('site_settings').select('value').eq('key', 'fallback_exchange_rates').maybeSingle();
           const stored = data?.value ? JSON.parse(data.value) : null;
           setRates(stored?.USD ? { BRL: 1, USD: stored.USD, EUR: stored.EUR, CNY: stored.CNY } : DEFAULT_RATES);

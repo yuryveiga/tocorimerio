@@ -40,7 +40,7 @@ export function UrgencyBar() {
   if (!visible || hideUrgency) return null;
 
   return (
-    <div className="relative z-[60] bg-accent text-accent-foreground">
+    <div className="relative z-[60] bg-accent text-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-center gap-x-4 gap-y-1 flex-wrap text-[11px] sm:text-xs font-semibold tracking-tight">
         <span className="inline-flex items-center gap-1.5">
           <Flame className="w-3.5 h-3.5" aria-hidden />

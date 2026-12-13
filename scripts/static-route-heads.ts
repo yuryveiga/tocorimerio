@@ -71,7 +71,7 @@ function buildHtml(base: string, r: RouteHead) {
   }
   // Conteúdo inicial; o React substitui ao carregar.
   html = html.replace(
-    '<div id="root"></div>',
+    /<div id="root">[\s\S]*?<!-- STATIC_HOME_HERO_END --><\/div>/,
     `<div id="root"><main><h1>${esc(r.h1)}</h1><p>${esc(r.intro)}</p></main></div>`,
   );
   return html;
