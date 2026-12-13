@@ -61,15 +61,10 @@ export function HeroSection() {
   // Once the API resolves, availableBgs will have real URLs and override.
   const rawHeroBgs = availableBgs.length > 0 ? availableBgs : [DEFAULT_HERO];
 
-  // Uma única lista para o primeiro render e para o preload evita downloads
-  // duplicados e deixa o navegador escolher o tamanho antes de executar React.
-  // MANTER EM SINCRONIA com o preload do hero em index.html.
-  const HERO_WIDTHS = [480, 640, 768];
-  const heroBgs = rawHeroBgs.map((u) => getOptimizedImage(u, 768, 70, "webp"));
-  const heroSrcSet = (raw: string) =>
-    HERO_WIDTHS
-      .map((w) => `${getOptimizedImage(raw, w, 70, "webp")} ${w}w`)
-      .join(", ");
+  // Preserve the uploaded photos: reducing a landscape image to viewport width
+  // blurs it when object-cover enlarges it across the tall hero. Keep the first
+  // source identical to the static hero and its preload in index.html.
+  const heroBgs = rawHeroBgs;
 
   // No mobile o slideshow (2ª/3ª imagem) só gasta banda e CPU — 1 imagem basta.
   const slides = isMobile ? heroBgs.slice(0, 1) : heroBgs;
@@ -247,13 +242,9 @@ export function HeroSection() {
               : { animation: `ken-burns 14s ease-in-out ${index * 2}s infinite alternate`, willChange: 'transform' }
           }
         >
-          {/* A <img> é a própria imagem visível do hero (não há mais
-              background-image, que impedia srcset e baixava o original inteiro).
-              fetchpriority="high" no índice 0 marca o candidato a LCP. */}
+          {/* Keep the original photo, with first-slide loading priority. */}
           <img
             src={bg}
-            srcSet={rawHeroBgs[index] ? heroSrcSet(rawHeroBgs[index]) : undefined}
-            sizes="100vw"
             alt=""
             aria-hidden="true"
             width={1920}
