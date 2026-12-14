@@ -75,6 +75,7 @@ function applyTag(el: any, id: string): HTMLElement | null {
 }
 
 let counter = 0;
+let initialHeadCleared = false;
 
 export const Helmet = ({ children }: { children?: ReactNode }) => {
   const idRef = useRef<string | null>(null);
@@ -82,6 +83,11 @@ export const Helmet = ({ children }: { children?: ReactNode }) => {
   const id = idRef.current;
 
   useEffect(() => {
+    if (!initialHeadCleared) {
+      // Serialized tags belong to the previous prerender, not a live instance.
+      document.head.querySelectorAll(`[${MARKER}], link[rel="canonical"], link[rel="alternate"][hreflang]`).forEach((n) => n.remove());
+      initialHeadCleared = true;
+    }
     // Remove any previously rendered tags for this instance
     document.head.querySelectorAll(`[${MARKER}="${id}"]`).forEach((n) => n.remove());
     const flat: any[] = [];

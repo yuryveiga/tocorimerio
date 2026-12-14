@@ -291,8 +291,17 @@ async function run() {
       return;
     }
     const meta = postMeta.get(r);
-    let html = meta ? withMeta(indexHtml, meta) : undefined;
-    if (html && meta.heroImage) html = heroPreload(html, meta.heroImage, imagesVersion);
+    let html = meta ? withMeta(indexHtml, meta) : indexHtml;
+    if (meta?.heroImage) html = heroPreload(html, meta.heroImage, imagesVersion);
+    html = html
+      .replace(/<link rel="canonical"[^>]*>/g, '')
+      .replace(/<link rel="alternate"[^>]*hreflang="[^"]*"[^>]*>/g, '');
+    const alternates = alternatesByPath.get(r) || [];
+    const head = [
+      `  <link rel="canonical" href="${escAttr(`${SITE}${r}`)}">`,
+      ...alternates.map((link) => `  <link rel="alternate" hreflang="${escAttr(link.hreflang)}" href="${escAttr(link.href)}">`),
+    ].join('\n');
+    html = html.replace('</head>', `${head}\n</head>`);
     writeRoute(r, html);
     count++;
   });
