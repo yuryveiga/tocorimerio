@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { TourItem, TourCardProps } from "@/components/TourItem";
 import { useSiteData } from "@/hooks/useSiteData";
-import { getCanonicalUrl, getHreflangLinks, BASE_URL, DEFAULT_OG_IMAGE } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, isActiveLanguageAvailable, BASE_URL, DEFAULT_OG_IMAGE } from "@/utils/seo";
 
 const Footer = lazy(() => import("@/components/Footer").then((m) => ({ default: m.Footer })));
 const ReviewsSection = lazy(() => import("@/components/TripadvisorReviewsCarousel").then((m) => ({ default: m.TripadvisorReviewsCarousel })));
@@ -143,7 +143,7 @@ export default function PrivateToursRio() {
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <meta name="keywords" content={KEYWORDS} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content={isActiveLanguageAvailable(PATH) ? "index, follow" : "noindex, follow"} />
         <link rel="canonical" href={getCanonicalUrl(PATH)} />
         {getHreflangLinks(PATH).map((l) => (
           <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />

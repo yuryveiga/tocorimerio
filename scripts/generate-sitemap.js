@@ -53,7 +53,7 @@ async function generateSitemap() {
     // Fetch Tours
     const { data: tours, error: toursError } = await supabase
       .from('tours')
-      .select('id, slug, title, updated_at, category, image_url, carousel_images_json, images_json')
+      .select('id, slug, title, title_es, updated_at, category, category_es, image_url, carousel_images_json, images_json')
       .eq('is_active', true);
 
     if (toursError) {
@@ -77,16 +77,21 @@ async function generateSitemap() {
     const staticPages = [
       { url: '' },
       { url: '/blog' },
-      { url: '/sobre' },
-      { url: '/contato' },
+      { url: '/sobre', languages: ['en'] },
+      { url: '/contato', languages: ['en'] },
       { url: '/about-us' },
       { url: '/contact' },
       { url: '/passeio' },
       { url: '/our-tours' },
-      { url: '/things-to-do-in-rio-de-janeiro' },
-      { url: '/private-tours-rio-de-janeiro' },
-      { url: '/custom-private-tour-rio-de-janeiro' },
-      { url: '/your-private-guide-in-rio' },
+      { url: '/experiences' },
+      { url: '/city-tour' },
+      { url: '/hiking' },
+      { url: '/one-day' },
+      { url: '/privacy-policy' },
+      { url: '/things-to-do-in-rio-de-janeiro', languages: ['en'] },
+      { url: '/private-tours-rio-de-janeiro', languages: ['en'] },
+      { url: '/custom-private-tour-rio-de-janeiro', languages: ['en'] },
+      { url: '/your-private-guide-in-rio', languages: ['en'] },
       { url: '/maracana-calendario' },
       { url: '/calendario-maracana-flamengo' },
       { url: '/football-experiences-in-rio-de-janeiro' },
@@ -126,14 +131,16 @@ async function generateSitemap() {
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
     xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
+    const languagesByPath = new Map();
 
-    // Cada URL é servida nos 3 idiomas no MESMO endereço (o site troca o
-    // idioma na própria página), então não há URLs alternativas com parâmetro.
+    // As versões /pt e /es são incluídas somente quando a tradução existe.
     // changefreq/priority foram removidos: eram valores artificiais e o Google
     // os ignora. <lastmod> só aparece quando existe data real de modificação.
 
     // Static Pages
     staticPages.forEach(page => {
+      const pagePath = page.url.toLowerCase() || '/';
+      languagesByPath.set(pagePath, page.languages || ['en', 'pt', 'es']);
       const loc = `${siteUrl}${page.url.toLowerCase()}`;
       xml += `  <url>\n`;
       xml += `    <loc>${loc}</loc>\n`;
@@ -147,6 +154,11 @@ async function generateSitemap() {
       if (slug.includes('niter-i') || slug.includes('niteroi')) {
         slug = 'um-dia-em-niteroi';
       }
+      languagesByPath.set(`/passeio/${slug}`, [
+        'en',
+        ...(String(tour.title || '').trim() ? ['pt'] : []),
+        ...(String(tour.title_es || '').trim() ? ['es'] : []),
+      ]);
       xml += `  <url>\n`;
       xml += `    <loc>${siteUrl}/passeio/${slug}</loc>\n`;
       if (tour.updated_at) xml += `    <lastmod>${tour.updated_at.split('T')[0]}</lastmod>\n`;
@@ -162,10 +174,18 @@ async function generateSitemap() {
       if (s) cats.add(s);
     });
     cats.forEach(c => {
+      languagesByPath.set(`/passeios/${c}`, [
+        'en',
+        'pt',
+        ...(tours.some(t => slugify(t.category) === c && String(t.category_es || '').trim()) ? ['es'] : []),
+      ]);
       xml += `  <url>\n`;
       xml += `    <loc>${siteUrl}/passeios/${c}</loc>\n`;
       xml += `  </url>\n`;
     });
+    for (const [alias, category] of Object.entries({ '/city-tour': 'city-tour', '/hiking': 'trilha', '/one-day': 'um-dia' })) {
+      languagesByPath.set(alias, languagesByPath.get(`/passeios/${category}`) || ['en']);
+    }
 
     // Maracanã matches from partner
     let matchesCount = 0;
@@ -201,15 +221,22 @@ async function generateSitemap() {
 
     xml += `</urlset>`;
 
-    // Language URLs: every page also exists under /es/ and /pt/ (hreflang alternates).
+    // Blog URLs have one English version. Other routes expose only their real translations.
     xml = xml.replace(/  <url>\n([\s\S]*?)  <\/url>\n/g, (block, inner) => {
       const m = inner.match(/<loc>([^<]*)<\/loc>/);
       if (!m) return block;
       const p = m[1].slice(siteUrl.length) || '/';
+      if (p === '/blog' || p.startsWith('/blog/')) return block;
+      const languages = languagesByPath.get(p) || ['en', 'pt', 'es'];
       const at = (pre) => `${siteUrl}${pre ? (p === '/' ? `/${pre}` : `/${pre}${p}`) : (p === '/' ? '' : p)}`;
-      const alts = [['en', at(null)], ['es', at('es')], ['pt-BR', at('pt')], ['x-default', at(null)]]
-        .map(([l, h]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>\n`).join('');
-      return [null, 'es', 'pt'].map((pre) =>
+      const alts = [
+        ...(languages.includes('en') ? [['en', at(null)]] : []),
+        ...(languages.includes('pt') ? [['pt-BR', at('pt')]] : []),
+        ...(languages.includes('es') ? [['es', at('es')]] : []),
+        ['x-default', at(null)],
+      ].map(([l, h]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>\n`).join('');
+      const prefixes = [null, ...(languages.includes('pt') ? ['pt'] : []), ...(languages.includes('es') ? ['es'] : [])];
+      return prefixes.map((pre) =>
         `  <url>\n${inner.replace(/<loc>[^<]*<\/loc>/, `<loc>${at(pre)}</loc>`)}${alts}  </url>\n`).join('');
     });
 

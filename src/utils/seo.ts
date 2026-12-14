@@ -89,24 +89,46 @@ export const uncleanMatchSlug = (slug: string = "") => {
   return dirty;
 };
 
-/**
- * Gera as tags hreflang para SEO multilíngue.
- * O site é uma SPA sem prefixo de idioma na URL, então apontamos
- * todas as variantes para a mesma URL canônica + x-default.
- * Isso sinaliza ao Google que existem versões traduzidas no mesmo path.
- */
-export const getHreflangLinks = (path: string = "") => {
+export type SeoLanguage = "en" | "pt" | "es";
+
+// These editorial landing pages are intentionally authored only in English.
+const ENGLISH_ONLY_ROUTES = new Set([
+  "/things-to-do-in-rio-de-janeiro",
+  "/private-tours-rio-de-janeiro",
+  "/custom-private-tour-rio-de-janeiro",
+  "/your-private-guide-in-rio",
+]);
+
+export const getRouteLanguages = (path: string = ""): SeoLanguage[] => {
   const base = stripPrefix(String(path || "/").split("?")[0].split("#")[0] || "/");
+  if (base === "/blog" || base.startsWith("/blog/")) return ["en"];
+  if (ENGLISH_ONLY_ROUTES.has(base)) return ["en"];
+  if (base.startsWith("/jogo/")) return ["pt"];
+  return ["en", "pt", "es"];
+};
+
+export const isActiveLanguageAvailable = (path: string = "", languages?: SeoLanguage[]) => {
+  const active = currentPrefix() || "en";
+  return (languages || getRouteLanguages(path)).includes(active);
+};
+
+/** Alternate URLs exist only for real translations; the blog has one English version. */
+export const getHreflangLinks = (path: string = "", languages?: SeoLanguage[]) => {
+  const base = stripPrefix(String(path || "/").split("?")[0].split("#")[0] || "/");
+  if (base === "/blog" || base.startsWith("/blog/")) return [];
+  const available = languages || getRouteLanguages(base);
+  const active = currentPrefix() || "en";
+  if (!available.includes(active)) return [];
   const url = (p: "es" | "pt" | null) => {
     const full = withPrefix(base, p);
     return `${BASE_URL}${full === "/" ? "" : full.replace(/\/+$/g, "")}`;
   };
-  return [
-    { hreflang: "en", href: url(null) },
-    { hreflang: "es", href: url("es") },
-    { hreflang: "pt-BR", href: url("pt") },
-    { hreflang: "x-default", href: url(null) },
+  const links = [
+    ...(available.includes("en") ? [{ hreflang: "en", href: url(null) }] : []),
+    ...(available.includes("pt") ? [{ hreflang: "pt-BR", href: url("pt") }] : []),
+    ...(available.includes("es") ? [{ hreflang: "es", href: url("es") }] : []),
   ];
+  return [...links, { hreflang: "x-default", href: url(null) }];
 };
 
 /**

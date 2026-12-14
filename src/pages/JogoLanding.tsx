@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useMatches } from "@/hooks/useMatches";
-import { getCanonicalUrl, generateSportsEventSchema, generateBreadcrumbsSchema, cleanMatchSlug } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, isActiveLanguageAvailable, generateSportsEventSchema, generateBreadcrumbsSchema, cleanMatchSlug } from "@/utils/seo";
 import { slugify } from "@/utils/slugify";
 import { getMatchDateInRio, getMatchHour } from "@/lib/dateUtils";
 import { getMatchEventStatus } from "@/lib/matchEventStatus";
@@ -85,7 +85,11 @@ export default function JogoLanding() {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta name="robots" content={isActiveLanguageAvailable(`/jogo/${cleanSlug}`) ? "index, follow" : "noindex, follow"} />
         <link rel="canonical" href={canonical} />
+        {getHreflangLinks(`/jogo/${cleanSlug}`).map((l) => (
+          <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
+        ))}
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content={title} />

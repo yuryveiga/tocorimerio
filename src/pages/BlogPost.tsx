@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { getOptimizedImage, optimizeContentImages } from "@/utils/imageOptimization";
 import { OptimizedImage } from "@/components/OptimizedImage";
-import { getCanonicalUrl, generateOptimizedMetaDescription, getHreflangLinks, generateArticleSchema, generateBreadcrumbsSchema, getOgImage, generateFAQSchema } from "@/utils/seo";
+import { getCanonicalUrl, generateOptimizedMetaDescription, generateArticleSchema, generateBreadcrumbsSchema, getOgImage, generateFAQSchema } from "@/utils/seo";
 import { BlogPostRating } from "@/components/BlogPostRating";
 import { EmailCaptureCTA } from "@/components/EmailCaptureCTA";
 import { ExploreRioWithTocorime } from "@/components/ExploreRioWithTocorime";
@@ -466,9 +466,6 @@ const BlogPost = () => {
               })}
             </script>
 
-            {getHreflangLinks(`/blog/visit-rio-de-janeiro`).map((l) => (
-              <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
-            ))}
           </>
         ) : post.slug === 'visit-sugar-loaf-rio' ? (
           <>
@@ -494,9 +491,6 @@ const BlogPost = () => {
             <meta name="twitter:title" content="Visit Sugarloaf Mountain Rio: Ultimate Guide & Private Tours" />
             <meta name="twitter:description" content="Discover the ultimate guide to visiting Sugarloaf Mountain in Rio de Janeiro. Learn about the cable car, best times for breathtaking views, and insider tips. Book a private tour with Tocorime Rio for an unforgettable experience." />
             <meta name="twitter:image" content={ogImage} />
-            {getHreflangLinks(`/blog/visit-sugar-loaf-rio`).map((l) => (
-              <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
-            ))}
           </>
         ) : post.slug === 'how-to-hire-a-safe-tour-guide-in-rio-de-janeiro-without-getting-scammed' ? (
           <>
@@ -522,9 +516,6 @@ const BlogPost = () => {
             <meta name="twitter:title" content={metaTitleOverride || 'How to Hire a Safe Tour Guide in Rio de Janeiro'} />
             <meta name="twitter:description" content="Learn how to hire a safe and professional tour guide in Rio de Janeiro and avoid scams. Get tips on verifying credentials, checking reviews, and choosing private tours for a secure and enjoyable trip with Tocorime Rio." />
             <meta name="twitter:image" content={ogImage} />
-            {getHreflangLinks(`/blog/how-to-hire-a-safe-tour-guide-in-rio-de-janeiro-without-getting-scammed`).map((l) => (
-              <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
-            ))}
           </>
         ) : post.slug === 'how-to-get-tickets-for-maracana-the-comp' && language === 'en' ? (
           <>
@@ -549,9 +540,6 @@ const BlogPost = () => {
             <meta name="twitter:title" content={metaTitleOverride || `${title} | ${siteTitle}`} />
             <meta name="twitter:description" content={metaDescOverride || generateOptimizedMetaDescription(excerpt || content || title, title, language)} />
             <meta name="twitter:image" content={ogImage} />
-            {getHreflangLinks(`/blog/how-to-get-tickets-for-maracana-the-comp`).map((l) => (
-              <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
-            ))}
           </>
         ) : SOCIAL_SEO[post.slug] ? (
           <>
@@ -560,9 +548,6 @@ const BlogPost = () => {
             <meta name="keywords" content={SOCIAL_SEO[post.slug].keywords} />
             <meta name="robots" content="index, follow" />
             <link rel="canonical" href={getCanonicalUrl(`/blog/${post.slug}`)} />
-            {getHreflangLinks(`/blog/${post.slug}`).map((l) => (
-              <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
-            ))}
 
             {/* Open Graph (Facebook, WhatsApp, LinkedIn) */}
             <meta property="og:type" content="article" />
@@ -624,9 +609,6 @@ const BlogPost = () => {
 
             {/* Canonical must appear before OG to make the signal unambiguous for crawlers */}
             <link rel="canonical" href={getCanonicalUrl(`/blog/${post.slug}`)} />
-            {getHreflangLinks(`/blog/${post.slug}`).map((l) => (
-              <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
-            ))}
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content="article" />

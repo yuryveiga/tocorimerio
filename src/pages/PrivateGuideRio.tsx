@@ -1,7 +1,7 @@
 import { getOptimizedImage } from "@/utils/imageOptimization";
 import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
-import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, isActiveLanguageAvailable } from "@/utils/seo";
 import { Link } from "react-router-dom";
 import { useSiteData } from "@/hooks/useSiteData";
 import { useCurrency } from "@/contexts/CurrencyContext";
@@ -142,7 +142,11 @@ export default function PrivateGuideRio() {
       <Helmet>
         <title>Private Hourly Guide in Rio de Janeiro | Tocorime Rio</title>
         <meta name="description" content="Hire a licensed, bilingual private guide in Rio de Janeiro by the hour. Custom itineraries, total flexibility, 4h minimum." />
+        <meta name="robots" content={isActiveLanguageAvailable("/your-private-guide-in-rio") ? "index, follow" : "noindex, follow"} />
         <link rel="canonical" href={getCanonicalUrl("/your-private-guide-in-rio")} />
+        {getHreflangLinks("/your-private-guide-in-rio").map((l) => (
+          <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
+        ))}
         <meta property="og:title" content="Private Hourly Guide in Rio de Janeiro | Tocorime Rio" />
         <meta property="og:description" content="A licensed, bilingual local guide at your full disposal — no fixed itineraries, no rush, no tourist traps." />
         <meta property="og:url" content="https://tocorimerio.com/your-private-guide-in-rio" />

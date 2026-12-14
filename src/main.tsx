@@ -29,6 +29,15 @@ import "./index.css";
   } catch {}
 })();
 
+// Blog articles and the blog index have one canonical English version.
+(() => {
+  try {
+    const { pathname, search, hash } = window.location;
+    const match = decodeURIComponent(pathname).replace(/\/+$/, "").match(/^\/(?:pt|es)(\/blog(?:\/.*)?)$/);
+    if (match) window.location.replace(`${match[1]}${search}${hash}`);
+  } catch {}
+})();
+
 // SEO: redirect legacy blog slugs to their new shortened versions
 (() => {
   try {

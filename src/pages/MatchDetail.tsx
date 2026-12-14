@@ -33,7 +33,7 @@ import { Label } from "@/components/ui/label";
 import { supabase as localSupabase } from "@/integrations/supabase/client";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { getCanonicalUrl, cleanMatchSlug, uncleanMatchSlug, generateSportsEventSchema, generateBreadcrumbsSchema } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, cleanMatchSlug, uncleanMatchSlug, generateSportsEventSchema, generateBreadcrumbsSchema } from "@/utils/seo";
 
 import { LovableMatch } from "@/types";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
@@ -463,6 +463,9 @@ export default function MatchDetail() {
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={(match as any).banner_url || (match as any).image_url || `${getCanonicalUrl("")}/og-image.jpg`} />
         <link rel="canonical" href={getCanonicalUrl(`/match/${match.slug || match.id}`)} />
+        {getHreflangLinks(`/match/${match.slug || match.id}`).map((l) => (
+          <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
+        ))}
         {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
         {/* SportsEvent: only real data from the fixture record (teams, venue, date, competition, price, availability) */}
         <script type="application/ld+json">{JSON.stringify({

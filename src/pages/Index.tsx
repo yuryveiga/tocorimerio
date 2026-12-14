@@ -32,13 +32,13 @@ const Index = () => {
   const siteTitle = language === 'pt'
     ? (siteSettings?.site_title || "Passeios Privados no Rio de Janeiro | Tocorime Rio")
     : language === 'es'
-    ? (siteSettings?.site_title_es || siteSettings?.site_title || "Tours Privados en Río de Janeiro | Tocorime Rio")
-    : (siteSettings?.site_title_en || siteSettings?.site_title || "Private Tours in Rio de Janeiro | Tocorime Rio");
+    ? (siteSettings?.site_title_es || "Tours Privados en Río de Janeiro | Tocorime Rio")
+    : (siteSettings?.site_title_en || "Private Tours in Rio de Janeiro | Tocorime Rio");
   const siteDescription = language === 'pt'
     ? (siteSettings?.site_description || "Explore o Rio de Janeiro com guias locais bilíngues, passeios privados, roteiros flexíveis e reserva segura. Descubra as experiências Tocorime Rio.")
     : language === 'es'
-    ? (siteSettings?.site_description_es || siteSettings?.site_description || "Explora Río de Janeiro con guías locales bilingües, tours privados, itinerarios flexibles y reserva segura. Descubre las experiencias Tocorime Rio.")
-    : (siteSettings?.site_description_en || siteSettings?.site_description || "Explore Rio de Janeiro with bilingual local guides, private tours, flexible itineraries and secure booking. Discover Tocorime Rio experiences.");
+    ? (siteSettings?.site_description_es || "Explora Río de Janeiro con guías locales bilingües, tours privados, itinerarios flexibles y reserva segura. Descubre las experiencias Tocorime Rio.")
+    : (siteSettings?.site_description_en || "Explore Rio de Janeiro with bilingual local guides, private tours, flexible itineraries and secure booking. Discover Tocorime Rio experiences.");
 
   return (
     <main className="flex flex-col">

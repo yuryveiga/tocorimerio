@@ -136,11 +136,31 @@ function writeRoute(route, html) {
 
 async function run() {
   const postMeta = new Map();
+  const alternatesByPath = new Map();
+  const sitemapPath = fs.existsSync(path.join(distPath, 'sitemap.xml'))
+    ? path.join(distPath, 'sitemap.xml')
+    : path.resolve(__dirname, '../public/sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+    for (const match of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = match[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+      if (!loc) continue;
+      const pathname = new URL(loc).pathname.replace(/\/$/, '') || '/';
+      const alternates = [...match[1].matchAll(/<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"[^>]*\/>/g)]
+        .map((link) => ({ hreflang: link[1], href: link[2] }));
+      alternatesByPath.set(pathname, alternates);
+    }
+  }
   let imagesVersion = 0;
   const routes = new Set([
     '/blog',
     '/passeio',
     '/our-tours',
+    '/experiences',
+    '/city-tour',
+    '/hiking',
+    '/one-day',
+    '/privacy-policy',
     '/things-to-do-in-rio-de-janeiro',
     '/private-tours-rio-de-janeiro',
     '/custom-private-tour-rio-de-janeiro',
@@ -276,13 +296,30 @@ async function run() {
     writeRoute(r, html);
     count++;
   });
-  // Language-prefixed shells (/es/..., /pt/...); prerender fills them with translated HTML.
+  // Language shells carry their own canonical and only their real alternates.
+  // Untranslated versions stay noindex even before React; prefixed blog URLs
+  // use the single-version redirect instead of receiving a duplicate shell.
   for (const pre of ['es', 'pt']) {
     [...routes, '/'].forEach((r) => {
       if (/^\/(admin|financeiro|confirmacao|carrinho)(\/|$)/.test(r)) return;
+      if (r === '/blog' || r.startsWith('/blog/')) return;
       const target = r === '/' ? `/${pre}` : `/${pre}${r}`;
       if (fs.existsSync(path.join(distPath, target, 'index.html'))) return;
-      writeRoute(target, indexHtml);
+      const alternates = alternatesByPath.get(target) || [];
+      const translated = alternatesByPath.has(target);
+      let html = indexHtml
+        .replace(/<html([^>]*)lang="[^"]*"/, `<html$1lang="${pre === 'pt' ? 'pt-BR' : 'es'}"`)
+        .replace(/<link rel="canonical"[^>]*>/g, '')
+        .replace(/<link rel="alternate"[^>]*hreflang="[^"]*"[^>]*>/g, '');
+      if (!translated) {
+        html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow">');
+      }
+      const head = [
+        `  <link rel="canonical" href="${escAttr(`${SITE}${target}`)}">`,
+        ...alternates.map((link) => `  <link rel="alternate" hreflang="${escAttr(link.hreflang)}" href="${escAttr(link.href)}">`),
+      ].join('\n');
+      html = html.replace('</head>', `${head}\n</head>`);
+      writeRoute(target, html);
       count++;
     });
   }

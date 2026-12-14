@@ -1,6 +1,7 @@
 import { tl } from "@/lib/tl";
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TourItem, TourCardProps } from "@/components/TourItem";
@@ -12,6 +13,8 @@ import { BASE_URL } from "@/utils/seo";
 const PasseiosIndex = () => {
   const { tours, isLoading } = useSiteData();
   const { language } = useLocale();
+  const location = useLocation();
+  const canonicalPath = location.pathname === "/our-tours" ? "/our-tours" : "/passeio";
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
 
   const sortedTours = [...(tours || [])].sort((a, b) => {
@@ -64,12 +67,12 @@ const PasseiosIndex = () => {
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="keywords" content={keywords} />
-        <link rel="canonical" href={getCanonicalUrl("/passeio")} />
-        {getHreflangLinks("/passeio").map((l) => (
+        <link rel="canonical" href={getCanonicalUrl(canonicalPath)} />
+        {getHreflangLinks(canonicalPath).map((l) => (
           <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
         ))}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={getCanonicalUrl("/passeio")} />
+        <meta property="og:url" content={getCanonicalUrl(canonicalPath)} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:site_name" content="Tocorime Rio" />

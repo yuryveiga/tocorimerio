@@ -4,47 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { chromium } from 'playwright';
-import { createClient } from '@supabase/supabase-js';
-import { loadEnv } from './load-env.js';
-
-await loadEnv();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distPath = path.resolve(__dirname, '../dist');
-
-// Supabase setup
-const supabaseUrl = process.env.VITE_SUPABASE_URL;
-const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseKey) {
-  console.error("ERRO: Credenciais do Supabase não encontradas (VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY).");
-  console.error("Possíveis causas e soluções:");
-  console.error("  • Local: crie um arquivo .env na raiz do projeto com:");
-  console.error("      VITE_SUPABASE_URL=https://...");
-  console.error("      VITE_SUPABASE_PUBLISHABLE_KEY=eyJ...");
-  console.error("  • GitHub Actions: configure os Secrets do repositório:");
-  console.error("      VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY");
-  console.error("      em Settings > Secrets and variables > Actions");
-  process.exit(1);
-}
-
-const supabase = createClient(supabaseUrl, supabaseKey);
-
-// Partner project for Maracanã matches (same as src/hooks/useMatches.ts)
-const PARTNER_URL = "https://mwxbskzggzznxvkwgrnz.supabase.co";
-const PARTNER_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im13eGJza3pnZ3p6bnh2a3dncm56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNjE5OTUsImV4cCI6MjA4ODkzNzk5NX0.EFfaaN79uifOMgFdIZlQ5C8c-HQH-YodNGWf0MEcf9o";
-const partnerSupabase = createClient(PARTNER_URL, PARTNER_KEY);
-
-const slugify = (text) =>
-  String(text || "")
-    .toLowerCase()
-    .trim()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\w\s-]/g, "")
-    .replace(/[\s_]+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-+|-+$/g, "");
 
 // Seletores específicos por rota: o prerender só salva o HTML quando
 // esse elemento estiver visível na página, garantindo que os dados
@@ -110,86 +72,15 @@ async function startServer() {
 }
 
 async function fetchDynamicRoutes() {
-  const routes = [
-    '/',
-    '/blog',
-    '/passeio',
-    '/our-tours',
-    '/sitemap',
-    '/experiences',
-    '/your-private-guide-in-rio',
-    '/things-to-do-in-rio-de-janeiro',
-    '/private-tours-rio-de-janeiro',
-    '/custom-private-tour-rio-de-janeiro',
-    '/football-experiences-in-rio-de-janeiro',
-    '/city-tour',
-    '/hiking',
-    '/one-day',
-    '/calendario-maracana-flamengo',
-  ];
-
-  console.log('Fetching dynamic routes from Supabase...');
-
-
-
-
-  // Fetch blog posts
-  const { data: posts } = await supabase.from('blog_posts').select('slug').eq('is_published', true);
-  if (posts) {
-    posts.forEach(post => routes.push(`/blog/${post.slug}`));
-  }
-
-  // Fetch tours
-  const { data: tours } = await supabase.from('tours').select('id, slug, category, is_active');
-  if (tours) {
-    const activeTours = tours.filter(t => t.is_active !== false);
-    activeTours.forEach(tour => {
-      let slug = tour.slug || tour.id;
-      if (slugify(slug) === 'maracana-matchday') return;
-      if (slug.includes('niter-i') || slug.includes('niteroi')) {
-        slug = 'um-dia-em-niteroi';
-      }
-      routes.push(`/passeio/${slug}`);
-    });
-    // Category landing pages
-    const cats = new Set();
-    activeTours.forEach((t) => {
-      const s = slugify(t.category);
-      if (s) cats.add(s);
-    });
-    cats.forEach((c) => routes.push(`/passeios/${c}`));
-  }
-
-  // Fetch pages
-  const { data: pages } = await supabase.from('pages').select('href').eq('is_visible', true);
-  if (pages) {
-    pages.forEach(page => {
-      if (page.href && page.href.startsWith('/') && !page.href.includes('#') && !routes.includes(page.href)) {
-        routes.push(page.href);
-      }
-    });
-  }
-
-  // Fetch Maracanã matches from partner project
-  try {
-    const { data: matches } = await partnerSupabase
-      .from('matches')
-      .select('id, slug, hidden, home_team, away_team');
-    if (matches) {
-      const visible = matches.filter(m => !m.hidden);
-      visible.forEach((m) => {
-        let key = slugify(m.slug || `${m.home_team || ''}-vs-${m.away_team || ''}`) || m.id;
-        if (key) routes.push(`/match/${key}`);
-      });
-      console.log(`Added ${visible.length} match landing pages.`);
-    }
-  } catch (e) {
-    console.warn('Could not fetch matches from partner:', e.message);
-  }
-
-  // Language URLs: every public route also under /es/ and /pt/.
-  const base = [...routes];
-  for (const pre of ['es', 'pt']) base.forEach((r) => routes.push(r === '/' ? `/${pre}` : `/${pre}${r}`));
+  const sitemapPath = existsSync(path.join(distPath, 'sitemap.xml'))
+    ? path.join(distPath, 'sitemap.xml')
+    : path.resolve(__dirname, '../public/sitemap.xml');
+  const xml = await fs.readFile(sitemapPath, 'utf8');
+  const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => new URL(match[1].replace(/&amp;/g, '&')).pathname)
+    .filter((route, index, all) => all.indexOf(route) === index);
+  if (!routes.length) throw new Error(`No URLs found in ${sitemapPath}`);
+  console.log(`Read ${routes.length} routes from ${sitemapPath}`);
   return routes;
 }
 
@@ -452,23 +343,13 @@ async function prerender() {
           console.warn(`  ⚠ ${route}: could not inject hero preload:`, e.message);
         }
 
-        // Multilingual SEO: garante hreflang (en / pt-BR / es / x-default) em
-        // todas as páginas pré-renderizadas, para o Google entender que a
-        // mesma URL tem versões em 3 idiomas via ?lang=.
+        // Preserve the route's own translation-aware Helmet alternates and robots.
         try {
           await page.evaluate((r) => {
             const SITE = 'https://tocorimerio.com';
             const clean = r === '/' ? '/' : r.replace(/\/$/, '');
             const pm = /^\/(es|pt)(\/|$)/.exec(clean);
-            const logical = pm ? clean.slice(3) || '/' : clean;
-            const at = (pre) => `${SITE}${pre ? (logical === '/' ? `/${pre}` : `/${pre}${logical}`) : (logical === '/' ? '/' : logical)}`;
-            const base = at(pm ? pm[1] : null);
-            const alternates = [
-              ['en', at(null)],
-              ['es', at('es')],
-              ['pt-BR', at('pt')],
-              ['x-default', at(null)],
-            ];
+            const base = `${SITE}${clean === '/' ? '' : clean}`;
             // Internal links keep the page's language prefix.
             if (pm) {
               document.querySelectorAll('a[href^="/"]').forEach((a) => {
@@ -477,17 +358,6 @@ async function prerender() {
                 a.setAttribute('href', `/${pm[1]}${h === '/' ? '' : h}`);
               });
             }
-            document
-              .querySelectorAll('link[rel="alternate"][hreflang]')
-              .forEach((el) => el.remove());
-            for (const [lang, href] of alternates) {
-              const link = document.createElement('link');
-              link.rel = 'alternate';
-              link.setAttribute('hreflang', lang);
-              link.href = href;
-              document.head.appendChild(link);
-            }
-            // Canonical auto-referente (sem parâmetros) quando ausente
             if (!document.querySelector('link[rel="canonical"]')) {
               const c = document.createElement('link');
               c.rel = 'canonical';
@@ -496,7 +366,7 @@ async function prerender() {
             }
           }, route);
         } catch (e) {
-          console.warn(`  ⚠ ${route}: could not inject hreflang:`, e.message);
+          console.warn(`  ⚠ ${route}: could not preserve route SEO:`, e.message);
         }
 
         let content = await page.content();

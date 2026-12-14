@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { TourItem, TourCardProps } from "@/components/TourItem";
 import { useSiteData } from "@/hooks/useSiteData";
 import { useLocale } from "@/contexts/LocaleContext";
-import { getCanonicalUrl, BASE_URL, generateBreadcrumbsSchema } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, isActiveLanguageAvailable, BASE_URL, generateBreadcrumbsSchema, type SeoLanguage } from "@/utils/seo";
 import { slugify } from "@/utils/slugify";
 
 const CATEGORY_INTROS: Record<string, { pt: { h2: string; p: string[] }; en: { h2: string; p: string[] }; es: { h2: string; p: string[] } }> = {
@@ -244,7 +244,7 @@ export default function PasseiosCategoria({ categoriaOverride, pathOverride }: P
 
   const seo = categoria ? CATEGORY_SEO[categoria] : undefined;
 
-  const title = seo
+  const title = seo && language === "en"
     ? seo.title
     : language === "pt"
       ? `${categoryName} no Rio de Janeiro | Tocorime Rio`
@@ -252,7 +252,7 @@ export default function PasseiosCategoria({ categoriaOverride, pathOverride }: P
         ? `${categoryName} en Río de Janeiro | Tocorime Rio`
         : `${categoryName} in Rio de Janeiro | Tocorime Rio`;
 
-  const description = seo
+  const description = seo && language === "en"
     ? seo.description
     : language === "pt"
       ? `Confira todas as opções de ${categoryName} no Rio de Janeiro: roteiros completos, guias bilíngues e atendimento premium.`
@@ -260,10 +260,16 @@ export default function PasseiosCategoria({ categoriaOverride, pathOverride }: P
         ? `Mira todas las opciones de ${categoryName} en Río de Janeiro: itinerarios completos, guías bilingües y atención premium.`
         : `Explore all ${categoryName} options in Rio de Janeiro: complete itineraries, bilingual guides and premium service.`;
 
-  const ogTitle = seo ? seo.ogTitle : title;
-  const ogDescription = seo ? seo.ogDescription : description;
+  const ogTitle = seo && language === "en" ? seo.ogTitle : title;
+  const ogDescription = seo && language === "en" ? seo.ogDescription : description;
 
-  const canonical = getCanonicalUrl(pathOverride || `/passeios/${categoria}`);
+  const categoryPath = pathOverride || `/passeios/${categoria}`;
+  const canonical = getCanonicalUrl(categoryPath);
+  const availableLanguages: SeoLanguage[] = [
+    "en",
+    ...(firstTour?.category ? ["pt" as const] : []),
+    ...(firstTour?.category_es?.trim() ? ["es" as const] : []),
+  ];
 
   const itemListSchema = {
     "@context": "https://schema.org",
@@ -289,7 +295,11 @@ export default function PasseiosCategoria({ categoriaOverride, pathOverride }: P
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta name="robots" content={isActiveLanguageAvailable(categoryPath, availableLanguages) ? "index, follow" : "noindex, follow"} />
         <link rel="canonical" href={canonical} />
+        {getHreflangLinks(categoryPath, availableLanguages).map((l) => (
+          <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
+        ))}
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content={ogTitle} />

@@ -30,7 +30,6 @@ interface LocaleContextType {
 const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'tocorime-locale';
-const TTL_MS = 24 * 60 * 60 * 1000; // 1 day
 const CURRENCY_MANUAL_KEY = 'tocorime-currency-manual';
 const currencyForLanguage = (lang: string): Currency =>
   lang === 'pt' ? 'BRL' : lang === 'de' || lang === 'fr' || lang === 'it' ? 'EUR' : 'USD';
@@ -38,73 +37,18 @@ const readManualCurrency = (): Currency | null => {
   try { return (window.localStorage.getItem(CURRENCY_MANUAL_KEY) as Currency) || null; } catch { return null; }
 };
 
-// Priority order:
-// 1. ?lang= URL param  (highest)
-// 2. localStorage      (if not expired — TTL 1 day)
-// 3. Browser language detection (lowest)
-//
-// Default language is ENGLISH for everyone. Portuguese is only used
-// when the browser language is explicitly Portuguese (pt / pt-BR).
-// Timezone is NOT used — foreigners in Brazil get English.
+// The URL is authoritative: /pt and /es select their language; other public
+// URLs are English. The head script handles one-time browser redirection.
 const detectLocale = (): { language: Language; currency: Currency } => {
   if (typeof window === 'undefined') return { language: 'en', currency: 'USD' };
-
-  // --- 1. ?lang= URL param ---
-  const urlLang = new URLSearchParams(window.location.search).get('lang');
-  if (urlLang) {
-    const map: Record<string, { language: Language; currency: Currency }> = {
-      pt:    { language: 'pt',    currency: 'BRL' },
-      en:    { language: 'en',    currency: 'USD' },
-      es:    { language: 'es',    currency: 'USD' },
-      de:    { language: 'de',    currency: 'EUR' },
-      fr:    { language: 'fr',    currency: 'EUR' },
-      it:    { language: 'it',    currency: 'EUR' },
-      'zh-cn': { language: 'en', currency: 'USD' },
-      'zh-tw': { language: 'en', currency: 'USD' },
-    };
-    const match = map[urlLang.toLowerCase()];
-    if (match) return match;
-  }
-
-  // --- 0. /es/ or /pt/ URL prefix wins over any saved language ---
   const prefixLang = currentPrefix();
   if (prefixLang) return { language: prefixLang, currency: prefixLang === 'pt' ? 'BRL' : 'USD' };
 
-  // --- 2. localStorage (with 1-day TTL) ---
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      const age = Date.now() - (parsed?.savedAt ?? 0);
-      if (parsed?.language && parsed?.currency && age < TTL_MS && !String(parsed.language).startsWith('zh')) {
-        return { language: parsed.language, currency: parsed.currency };
-      }
-      // Expired — remove stale entry so detection runs fresh
-      window.localStorage.removeItem(STORAGE_KEY);
-    }
-  } catch {}
-
-  // --- 3. Browser language detection ---
-  // Default is ENGLISH for everyone. Portuguese is used only when the
-  // visitor's browser language is explicitly Portuguese — timezone/location
-  // is ignored, so foreigners traveling in Brazil still get English.
-  const langs = (navigator.languages || [navigator.language || '']).map((l) => l.toLowerCase());
-  const primary = langs[0] || '';
-
-  // Portuguese ONLY for pt browsers (pt-BR → BRL, other pt → USD).
-  if (primary === 'pt-br') {
-    return { language: 'pt', currency: 'BRL' };
+  // Keep the existing additional languages explicit in the URL as well.
+  const urlLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+  if (urlLang === 'de' || urlLang === 'fr' || urlLang === 'it') {
+    return { language: urlLang, currency: 'EUR' };
   }
-  if (primary.startsWith('pt')) {
-    return { language: 'pt', currency: 'USD' };
-  }
-
-  if (primary.startsWith('es')) return { language: 'es', currency: 'USD' };
-  if (primary.startsWith('de')) return { language: 'de', currency: 'EUR' };
-  if (primary.startsWith('fr')) return { language: 'fr', currency: 'EUR' };
-  if (primary.startsWith('it')) return { language: 'it', currency: 'EUR' };
-
-
   return { language: 'en', currency: 'USD' };
 };
 
@@ -125,41 +69,36 @@ export const LocaleProvider = ({ children }: { children: ReactNode }) => {
   const { rates } = useCurrency();
   const location = useLocation();
 
-  // React to ?lang= changes on SPA navigation (e.g. user clicks a hreflang link)
+  // Additional languages retain their existing ?lang= representation.
   useEffect(() => {
     if (currentPrefix()) return;
-    const urlLang = new URLSearchParams(location.search).get('lang');
-    if (!urlLang) return;
-    const map: Record<string, { language: Language; currency: Currency }> = {
-      pt:      { language: 'pt',    currency: 'BRL' },
-      en:      { language: 'en',    currency: 'USD' },
-      es:    { language: 'es',    currency: 'USD' },
-      de:    { language: 'de',    currency: 'EUR' },
-      fr:    { language: 'fr',    currency: 'EUR' },
-      it:    { language: 'it',    currency: 'EUR' },
-      'zh-cn': { language: 'en', currency: 'USD' },
-      'zh-tw': { language: 'en', currency: 'USD' },
-    };
-    const match = map[urlLang.toLowerCase()];
-    if (match && match.language !== language) {
-      const curr = readManualCurrency() || currencyForLanguage(match.language);
-      setLanguageState(match.language);
+    const urlLang = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    const next: Language = urlLang === 'de' || urlLang === 'fr' || urlLang === 'it' ? urlLang : 'en';
+    if (next !== language) {
+      const curr = readManualCurrency() || currencyForLanguage(next);
+      setLanguageState(next);
       setCurrencyState(curr);
-      persistLocale(match.language, curr);
+      persistLocale(next, curr);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 
   const setLanguage = (lang: Language) => {
     const curr = readManualCurrency() || currencyForLanguage(lang);
     persistLocale(lang, curr);
-    // Navigate to the equivalent /es/, /pt/ or unprefixed URL.
     if (typeof window !== 'undefined') {
       const logical = stripPrefix(window.location.pathname);
-      const target = prefixForLanguage(lang);
-      if (!isPrefixExcluded(logical) && target !== currentPrefix()) {
-        window.location.assign(withPrefix(logical, target) + window.location.search + window.location.hash);
-        return;
+      if (!isPrefixExcluded(logical)) {
+        const target = prefixForLanguage(lang);
+        const params = new URLSearchParams(window.location.search);
+        if (lang === 'de' || lang === 'fr' || lang === 'it') params.set('lang', lang);
+        else params.delete('lang');
+        const search = params.toString() ? `?${params.toString()}` : '';
+        const destination = withPrefix(logical, target) + search + window.location.hash;
+        if (destination !== window.location.pathname + window.location.search + window.location.hash) {
+          window.location.assign(destination);
+          return;
+        }
       }
     }
     setLanguageState(lang);

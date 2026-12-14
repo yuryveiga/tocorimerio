@@ -67,9 +67,12 @@ const Sitemap = () => {
     <div className="min-h-screen bg-background pb-20">
       <Helmet>
         <title>{t("sitemap") || "Mapa do Site"} | Tocorime Rio</title>
-        <meta name="description" content="Navegue por todas as páginas, passeios, experiências de futebol e artigos da Tocorime Rio." />
+        <meta name="description" content={tl(language, { pt: "Navegue por todas as páginas, passeios, experiências de futebol e artigos da Tocorime Rio.", es: "Navega por todas las páginas, tours, experiencias de fútbol y artículos de Tocorime Rio.", en: "Browse all Tocorime Rio pages, tours, football experiences and articles.", de: "Alle Seiten, Touren, Fußballerlebnisse und Artikel von Tocorime Rio.", fr: "Parcourez les pages, visites, expériences football et articles de Tocorime Rio.", it: "Sfoglia pagine, tour, esperienze calcistiche e articoli di Tocorime Rio." })} />
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={getCanonicalUrl("/sitemap")} />
+        {getHreflangLinks("/sitemap").map((l) => (
+          <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
+        ))}
       </Helmet>
 
       <div className="bg-primary/5 py-16 mb-12">

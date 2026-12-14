@@ -68,25 +68,48 @@ gtag("consent", "default", {
       (function () {
         try {
           var p = window.location.pathname.replace(/\/+$/, '') || '/';
-          if (p !== '/' && p !== '/es' && p !== '/pt') return;
-          var lang = p === '/pt' ? 'pt' : p === '/es' ? 'es' : '';
-          if (!lang) {
-            var queryLang = new URLSearchParams(window.location.search).get('lang');
-            if (/^(pt|en|es|de|fr|it)$/i.test(queryLang || '')) lang = queryLang.toLowerCase();
-          }
-          if (!lang) {
+          var prefixMatch = p.match(/^\/(pt|es)(?:\/|$)/);
+          var prefix = prefixMatch && prefixMatch[1];
+          var logical = prefix ? p.slice(3) || '/' : p;
+          var queryLang = new URLSearchParams(window.location.search).get('lang');
+          var extraLang = !prefix && /^(de|fr|it)$/i.test(queryLang || '') ? queryLang.toLowerCase() : null;
+          var lang = prefix || extraLang || 'en';
+          var bot = /bot|crawler|spider|slurp|facebookexternalhit|whatsapp|linkedin|lighthouse|google-inspection|bingpreview/i.test(navigator.userAgent || '');
+          var saved = null;
+          try {
+            var stored = JSON.parse(localStorage.getItem('tocorime-locale') || 'null');
+            if (stored && /^(pt|en|es|de|fr|it)$/.test(stored.language)) saved = stored;
+          } catch (e) {}
+          var save = function (choice) {
             try {
-              var saved = JSON.parse(localStorage.getItem('tocorime-locale') || 'null');
-              if (saved && /^(pt|en|es|de|fr|it)$/.test(saved.language)) lang = saved.language;
+              localStorage.setItem('tocorime-locale', JSON.stringify({
+                language: choice,
+                currency: choice === 'pt' ? 'BRL' : /^(de|fr|it)$/.test(choice) ? 'EUR' : 'USD',
+                savedAt: Date.now()
+              }));
             } catch (e) {}
-          }
-          if (!lang) {
+          };
+          document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+          if (prefix) {
+            if (!bot) save(prefix);
+          } else if (extraLang) {
+            if (!bot) save(extraLang);
+          } else if (!saved && !bot && !/^\/(admin|financeiro|confirmacao|carrinho|\.lovable|r)(?:\/|$)/.test(logical)) {
+            // Browser detection runs once only. Blog URLs stay on their single English version.
             var browserLang = (navigator.language || 'en').toLowerCase();
-            lang = browserLang.indexOf('pt') === 0 ? 'pt' : browserLang.indexOf('es') === 0 ? 'es' : browserLang.indexOf('de') === 0 ? 'de' : browserLang.indexOf('fr') === 0 ? 'fr' : browserLang.indexOf('it') === 0 ? 'it' : 'en';
+            var detected = logical === '/blog' || logical.indexOf('/blog/') === 0
+              ? 'en'
+              : browserLang.indexOf('pt') === 0 ? 'pt' : browserLang.indexOf('es') === 0 ? 'es' : 'en';
+            save(detected);
+            if (detected === 'pt' || detected === 'es') {
+              var target = logical === '/' ? '/' + detected : '/' + detected + logical;
+              window.location.replace(target + window.location.search + window.location.hash);
+              return;
+            }
           }
+          if (p !== '/' && p !== '/es' && p !== '/pt') return;
           document.documentElement.dataset.staticHome = 'true';
           document.documentElement.dataset.staticLanguage = lang;
-          document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
           var BASE = 'https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776157066514_2zl4bonrweg.webp';
           var mobile = window.matchMedia('(max-width: 767px)').matches;
           var l = document.createElement('link');

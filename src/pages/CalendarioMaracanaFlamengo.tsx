@@ -12,7 +12,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { useMatches } from "@/hooks/useMatches";
 import { useTours } from "@/hooks/useSiteData";
 import { getMatchDateInRio, isMatchOnDay } from "@/lib/dateUtils";
-import { cleanMatchSlug, getCanonicalUrl } from "@/utils/seo";
+import { cleanMatchSlug, getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
 
 const TOUR_SLUG = "futebol-com-alma";
 const PRICE_BRL = 520; // usado apenas como valor inicial; o preço exibido vem do cadastro do passeio
@@ -83,6 +83,9 @@ const CalendarioMaracanaFlamengo = () => {
         <title>{c.title}</title>
         <meta name="description" content={c.desc} />
         <link rel="canonical" href={getCanonicalUrl("/calendario-maracana-flamengo")} />
+        {getHreflangLinks("/calendario-maracana-flamengo").map((l) => (
+          <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
+        ))}
       </Helmet>
       <Header />
       <main className="container mx-auto px-4 pt-28 pb-16 max-w-5xl">

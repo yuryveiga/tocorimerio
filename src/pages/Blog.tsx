@@ -11,7 +11,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { useSiteData } from "@/hooks/useSiteData";
 import { Helmet } from "react-helmet-async";
 import { OptimizedImage } from "@/components/OptimizedImage";
-import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
+import { getCanonicalUrl } from "@/utils/seo";
 
 const Blog = () => {
   const [posts, setPosts] = useState<LovableBlogPost[]>([]);
@@ -51,16 +51,13 @@ const Blog = () => {
   return (
     <div className="min-h-screen flex flex-col pt-20">
       <Helmet>
-        <title>Blog - Tocorime Rio | Dicas de Passeios no Rio de Janeiro</title>
-        <meta name="description" content="Dicas, roteiros e guias sobre passeios no Rio de Janeiro. Descubra trilhas, praias, gastronomia e experiências únicas com a Tocorime Rio." />
+        <title>Blog - Tocorime Rio | Rio de Janeiro Tour Tips</title>
+        <meta name="description" content="Rio de Janeiro travel tips, itineraries and local guides covering tours, hikes, beaches, food and unique experiences with Tocorime Rio." />
         <link rel="canonical" href={getCanonicalUrl("/blog")} />
-        {getHreflangLinks("/blog").map((l) => (
-          <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
-        ))}
         <meta property="og:type" content="website" />
         <meta property="og:url" content={getCanonicalUrl("/blog")} />
-        <meta property="og:title" content="Blog - Tocorime Rio | Dicas de Passeios no Rio de Janeiro" />
-        <meta property="og:description" content="Dicas, roteiros e guias sobre passeios no Rio de Janeiro. Descubra trilhas, praias, gastronomia e experiências únicas." />
+        <meta property="og:title" content="Blog - Tocorime Rio | Rio de Janeiro Tour Tips" />
+        <meta property="og:description" content="Rio de Janeiro travel tips, itineraries and local guides covering tours, hikes, beaches, food and unique experiences." />
         <meta property="og:site_name" content="Tocorime Rio" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Blog - Tocorime Rio" />

@@ -42,7 +42,7 @@ import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { format, parseISO, isPast, isToday } from "date-fns";
 import { ptBR, enUS, es as esLocale } from "date-fns/locale";
-import { getCanonicalUrl, BASE_URL, generateTouristAttractionSchema, generateTouristTripSchema, generateTourPackageSchema, getOgImage, generateFAQSchema, generateOptimizedMetaDescription, getHreflangLinks, generateBreadcrumbsSchema } from "@/utils/seo";
+import { getCanonicalUrl, BASE_URL, generateTouristAttractionSchema, generateTouristTripSchema, generateTourPackageSchema, getOgImage, generateFAQSchema, generateOptimizedMetaDescription, getHreflangLinks, isActiveLanguageAvailable, generateBreadcrumbsSchema, type SeoLanguage } from "@/utils/seo";
 import { slugify } from "@/utils/slugify";
 import { sanitizeTourDescription } from "@/utils/tourText";
 
@@ -799,12 +799,19 @@ export function PasseioDetalhe() {
     language === "pt" ? seoMeta.meta_description_pt : language === "es" ? seoMeta.meta_description_es : language === "en" ? seoMeta.meta_description_en : undefined;
   const seoTitle = customTitle || `${translatedTitle} | ${siteTitle}`;
   const seoDescription = customDescription || generateOptimizedMetaDescription(translatedShortDesc, translatedTitle, language);
+  const tourPath = `/passeio/${cleanSlug || tour.id}`;
+  const availableLanguages: SeoLanguage[] = [
+    "en",
+    ...(tour.title?.trim() ? ["pt" as const] : []),
+    ...(tour.title_es?.trim() ? ["es" as const] : []),
+  ];
 
   return (
     <main className="min-h-screen bg-background font-sans overflow-x-hidden" data-tour-detail>
       <Helmet>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription} />
+        <meta name="robots" content={isActiveLanguageAvailable(tourPath, availableLanguages) ? "index, follow" : "noindex, follow"} />
         {(() => {
           const kw = tour as unknown as { meta_keywords?: string; meta_keywords_pt?: string; meta_keywords_es?: string };
           const localized = language === "pt" ? kw.meta_keywords_pt : language === "es" ? kw.meta_keywords_es : undefined;
@@ -832,7 +839,7 @@ export function PasseioDetalhe() {
 
 
         <link rel="canonical" href={canonicalUrl} />
-        {getHreflangLinks(`/passeio/${cleanSlug || tour?.id}`).map((l) => (
+        {getHreflangLinks(tourPath, availableLanguages).map((l) => (
           <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
         ))}
         {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}

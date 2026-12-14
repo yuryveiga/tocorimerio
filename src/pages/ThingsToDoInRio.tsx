@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { TourItem, TourCardProps } from "@/components/TourItem";
 import { useSiteData } from "@/hooks/useSiteData";
 import { useLocale } from "@/contexts/LocaleContext";
-import { getCanonicalUrl, getHreflangLinks, BASE_URL } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, isActiveLanguageAvailable, BASE_URL } from "@/utils/seo";
 
 const PATH = "/things-to-do-in-rio-de-janeiro";
 
@@ -138,6 +138,7 @@ export default function ThingsToDoInRio() {
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
+        <meta name="robots" content={isActiveLanguageAvailable(PATH) ? "index, follow" : "noindex, follow"} />
         <meta
           name="keywords"
           content="things to do in rio de janeiro, what to do in rio de janeiro, rio de janeiro tours, private tour rio de janeiro, rio de janeiro itinerary, best time to visit rio, english speaking guide rio"

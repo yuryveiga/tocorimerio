@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Helmet } from "react-helmet-async";
-import { getCanonicalUrl, getHreflangLinks } from "@/utils/seo";
+import { getCanonicalUrl, getHreflangLinks, isActiveLanguageAvailable } from "@/utils/seo";
 import DOMPurify from "dompurify";
 import { optimizeContentImages } from "@/utils/imageOptimization";
 
@@ -46,8 +46,9 @@ const GenericPage = () => {
       <Helmet>
         <title>{page.title} | Tocorime Rio</title>
         <meta name="description" content={page.content?.replace(/<[^>]*>/g, "").substring(0, 160) || page.title} />
+        <meta name="robots" content={isActiveLanguageAvailable(`/${slug}`, ["en", "pt"]) ? "index, follow" : "noindex, follow"} />
         <link rel="canonical" href={getCanonicalUrl(`/${slug}`)} />
-        {getHreflangLinks(`/${slug}`).map((l) => (
+        {getHreflangLinks(`/${slug}`, ["en", "pt"]).map((l) => (
           <link key={l.hreflang} rel="alternate" hrefLang={l.hreflang} href={l.href} />
         ))}
         <meta property="og:type" content="website" />
