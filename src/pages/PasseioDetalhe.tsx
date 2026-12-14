@@ -849,7 +849,7 @@ export function PasseioDetalhe() {
       <Header />
 
       {/* Breadcrumbs & Title Section */}
-      <section className="pt-24 pb-3 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pt-24 pb-3 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ backgroundColor: "hsl(var(--background))" }}>
         <nav aria-label={t("breadcrumbs") || "Navegação secundária"} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-6">
           <Link to="/" className="hover:text-primary transition-colors">{t("inicio")}</Link>
           <span className="opacity-30">/</span>
@@ -862,7 +862,7 @@ export function PasseioDetalhe() {
           <div className="space-y-4">
              <div className="flex flex-nowrap items-center gap-2 overflow-hidden">
                 <span className="shrink-0 text-primary font-black uppercase tracking-[0.15em] text-[9px] px-2 py-1 bg-primary/10 rounded-full border border-primary/20 whitespace-nowrap">{translatedCategory}</span>
-                <span className="shrink-0 text-accent font-black uppercase tracking-[0.15em] text-[9px] px-2 py-1 bg-accent/10 rounded-full border border-accent/20 whitespace-nowrap">Private & Exclusive</span>
+                <span className="shrink-0 text-primary font-black uppercase tracking-[0.15em] text-[9px] px-2 py-1 bg-accent/10 rounded-full border border-accent/20 whitespace-nowrap">Private & Exclusive</span>
                 {tour.is_featured && <span className="hidden sm:inline-flex shrink-0 bg-amber-100 text-amber-700 font-black text-[9px] px-2 py-1 rounded-full border border-amber-200 uppercase tracking-widest">{t("destaque")}</span>}
                 <SocialProof light={false} hideReviewsOnMobile compact className="shrink-0" />
              </div>
