@@ -9,24 +9,39 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-24.04
+    # Pausado pelo dono: a busca diária automática só volta em 10/01/2027 (execução manual continua liberada).
 
     steps:
+      - name: Check pause window
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y%m%d)" -lt 20270110 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Pausado até 10/01/2027"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
+        if: steps.gate.outputs.run == 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node.js
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
 
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: npm ci
 
       - name: Install Playwright Browsers
+        if: steps.gate.outputs.run == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Run Sync Script
+        if: steps.gate.outputs.run == 'true'
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}

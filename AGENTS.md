@@ -19,7 +19,7 @@
 - Public checkout prices are re-derived server-side from the tour catalogue or partner match packages and bound to the customer's unpaid reservation; checkout confirmation reads/writes reservations only via the Stripe session id, so URLs with sale ids alone expose nothing.
 - Admin translate buttons call the admin-only `translate-text` function (Lovable AI); the free Google endpoint was rate-limited (429).
 - Reuse validated translations in a service-only exact-input cache keyed by model, prompt and source; admin saves send only changed or missing DE/FR/IT fields so unrelated edits never regenerate complete posts.
-- Weekly Reddit ticket-question alerts run in `reddit-ticket-questions` (Firecrawl search+scrape, max 5 posts, one low-effort AI reply each with fixed-template fallback, owner email via Resend); it never posts to Reddit, avoiding spam bans and AI cost.
+- Reddit ticket-question alerts (`reddit-ticket-questions`) are unscheduled by owner request to save credits; the function stays deployed but nothing calls it.
 - Cookie consent lives in `src/lib/consent.ts` (skill module) with Consent Mode defaults first in `index.html` and the PT/EN/ES banner in `src/components/CookieConsent.tsx`; tools that ignore Consent Mode (Clarity) load only via `canTrack`, so ads/analytics respect EU/UK choices.
 
 - German/French/Italian: LocaleContext exposes `siteLanguage` (real choice) and `language` (de/fr/it report 'en'); DB text comes from `*_de/_fr/_it` columns overlaid onto `*_en` via `src/lib/contentLanguage.ts`, inline page copy uses `tl()` from `src/lib/tl.ts`, and `translate-content-languages` (AI, admin/key-only) fills the columns on admin save; this added three languages without rewriting every PT/EN/ES branch.
@@ -31,3 +31,4 @@
 - Finance access uses `is_fin_admin` (roles `admin` or `fin_admin` in user_roles) for all fin_* RLS, the sync RPC and finance functions; `admin-management` syncs user_roles with the chosen profile role because the signup trigger grants admin to every new user. Customers (`fin_clientes`) are upserted from the sale form, matched by linked id, Tax ID, then email.
 - `/es/` `/pt/` use the dynamic router basename; URLs choose language, blog stays unprefixed, sitemap drives prerender and lists only translated routes.
 - Home first paint uses the static style-1 hero in `index.html`; keep its markup, critical CSS, copy and picture sources (lighter mobile, original desktop) synchronized with `HeroSection` and its preload. Public reads and the Supabase SDK stay out of the initial bundle.
+- Busca automática de jogos (GitHub Action sync-matches) pausada até 10/01/2027; volta sozinha nessa data.
