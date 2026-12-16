@@ -259,6 +259,8 @@ async function run() {
   }
 
   let count = 0;
+  // Utility redirect, intentionally omitted from the indexable sitemap.
+  writeRoute('/votar', indexHtml.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow">'));
   // Meta estático para landing pages fixas (crawlers não executam JS)
   postMeta.set('/private-tours-rio-de-janeiro', {
     title: 'Private Tours in Rio de Janeiro | Local Bilingual Guides',

@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Fixed voting short link: preserve all Google Forms prefilled entries. -->
+    <script id="voting-short-link">
+      if (/^\/(?:pt\/|es\/)?votar\/?$/.test(window.location.pathname)) {
+        window.location.replace("https://docs.google.com/forms/d/e/1FAIpQLSefN7-rRzF22UiZZtuP8hdw9iCUw--imFYguwf1ZcfC-dHd8A/viewform?usp=pp_url&entry.1099726057=Marius%20Dobbin%20%2F%20L%C3%A9o%20Monteiro%20%40tocorimerio&entry.1484703750=Carlos%20Fernandes%20%28Centro%20Hist%C3%B3rico%29%20%40passeadorcarioca&entry.2009964339=Leonel%20Leandro%20%28Chefe%20Concierge%20do%20Fairmont%20Copacabana%29%20%40fairmontrio");
+      }
+    </script>
     <script>
 window.consentAskEverywhere = false;
 window.dataLayer = window.dataLayer || [];
@@ -71,6 +77,7 @@ gtag("consent", "default", {
           var prefixMatch = p.match(/^\/(pt|es)(?:\/|$)/);
           var prefix = prefixMatch && prefixMatch[1];
           var logical = prefix ? p.slice(3) || '/' : p;
+          if (logical === '/votar') return;
           var queryLang = new URLSearchParams(window.location.search).get('lang');
           var extraLang = !prefix && /^(de|fr|it)$/i.test(queryLang || '') ? queryLang.toLowerCase() : null;
           var lang = prefix || extraLang || 'en';
