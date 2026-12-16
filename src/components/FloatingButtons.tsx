@@ -1,49 +1,16 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { useSiteData } from "@/hooks/useSiteData";
 import { useLocale } from "@/contexts/LocaleContext";
 import { buildWhatsappLink } from "@/lib/whatsappMessage";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 export function FloatingButtons() {
   const { socialMedia } = useSiteData();
   const { language } = useLocale();
   const location = useLocation();
-  const isMobile = useIsMobile();
   const isAdmin = (location.pathname.startsWith('/admin') || location.pathname.startsWith('/financeiro'));
 
-  useEffect(() => {
-    if (isAdmin) return;
-
-    if (isMobile) {
-      const removeElfsight = () => {
-        document
-          .querySelectorAll('script[src*="elfsight"], [class*="elfsight-app-"], [class*="eapps-"], [id*="eapps-"], iframe[src*="elfsight"]')
-          .forEach((element) => element.remove());
-      };
-
-      removeElfsight();
-      const observer = new MutationObserver(removeElfsight);
-      observer.observe(document.body, { childList: true, subtree: true });
-      return () => observer.disconnect();
-    }
-    
-    // Delay non-critical script to improve initial TBT
-    const timer = setTimeout(() => {
-      const script = document.createElement("script");
-      script.src = "https://elfsightcdn.com/platform.js";
-      script.async = true;
-      document.body.appendChild(script);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, [isAdmin, isMobile]);
-
   const socialLinks = useMemo(() => {
-    const tripAdvisor = socialMedia.find(s => 
-      s.platform.toLowerCase().includes('tripadvisor') && s.is_active !== false
-    );
-    
     const instagram = socialMedia.find(s => 
       s.platform.toLowerCase().includes('instagram') && s.is_active !== false
     );
@@ -57,12 +24,12 @@ export function FloatingButtons() {
       s.platform.toLowerCase().includes('youtube') && s.is_active !== false
     );
 
-    return { tripAdvisor, instagram, whatsapp, youtube };
+    return { instagram, whatsapp, youtube };
   }, [socialMedia]);
 
   if (isAdmin) return null;
 
-  const { tripAdvisor, instagram, whatsapp, youtube } = socialLinks;
+  const { instagram, whatsapp, youtube } = socialLinks;
 
   const handleWhatsApp = () => {
     if (!whatsapp) return;
@@ -72,15 +39,6 @@ export function FloatingButtons() {
 
   return (
     <div className="floating-buttons fixed right-2 bottom-2 md:right-6 md:bottom-6 z-50 flex flex-col gap-1.5 md:gap-3 items-end pointer-events-auto transition-[bottom] duration-300">
-      {tripAdvisor && !isMobile && (
-        <div className="w-7 min-h-[28px] md:w-14 md:min-h-[56px] flex items-center justify-center scale-50 md:scale-100 origin-bottom-right">
-          <div 
-            className="elfsight-app-4a2f6277-e52c-46f0-95d8-12ba7e619e77" 
-            data-elfsight-app-lazy
-          />
-        </div>
-      )}
-      
       {whatsapp && (
         <button
           onClick={handleWhatsApp}

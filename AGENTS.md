@@ -32,3 +32,5 @@
 - `/es/` `/pt/` use the dynamic router basename; URLs choose language, blog stays unprefixed, sitemap drives prerender and lists only translated routes.
 - Home first paint uses the static style-1 hero in `index.html`; keep its markup, critical CSS, copy and picture sources (lighter mobile, original desktop) synchronized with `HeroSection` and its preload. Public reads and the Supabase SDK stay out of the initial bundle.
 - Busca automática de jogos (GitHub Action sync-matches) pausada até 10/01/2027; volta sozinha nessa data.
+
+- Use the shared lazy ReviewsCarousel on match details as on tours/home; public reviews must not load third-party widget scripts.

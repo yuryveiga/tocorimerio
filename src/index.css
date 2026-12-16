@@ -359,18 +359,6 @@ html.has-mc body { /* keep system cursor — custom cursor is additive, less ris
   .tw-caret { animation: none !important; opacity: 0; }
 }
 
-/* Hide every Elfsight widget/badge on mobile (replaced by the header TripAdvisor pill) */
-@media (max-width: 767px) {
-  [class*="elfsight-app-"],
-  [class*="eapps-widget"],
-  [id*="eapps-"],
-  iframe[src*="elfsight"],
-  .eapps-widget-toolbar,
-  div[class^="eapps-"] {
-    display: none !important;
-  }
-}
-
 /* Single primary CTA per screen on mobile: when the sticky booking bar is up,
    the floating WhatsApp button steps aside instead of competing with it. */
 @media (max-width: 767px) {
@@ -388,7 +376,4 @@ html.has-mc body { /* keep system cursor — custom cursor is additive, less ris
 }
 @media (max-width: 767px) {
   body.tour-detail-page { padding-bottom: 3.5rem; }
-  body.tour-detail-page [class*="elfsight-app-"],
-  body.tour-detail-page div[class^="eapps-"],
-  body.tour-detail-page .floating-buttons > div:not(button) { display: none !important; }
 }

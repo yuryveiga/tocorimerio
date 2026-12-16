@@ -1,6 +1,6 @@
 import { goToPayment } from "@/lib/vendasFrame";
 import { tl } from "@/lib/tl";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { 
@@ -39,6 +39,10 @@ import { LovableMatch } from "@/types";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { PaymentLogos } from "@/components/PaymentLogos";
 import { track, trackAlways } from "@/lib/analytics";
+
+import { LazyMount } from "@/components/LazyMount";
+
+const ReviewsCarousel = lazy(() => import("@/components/TripadvisorReviewsCarousel").then(m => ({ default: m.ReviewsCarousel })));
 
 // Partner Project Config
 const MARACANA_PROJECT_URL = "https://mwxbskzggzznxvkwgrnz.supabase.co";
@@ -319,19 +323,6 @@ export default function MatchDetail() {
       setIsProcessing(false);
     }
   };
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://elfsightcdn.com/platform.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
 
   if (isLoading) return <div className="min-h-screen flex items-center justify-center animate-pulse bg-muted" />;
   if (!match) return <div className="min-h-screen flex flex-col items-center justify-center"><h1 className="text-2xl font-bold">Jogo não encontrado</h1><Link to="/maracanacalendar"><Button className="mt-4">Voltar ao Calendário</Button></Link></div>;
@@ -1053,9 +1044,11 @@ export default function MatchDetail() {
             </h2>
           </div>
           
-          <div className="min-h-[300px]">
-            <div className="elfsight-app-bbfeb008-113f-47f2-bfa9-91793656db8e" data-elfsight-app-lazy></div>
-          </div>
+          <LazyMount minHeight={520} rootMargin="400px">
+            <Suspense fallback={<div className="h-[520px]" />}>
+              <ReviewsCarousel />
+            </Suspense>
+          </LazyMount>
         </div>
       </section>
 

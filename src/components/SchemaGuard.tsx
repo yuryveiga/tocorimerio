@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 /**
- * Remove blocos JSON-LD injetados por widgets de terceiros (ex.: Elfsight/TripAdvisor)
+ * Remove blocos JSON-LD injetados por widgets de terceiros
  * fora do <head>. Esses blocos declaram um `Product` genérico usando o <title> da página
  * como nome/marca, sem `offers`, o que gera itens inválidos no Google Rich Results
  * ("Produto sem offers/review inválido"). Os nossos schemas, gerados via Helmet, ficam
