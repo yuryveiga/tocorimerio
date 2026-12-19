@@ -1,0 +1,1 @@
+const l=e=>e?e.toString().toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w\s-]/g,"").replace(/[\s_]+/g,"-").replace(/-+/g,"-").replace(/^-+/,"").replace(/-+$/,""):"",n=e=>{const r=l(e);if(r.length<=60)return r;const s=r.slice(0,61),c=s.lastIndexOf("-");return(c>0?s.slice(0,c):r.slice(0,60)).replace(/-+$/,"")};export{l as n,n as s};

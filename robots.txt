@@ -1,0 +1,23 @@
+Sitemap: https://tocorimerio.com/sitemap.xml
+Sitemap: https://tocorimerio.com/sitemap-images.xml
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /financeiro
+Disallow: /api
+Disallow: /carrinho
+Disallow: /checkout
+Disallow: /confirmacao
+Disallow: /r/
+Disallow: /.lovable/
+Disallow: /pt/admin
+Disallow: /pt/financeiro
+Disallow: /pt/carrinho
+Disallow: /pt/checkout
+Disallow: /pt/confirmacao
+Disallow: /es/admin
+Disallow: /es/financeiro
+Disallow: /es/carrinho
+Disallow: /es/checkout
+Disallow: /es/confirmacao
