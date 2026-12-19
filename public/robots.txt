@@ -1,11 +1,8 @@
-# Sitemaps
 Sitemap: https://tocorimerio.com/sitemap.xml
 Sitemap: https://tocorimerio.com/sitemap-images.xml
 
 User-agent: *
 Allow: /
-
-# Private / transactional areas (no SEO value)
 Disallow: /admin
 Disallow: /financeiro
 Disallow: /api
@@ -14,14 +11,13 @@ Disallow: /checkout
 Disallow: /confirmacao
 Disallow: /r/
 Disallow: /.lovable/
-
-# Never block rendering resources
-Allow: /assets/
-Allow: /fonts/
-Allow: /logos/
-Allow: /*.css$
-Allow: /*.js$
-Allow: /*.webp$
-Allow: /*.jpg$
-Allow: /*.png$
-Allow: /*.svg$
+Disallow: /pt/admin
+Disallow: /pt/financeiro
+Disallow: /pt/carrinho
+Disallow: /pt/checkout
+Disallow: /pt/confirmacao
+Disallow: /es/admin
+Disallow: /es/financeiro
+Disallow: /es/carrinho
+Disallow: /es/checkout
+Disallow: /es/confirmacao

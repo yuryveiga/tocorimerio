@@ -36,7 +36,7 @@ const AboutUs = () => {
       <Header />
 
       <main className="flex-1">
-        <AboutSection />
+        <AboutSection headingLevel="h1" />
         <GuidesSection />
       </main>
 

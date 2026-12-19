@@ -34,3 +34,4 @@
 - Busca automática de jogos (GitHub Action sync-matches) pausada até 10/01/2027; volta sozinha nessa data.
 
 - Use the shared lazy ReviewsCarousel on match details as on tours/home; public reviews must not load third-party widget scripts.
+- New slugs use `slugify` (no accents, 60 chars); stored slugs use `normalizeSlug` so live URLs never change.

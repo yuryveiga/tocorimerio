@@ -2,7 +2,8 @@
 import { lazy, Suspense, useState, useEffect, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import blogRedirects from "@/lib/blogRedirects.json";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate, useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
@@ -12,6 +13,17 @@ import { LocaleProvider } from "@/contexts/LocaleContext";
 import { CurrencyProvider } from "@/contexts/CurrencyContext";
 import { CartProvider } from "@/contexts/CartContext";
 import { SchemaGuard } from "./components/SchemaGuard";
+
+/** Admin and finance screens must never be indexed. */
+const PrivateAreaNoindex = () => {
+  const { pathname } = useLocation();
+  if (!/^\/(admin|financeiro)(\/|$)/.test(pathname)) return null;
+  return (
+    <Helmet>
+      <meta name="robots" content="noindex, nofollow" />
+    </Helmet>
+  );
+};
 import { ThemeApplier } from "./components/ThemeApplier";
 import { useAnalytics } from "./hooks/useAnalytics";
 import { usePerfMetrics } from "./hooks/usePerfMetrics";
@@ -217,6 +229,7 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
                 <CartProvider>
                   <AnalyticsTracker />
                   <SchemaGuard />
+                  <PrivateAreaNoindex />
                   <PerfMetricsTracker />
                   {/* UI shell: no fallback to avoid layout shift */}
                   <Suspense fallback={null}>
@@ -235,6 +248,8 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
                       <Route path="/blog" element={<Blog />} />
                       <Route path="/contact" element={<Contact />} />
                       <Route path="/about-us" element={<AboutUs />} />
+                      <Route path="/sobre" element={<Navigate to="/about-us" replace />} />
+                      <Route path="/contato" element={<Navigate to="/contact" replace />} />
                       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                       <Route path="/politica-de-privacidade" element={<Navigate to="/privacy-policy" replace />} />
                       <Route path="/blog/:slug" element={<BlogPost />} />
@@ -255,6 +270,7 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
 
                       <Route path="/passeio" element={<PasseiosIndex />} />
                       <Route path="/our-tours" element={<PasseiosIndex />} />
+                      <Route path="/tours" element={<PasseiosIndex />} />
                       {/* Fix: /our-tours/index.html discovered by Google (old static URL) → canonical /passeio */}
                       <Route path="/our-tours/index.html" element={<Navigate to="/passeio" replace />} />
                       <Route path="/passeios" element={<Navigate to="/passeio" replace />} />
@@ -273,6 +289,7 @@ const App = ({ queryClient: externalQueryClient }: { queryClient?: QueryClient }
                       <Route path="/passeio/maracanã-matchday" element={<Navigate to="/football-experiences-in-rio-de-janeiro" replace />} />
                       <Route path="/passeio/:id" element={<PasseioDetalhe />} />
                       {/* Fix: accented/corrupted tour slugs that Google indexed without canonical */}
+                      <Route path="/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio" element={<Navigate to="/passeio/pequena-africa-experience" replace />} />
                       <Route path="/passeio/um-dia-em-niter-i" element={<Navigate to="/passeio/um-dia-em-niteroi" replace />} />
                       <Route path="/match/:id" element={<MatchDetail />} />
 

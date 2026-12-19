@@ -10,7 +10,7 @@ const DEFAULT_IMAGES = [
   'https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/render/image/public/site-images/1776156762554_2bnx5enpd8d.webp?quality=70&width=800&format=avif&resize=contain&v=1778909407943',
 ];
 
-export function AboutSection() {
+export function AboutSection({ headingLevel: Heading = "h2" }: { headingLevel?: "h1" | "h2" } = {}) {
   const { t, language } = useLocale();
   const { images, siteSettings } = useSiteData();
 
@@ -87,9 +87,9 @@ export function AboutSection() {
 
           <div>
             <p className="text-primary font-medium mb-3 font-sans">{aboutLabel}</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
+            <Heading className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
               {aboutTitle}
-            </h2>
+            </Heading>
             <div className="space-y-6">
               <p className="text-muted-foreground text-lg leading-relaxed font-sans whitespace-pre-wrap">
                 {aboutDesc}

@@ -257,7 +257,7 @@ const NotFound = () => {
         <div className="nf-actions">
           <a href="/passeio" className="nf-btn">View Tours</a>
           <a href="/things-to-do-in-rio-de-janeiro" className="nf-btn">Explore Rio</a>
-          <a href="/contato" className="nf-btn">Contact Us</a>
+          <a href="/contact" className="nf-btn">Contact Us</a>
         </div>
 
         <p className="nf-footer">tocorimerio.com</p>

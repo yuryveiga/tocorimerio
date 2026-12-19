@@ -8,6 +8,7 @@ import { tourSchema, TourFormValues } from "@/schemas/tour";
 import { insertLovable, updateLovable, uploadLovableFile, LovableTour } from "@/integrations/lovable/client";
 import { translateText } from "@/utils/translate";
 import confetti from "canvas-confetti";
+import { slugify } from "@/utils/slugify";
 
 export function useTourForm(initialData: Partial<LovableTour> | null, onSuccess: () => void) {
   const [isUploading, setIsUploading] = useState(false);
@@ -204,7 +205,7 @@ export function useTourForm(initialData: Partial<LovableTour> | null, onSuccess:
     toast({ title: "Salvando...", description: "Isso pode levar alguns segundos." });
 
     try {
-      const slug = values.slug || values.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      const slug = values.slug || slugify(values.title);
       const dataToSave = { ...values, slug };
 
       if (!initialData?.id) {

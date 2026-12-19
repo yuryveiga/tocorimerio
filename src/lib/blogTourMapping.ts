@@ -159,7 +159,7 @@ const RULES: Rule[] = [
   // Afro-Brazilian history and culture
   {
     keywords: ["pequena africa", "pequena áfrica", "afro", "samba", "cultura", "culture", "history", "historia", "história"],
-    targets: [{ type: "tour", slug: "pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio" }],
+    targets: [{ type: "tour", slug: "pequena-africa-experience" }],
   },
   // Families / kids, safety, choosing a guide, prices → private / custom tours
   {

@@ -44,7 +44,7 @@ serve(async (req) => {
   </url>`;
 
     // Add static pages
-    ["sobre", "contato", "passeios", "calendario-maracana-flamengo", "es/calendario-maracana-flamengo", "pt/calendario-maracana-flamengo"].forEach(page => {
+    ["about-us", "contact", "passeio", "calendario-maracana-flamengo", "es/calendario-maracana-flamengo", "pt/calendario-maracana-flamengo"].forEach(page => {
       xml += `
   <url>
     <loc>${baseUrl}/${page}</loc>

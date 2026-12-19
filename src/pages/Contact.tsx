@@ -35,7 +35,7 @@ const Contact = () => {
       <Header />
 
       <main className="flex-1">
-        <ContactSection />
+        <ContactSection headingLevel="h1" />
       </main>
 
       <Footer />

@@ -12,7 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { buildWhatsappLink } from "@/lib/whatsappMessage";
 import { trackAlways } from "@/lib/analytics";
 
-export function ContactSection() {
+export function ContactSection({ headingLevel: Heading = "h2" }: { headingLevel?: "h1" | "h2" } = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const { t, language } = useLocale();
@@ -76,9 +76,9 @@ export function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 lg:mb-16">
           <p className="text-primary font-medium mb-3 font-sans">{t("entre_contato")}</p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
+          <Heading className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
             {t("pronto_aventura")}
-          </h2>
+          </Heading>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-sans">
             {t("contato_desc")}
           </p>

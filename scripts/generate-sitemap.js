@@ -46,6 +46,16 @@ const slugify = (text) =>
 
 
 
+// Blog addresses that redirect to another post never enter the sitemap.
+const redirectedBlogSlugs = new Set(Object.keys(
+  JSON.parse(fs.readFileSync(path.join(__dirname, '../src/lib/blogRedirects.json'), 'utf8'))
+));
+{
+  const mainSource = fs.readFileSync(path.join(__dirname, '../src/main.tsx'), 'utf8');
+  const legacy = mainSource.match(/const LEGACY_SLUGS[^=]*=\s*\{([\s\S]*?)\n\s*\};/);
+  if (legacy) for (const m of legacy[1].matchAll(/^\s*"([^"]+)":\s*"[^"]+"/gm)) redirectedBlogSlugs.add(m[1]);
+}
+
 async function generateSitemap() {
   console.log('Generating dynamic sitemap...');
 
@@ -77,8 +87,6 @@ async function generateSitemap() {
     const staticPages = [
       { url: '' },
       { url: '/blog' },
-      { url: '/sobre', languages: ['en'] },
-      { url: '/contato', languages: ['en'] },
       { url: '/about-us' },
       { url: '/contact' },
       { url: '/passeio' },
@@ -211,6 +219,7 @@ async function generateSitemap() {
     // Blog Posts
     posts.forEach(post => {
       const slug = slugify(post.slug);
+      if (redirectedBlogSlugs.has(slug)) return; // redirects elsewhere
       xml += `  <url>\n`;
       xml += `    <loc>${siteUrl}/blog/${slug}</loc>\n`;
       if (post.updated_at) xml += `    <lastmod>${post.updated_at.split('T')[0]}</lastmod>\n`;
@@ -269,6 +278,7 @@ async function generateSitemap() {
     });
     posts.forEach((post) => {
       const slug = slugify(post.slug);
+      if (redirectedBlogSlugs.has(slug)) return;
       const urls = collectImages(post.image_url);
       if (!urls.length) return;
       imgXml += `  <url>\n    <loc>${siteUrl}/blog/${slug}</loc>\n${imageBlock(urls, post.title || post.excerpt)}  </url>\n`;

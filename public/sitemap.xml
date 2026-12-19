@@ -25,16 +25,6 @@
     <loc>https://tocorimerio.com/blog</loc>
   </url>
   <url>
-    <loc>https://tocorimerio.com/sobre</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/sobre"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/sobre"/>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/contato</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/contato"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/contato"/>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/about-us</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/about-us"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tocorimerio.com/pt/about-us"/>
@@ -607,8 +597,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/passeio/trilha-da-pedra-bonita"/>
   </url>
   <url>
-    <loc>https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://tocorimerio.com/passeio/pequena-africa-experience</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1778591867340_0vmfaoduhgwe.webp</image:loc>
       <image:caption>Pequena África Experience – História, Cultura e Resistência no Coração do Rio</image:caption>
@@ -689,14 +679,14 @@
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1778593101076_h7j6nly77sk.webp</image:loc>
       <image:caption>Pequena África Experience – História, Cultura e Resistência no Coração do Rio</image:caption>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tocorimerio.com/pt/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tocorimerio.com/es/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tocorimerio.com/pt/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tocorimerio.com/es/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/passeio/pequena-africa-experience"/>
   </url>
   <url>
-    <loc>https://tocorimerio.com/pt/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://tocorimerio.com/pt/passeio/pequena-africa-experience</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1778591867340_0vmfaoduhgwe.webp</image:loc>
       <image:caption>Pequena África Experience – História, Cultura e Resistência no Coração do Rio</image:caption>
@@ -777,14 +767,14 @@
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1778593101076_h7j6nly77sk.webp</image:loc>
       <image:caption>Pequena África Experience – História, Cultura e Resistência no Coração do Rio</image:caption>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tocorimerio.com/pt/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tocorimerio.com/es/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tocorimerio.com/pt/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tocorimerio.com/es/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/passeio/pequena-africa-experience"/>
   </url>
   <url>
-    <loc>https://tocorimerio.com/es/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://tocorimerio.com/es/passeio/pequena-africa-experience</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1778591867340_0vmfaoduhgwe.webp</image:loc>
       <image:caption>Pequena África Experience – História, Cultura e Resistência no Coração do Rio</image:caption>
@@ -865,10 +855,10 @@
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1778593101076_h7j6nly77sk.webp</image:loc>
       <image:caption>Pequena África Experience – História, Cultura e Resistência no Coração do Rio</image:caption>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tocorimerio.com/pt/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tocorimerio.com/es/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tocorimerio.com/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tocorimerio.com/pt/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tocorimerio.com/es/passeio/pequena-africa-experience"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tocorimerio.com/passeio/pequena-africa-experience"/>
   </url>
   <url>
     <loc>https://tocorimerio.com/passeio/degustacao-de-cafe-brasileiro</loc>
@@ -3080,7 +3070,7 @@
   </url>
   <url>
     <loc>https://tocorimerio.com/passeio/favela-rio-tour-rocinha</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776266405320_eflqqt6g2do.webp</image:loc>
       <image:caption>Favela Rio Tour: Rocinha Tour Imersivo</image:caption>
@@ -3128,7 +3118,7 @@
   </url>
   <url>
     <loc>https://tocorimerio.com/pt/passeio/favela-rio-tour-rocinha</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776266405320_eflqqt6g2do.webp</image:loc>
       <image:caption>Favela Rio Tour: Rocinha Tour Imersivo</image:caption>
@@ -3176,7 +3166,7 @@
   </url>
   <url>
     <loc>https://tocorimerio.com/es/passeio/favela-rio-tour-rocinha</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776266405320_eflqqt6g2do.webp</image:loc>
       <image:caption>Favela Rio Tour: Rocinha Tour Imersivo</image:caption>
@@ -4627,14 +4617,6 @@
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696770274_874g00vopl.png</image:loc>
       <image:caption>Praias do Rio de Janeiro: Guia de Copacabana a Grumari</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/tours-in-santa-teresa</loc>
-    <lastmod>2026-09-10</lastmod>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785445441313_f706aj8pbh.webp</image:loc>
-      <image:caption>Pontos Turísticos de Santa Teresa: O Que Ver no Bairro</image:caption>
     </image:image>
   </url>
   <url>

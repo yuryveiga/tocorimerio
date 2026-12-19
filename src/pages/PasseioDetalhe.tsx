@@ -43,7 +43,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { format, parseISO, isPast, isToday } from "date-fns";
 import { ptBR, enUS, es as esLocale } from "date-fns/locale";
 import { getCanonicalUrl, BASE_URL, generateTouristAttractionSchema, generateTouristTripSchema, generateTourPackageSchema, getOgImage, generateFAQSchema, generateOptimizedMetaDescription, getHreflangLinks, isActiveLanguageAvailable, generateBreadcrumbsSchema, type SeoLanguage } from "@/utils/seo";
-import { slugify } from "@/utils/slugify";
+import { normalizeSlug } from "@/utils/slugify";
 import { sanitizeTourDescription } from "@/utils/tourText";
 
 
@@ -254,7 +254,7 @@ export function PasseioDetalhe() {
     ...customFaq,
     ...baseFaq.filter((b) => !customFaq.some((c) => (c.q || "").trim().toLowerCase() === b.q.trim().toLowerCase())),
   ];
-  const cleanSlug = tour?.slug ? slugify(tour.slug) : tour?.id;
+  const cleanSlug = tour?.slug ? normalizeSlug(tour.slug) : tour?.id;
   const canonicalUrl = getCanonicalUrl(`/passeio/${cleanSlug || tour?.id}`);
 
   // Auto-redirect from accented/legacy slug to clean ASCII slug

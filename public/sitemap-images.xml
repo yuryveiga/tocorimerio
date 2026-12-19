@@ -96,7 +96,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/passeio/pequena-frica-experience-hist-ria-cultura-e-resist-ncia-no-cora-o-do-rio</loc>
+    <loc>https://tocorimerio.com/passeio/pequena-africa-experience</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1778591867340_0vmfaoduhgwe.webp</image:loc>
       <image:caption>Pequena África Experience – História, Cultura e Resistência no Coração do Rio</image:caption>
@@ -396,29 +396,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/passeio/turismo-na-favela-santa-marta</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795628020117_v73x1b6z61a.webp</image:loc>
-      <image:caption>Turismo na Favela Santa Marta</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795628020684_gz5g6rpwks7.webp</image:loc>
-      <image:caption>Turismo na Favela Santa Marta</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097688380_6v6gbm9r07s.webp</image:loc>
-      <image:caption>Turismo na Favela Santa Marta</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097689484_9gvbr7fkcfb.webp</image:loc>
-      <image:caption>Turismo na Favela Santa Marta</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097690243_zm9gzu3nw7.webp</image:loc>
-      <image:caption>Turismo na Favela Santa Marta</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/passeio/futebol-com-alma</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1796951392145_rzikzi6x0nf.webp</image:loc>
@@ -439,6 +416,29 @@
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797087640066_sxuiov4pp5o.webp</image:loc>
       <image:caption>Maracanã + Museu do Flamengo + Gávea</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/passeio/turismo-na-favela-santa-marta</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795628020117_v73x1b6z61a.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1795628020684_gz5g6rpwks7.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097688380_6v6gbm9r07s.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097689484_9gvbr7fkcfb.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1797097690243_zm9gzu3nw7.webp</image:loc>
+      <image:caption>Turismo na Favela Santa Marta</image:caption>
     </image:image>
   </url>
   <url>
@@ -1158,10 +1158,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/football-rio-de-janeiro-2027</loc>
+    <loc>https://tocorimerio.com/blog/onde-comer-no-rio-gastronomia</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1794117540377_t1ad58ynhqe.webp</image:loc>
-      <image:caption>Futebol em Rio de Janeiro em 2027: uma prévia dos jogos e grandes torneios do Maracanã</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775701360748_19elgcf090q.png</image:loc>
+      <image:caption>Onde Comer no Rio: Gastronomia e Sabores Cariocas</image:caption>
     </image:image>
   </url>
   <url>
@@ -1200,24 +1200,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/long-layover-rio-galeao-private-tour</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776449767100_shj8j2w059.webp</image:loc>
-      <image:caption>Conexão longa no Galeão: como conhecer o Rio em poucas horas</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/blog/rio-imperial-cultura-historia</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776154933416_1jovl3o2i6si.webp</image:loc>
       <image:caption>Cultura e História: Um Mergulho no Passado Imperial do Rio</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/onde-comer-no-rio-gastronomia</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775701360748_19elgcf090q.png</image:loc>
-      <image:caption>Onde Comer no Rio: Gastronomia e Sabores Cariocas</image:caption>
     </image:image>
   </url>
   <url>
@@ -1277,10 +1263,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/helicopter-tour-rio-de-janeiro-routes-prices-what-to-expect</loc>
+    <loc>https://tocorimerio.com/blog/tours-privados-rio-en-espanol-argentinos-chilenos</loc>
     <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810841769_3okykdqwdcy.webp</image:loc>
-      <image:caption>Passeio de Helicóptero no Rio: Rotas e Preços</image:caption>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1783515522914_jp9aru6uhja.webp</image:loc>
+      <image:caption>Passeios no Rio em espanhol: guia para argentinos e chilenos</image:caption>
     </image:image>
   </url>
   <url>
@@ -1288,6 +1274,13 @@
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1781072233646_z90cm3z3l4.webp</image:loc>
       <image:caption>Guia de Turismo Seguro no Rio: Como Contratar</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/long-layover-rio-galeao-private-tour</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776449767100_shj8j2w059.webp</image:loc>
+      <image:caption>Conexão longa no Galeão: como conhecer o Rio em poucas horas</image:caption>
     </image:image>
   </url>
   <url>
@@ -1305,6 +1298,20 @@
     </image:image>
   </url>
   <url>
+    <loc>https://tocorimerio.com/blog/football-rio-de-janeiro-2027</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1794117540377_t1ad58ynhqe.webp</image:loc>
+      <image:caption>Futebol em Rio de Janeiro em 2027: uma prévia dos jogos e grandes torneios do Maracanã</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/helicopter-tour-rio-de-janeiro-routes-prices-what-to-expect</loc>
+    <image:image>
+      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810841769_3okykdqwdcy.webp</image:loc>
+      <image:caption>Passeio de Helicóptero no Rio: Rotas e Preços</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://tocorimerio.com/blog/christ-the-redeemer-without-the-crowds</loc>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1593995863951-57c27e518295?w=1200&amp;q=80</image:loc>
@@ -1316,6 +1323,13 @@
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776154873773_6061xrix9z7.webp</image:loc>
       <image:caption>Melhores Cafeterias do Rio: Guia Bairro a Bairro</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tocorimerio.com/blog/rock-climbing-beginners-rio-de-janeiro</loc>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1522163182402-834f871fd851?w=1200&amp;q=80</image:loc>
+      <image:caption>Escalada para Iniciantes no Rio: Por Onde Começar</image:caption>
     </image:image>
   </url>
   <url>
@@ -1445,13 +1459,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://tocorimerio.com/blog/rock-climbing-beginners-rio-de-janeiro</loc>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1522163182402-834f871fd851?w=1200&amp;q=80</image:loc>
-      <image:caption>Escalada para Iniciantes no Rio: Por Onde Começar</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://tocorimerio.com/blog/sunset-in-rio-de-janeiro-guide</loc>
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785798054675_ruab49a7nyk.webp</image:loc>
@@ -1484,13 +1491,6 @@
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1776810841769_3okykdqwdcy.webp</image:loc>
       <image:caption>Rio de Janeiro 2027: Carnaval, Copa e Passeios Privados</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/tours-privados-rio-en-espanol-argentinos-chilenos</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1783515522914_jp9aru6uhja.webp</image:loc>
-      <image:caption>Passeios no Rio em espanhol: guia para argentinos e chilenos</image:caption>
     </image:image>
   </url>
   <url>
@@ -1596,13 +1596,6 @@
     <image:image>
       <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1775696770274_874g00vopl.png</image:loc>
       <image:caption>Praias do Rio de Janeiro: Guia de Copacabana a Grumari</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://tocorimerio.com/blog/tours-in-santa-teresa</loc>
-    <image:image>
-      <image:loc>https://ogzasprtfgimjqrtcseg.supabase.co/storage/v1/object/public/site-images/1785445441313_f706aj8pbh.webp</image:loc>
-      <image:caption>Pontos Turísticos de Santa Teresa: O Que Ver no Bairro</image:caption>
     </image:image>
   </url>
   <url>
